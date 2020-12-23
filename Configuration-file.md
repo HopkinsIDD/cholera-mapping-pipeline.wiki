@@ -1,4 +1,4 @@
-Here is an example configuration file that works for `merge_case_aggregation_cleanup`.
+Here is an example configuration file that works on the `merge_case_aggregation` branch.
 
 ```
 name: KEN_2015_2019_20km
