@@ -1,6 +1,7 @@
 Here is an example configuration file that works for `merge_case_aggregation_cleanup`.
 
-`name: KEN_2015_2019_20km
+```
+name: KEN_2015_2019_20km
 taxonomy: taxonomy-working/working-entry1
 countries: KEN
 countries_name: KEN
@@ -29,4 +30,4 @@ stan:
   model: update_yearly_dagar_timevary_speedup_flexible.stan
   niter: 5
   recompile: yes
-`
+```
