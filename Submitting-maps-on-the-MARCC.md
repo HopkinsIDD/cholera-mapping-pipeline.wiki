@@ -3,7 +3,7 @@ Here are step-by-step directions for submitting maps on the MARCC. Currently the
 If you don't have an account yet, you should start by requesting one [here](https://www.marcc.jhu.edu/request-an-account/).
 
 ## Module setup
-The file system on MARCC has a `scracth/` and `data/` directories which are user-specific, and a `work` directory that is accessible by all users in the group (more on the file system [here](https://www.marcc.jhu.edu/getting-started/file-systems-and-storage-allocations/)). For now all mapping-related runs have been done from the `work/cholera-taxonomy` directory.
+The file system on MARCC has a `scratch/` and `data/` directories which are user-specific, and a `work` directory that is accessible by all users in the group (more on the file system [here](https://www.marcc.jhu.edu/getting-started/file-systems-and-storage-allocations/)). For now all mapping-related runs have been done from the `work/cholera-taxonomy` directory.
 
 MARCC uses modules to allow users to load software packages that can be individually loaded with the command `ml` (as described [here](https://www.marcc.jhu.edu/getting-started/software/)). R packages will be installed in user-specific folders. A module setup that enables running `run_stan_model.R` is the following:
 ```
