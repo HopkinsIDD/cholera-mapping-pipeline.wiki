@@ -1,6 +1,6 @@
 Here are step-by-step directions for submitting maps on the MARCC. Currently the data must be pulled on idmodeling and copied over to the MARCC, where the only the Stan model will be run.
 
-If you don't have an account yet, you should start by requestion one [here](https://www.marcc.jhu.edu/request-an-account/).
+If you don't have an account yet, you should start by requesting one [here](https://www.marcc.jhu.edu/request-an-account/).
 
 ## Module setup
 The file system on MARCC has a `scracth/` and `data/` directories which are user-specific, and a `work` directory that is accessible by all users in the group (more on the file system [here](https://www.marcc.jhu.edu/getting-started/file-systems-and-storage-allocations/)). For now all mapping-related runs have been done from the `work/cholera-taxonomy` directory.
