@@ -11,9 +11,14 @@ ml gcc/5.5.0
 ml R/3.6.1
 ml geos
 ml gdal/2.2.3
+ml netcdf
 ```
-## Installing `sf`
-For now `run_stan_model.R` requires a number of packages beyond `rstan` (this may change when we separate the GAM initialization into another script), in particular `sf`. Installing `sf` requires specifying the location of `gdal`, which can be done as follows:
+## Installing `sf` and `V8`
+For now `run_stan_model.R` requires a number of packages beyond `rstan` (this may change when we separate the GAM initialization into another script), in particular `sf`, as well as `V8`.
+
+Installing `sf` requires specifying the location of `gdal`, and `V8` requires an extra flag export prior to running the installation command.
+
+This can be done as follows:
 
 ```
 # request interactive job session
@@ -24,12 +29,17 @@ ml gcc/5.5.0
 ml R/3.6.1
 ml geos
 ml gdal/2.2.3
+ml netcdf
+
+# This is for the install of the V8 package, which is a dependency of rstan
+export DOWNLOAD_STATIC_LIBV8=1
 
 # run R
 R
 
 # Install package
 install.packages("sf", configure.args = "--with-proj-share=/software/centos7/usr/share/proj/")
+install.packages("V8")
 ```
 
 ## Submitting jobs
@@ -49,6 +59,7 @@ ml gcc/5.5.0
 ml R/3.6.1
 ml geos
 ml gdal/2.2.3
+ml netcdf
 
 echo "Beginning of script"
 date
@@ -61,7 +72,7 @@ cd $TAXDIR
 CONFIGNAMES=($(ls $TAXDIR/$CONFIGDIR | tr ' ' '\n'))
 
 echo Rscript $TAXDIR/Analysis/R/set_parameters.R -c $TAXDIR/$CONFIGDIR/${CONFIGNAMES[$SLURM_ARRAY_TASK_ID]}
-Rscript $TAXDIR/Analysis/R/set_parameters.R -c $TAXDIR/$CONFIGDIR/${CONFIGNAMES[$SLURM_ARRAY_TASK_ID]} -d $TAXDIR -m TRUE || exit 1
+Rscript $TAXDIR/Analysis/R/set_parameters.R -c $TAXDIR/$CONFIGDIR/${CONFIGNAMES[$SLURM_ARRAY_TASK_ID]} -d $TAXDIR -l $TAXDIR/Layers-m TRUE || exit 1
 echo "End of script"
 date
 ```
