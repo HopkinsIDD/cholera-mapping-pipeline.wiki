@@ -24,7 +24,7 @@ MARCC uses the SLURM queuing system. The bash script below takes in a directory 
 #SBATCH --mem=10G
 #SBATCH -c 4
 #SBATCH --array=0-45
-#SBATCH -p unlimited
+#SBATCH -p shared
 
 ml stack/0.3
 ml r-sf
@@ -47,3 +47,5 @@ Rscript $TAXDIR/Analysis/R/set_parameters.R -c $TAXDIR/$CONFIGDIR/${CONFIGNAMES[
 echo "End of script"
 date
 ```
+
+The largest partition on MARCC is `shared`, which however has a job runtime limit of 72h. If you want to run longer jobs use the `unlimited` partition (more information on partitions [here](https://www.marcc.jhu.edu/getting-started/running-jobs/)).
