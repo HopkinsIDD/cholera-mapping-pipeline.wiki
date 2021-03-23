@@ -20,6 +20,7 @@ ml r-mgcv
 ml r-purrr
 ml r-magrittr
 ml r-ggplot2
+ml r-openssl
 ```
 
 ## First time installation
@@ -42,6 +43,8 @@ ml r-purrr
 ml r-magrittr
 ml r-stringr
 ml r-tibble
+ml r-openssl
+ml r-devtools
 ```
 
 3. Set environmental variable to allow the installation of `V8`:
@@ -52,7 +55,8 @@ export DOWNLOAD_STATIC_LIBV8=1
 4. Enter R and install packages needed to run `run_stan_model.R` (TODO: check if list is complete)
 ```
 R
-install.packages(c("dplyr","rstan"))
+install.packages(c("dplyr","rstan","ISOCodes","tidyr","httr","optparse","yaml","lubridate"))
+devtools::document("packages/taxdat")
 install.packages("packages/taxdat", type = "source", repos = NULL)
 ``` 
 
