@@ -26,7 +26,7 @@ The very first time you use MARCC you will have to install packages to run the m
 1. Request an interactive job (this is done on the debug partition to avoid wait time):
 
 ```
-...
+interact -p debug -c 4 -t 1:00:0
 ```
 
 2. Load modules as specified above
