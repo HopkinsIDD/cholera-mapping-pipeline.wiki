@@ -3,7 +3,8 @@ Here are step-by-step directions for submitting maps on the MARCC. Currently the
 If you don't have an account yet, you should start by requesting one [here](https://www.marcc.jhu.edu/request-an-account/).
 
 ## Login to the MARCC from the terminal
-Follow directions [here](https://www.marcc.jhu.edu/getting-started/connecting-to-marcc/).
+Follow login directions [here](https://www.marcc.jhu.edu/getting-started/connecting-to-marcc/).
+
 `ssh -X login.marcc.jhu.edu -l johndoe@jhu.edu`
 
 ## Module setup
