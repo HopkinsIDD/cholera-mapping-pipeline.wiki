@@ -17,6 +17,34 @@ ml r-sf
 ml r-rgdal
 ml r-curl
 ```
+## First time installation
+The very first time you use MARCC you will have to install packages to run the model. `rstan` requires the packge `V8`, which requires an additional step. Package installation needs to be done through an interactive job session (and not directly out of the login node). The steps to install R packages are:
+
+1. Request an interactive job (this is done on the debug partition to avoid wait time):
+
+```
+...
+```
+
+2. Load modules as specified above
+```
+ml stack/0.3
+ml r-sf
+ml r-rgdal
+ml r-curl
+```
+
+3. Set environmental variable to allow the installation of `V8`:
+```
+export DOWNLOAD_STATIC_LIBV8=1
+```
+
+4. Enter R and install packages needed to run `run_stan_model.R` (TODO: check if list is complete)
+```
+R
+install.packages(c("dplyr", "stringr", "magrittr", "tibble", "purrr", "rstan", "mgcv"))
+install.packages("packages/taxdat", type = "source", repos = NULL)
+``` 
 
 ## Submitting jobs
 MARCC uses the SLURM queuing system. The bash script below takes in a directory argument and runs each config file as a separate job array element. One needs only to replace `<userid>` by the MARCC user id, and possibly the array specification depending on the number of configuration files in the directory (note that indexing starts at 0).
