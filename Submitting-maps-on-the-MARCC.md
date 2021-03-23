@@ -8,9 +8,9 @@ Follow login directions [here](https://www.marcc.jhu.edu/getting-started/connect
 `ssh -X login.marcc.jhu.edu -l johndoe@jhu.edu`
 
 ## Module setup
-The file system on MARCC has a `scratch/` and `data/` directories which are user-specific, and a `work` directory that is accessible by all users in the group (more on the file system [here](https://www.marcc.jhu.edu/getting-started/file-systems-and-storage-allocations/)). For now all mapping-related runs have been done from the `work/cholera-taxonomy` directory.
+The file system on MARCC has a `scratch/` and `data/` directories which are user-specific, and a `work` directory that is accessible by all users in the group (more on the file system [here](https://www.marcc.jhu.edu/getting-started/file-systems-and-storage-allocations/)). For now all mapping-related runs have been done from the `work/cholera-mapping-pipeline` directory.
 
-MARCC uses modules to allow users to load software packages that can be individually loaded with the command `ml` (as described [here](https://www.marcc.jhu.edu/getting-started/software/)). Some R packages have specific version requirements to work togerther (`sf`, `rgdal`, `rgeos`, etc..), for which specific setups have been prepared by MARCC maintainers. In order to install use these packages that are required by `taxdat`, load the following modules:
+MARCC uses modules to allow users to load software packages that can be individually loaded with the command `ml` (as described [here](https://www.marcc.jhu.edu/getting-started/software/)). Some R packages have specific version requirements to work together (`sf`, `rgdal`, `rgeos`, etc..), for which specific setups have been prepared by MARCC maintainers. In order to install use these packages that are required by `taxdat`, load the following modules:
 ```
 ml stack/0.3
 ml r-sf
