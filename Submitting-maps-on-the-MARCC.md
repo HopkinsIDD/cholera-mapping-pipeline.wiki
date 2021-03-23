@@ -38,6 +38,8 @@ ml r-curl
 ml r-mgcv
 ml r-purrr
 ml r-magrittr
+ml r-stringr
+ml r-tibble
 ```
 
 3. Set environmental variable to allow the installation of `V8`:
@@ -48,7 +50,7 @@ export DOWNLOAD_STATIC_LIBV8=1
 4. Enter R and install packages needed to run `run_stan_model.R` (TODO: check if list is complete)
 ```
 R
-install.packages(c("dplyr", "stringr", "tibble","rstan"))
+install.packages(c("dplyr","rstan"))
 install.packages("packages/taxdat", type = "source", repos = NULL)
 ``` 
 
@@ -72,6 +74,8 @@ ml r-curl
 ml r-mgcv
 ml r-purrr
 ml r-magrittr
+ml r-stringr
+ml r-tibble
 
 echo "Beginning of script"
 date
