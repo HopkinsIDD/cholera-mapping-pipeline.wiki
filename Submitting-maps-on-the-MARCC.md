@@ -39,7 +39,7 @@ ml r-curl
 
 echo "Beginning of script"
 date
-TAXDIR='/home-2/<userid>/work/cholera-taxonomy'
+TAXDIR='/home-2/<userid>/work/cholera-mapping-pipeline'
 CONFIGDIR=$1
 export LTO=-pg
 
