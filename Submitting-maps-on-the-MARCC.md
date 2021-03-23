@@ -21,6 +21,7 @@ ml r-purrr
 ml r-magrittr
 ml r-ggplot2
 ```
+
 ## First time installation
 The very first time you use MARCC you will have to install packages to run the model. `rstan` requires the packge `V8`, which requires an additional step. Package installation needs to be done through an interactive job session (and not directly out of the login node). The steps to install R packages are:
 
