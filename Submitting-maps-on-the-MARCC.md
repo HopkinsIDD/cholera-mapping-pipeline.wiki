@@ -12,10 +12,8 @@ The file system on MARCC has a `scratch/` and `data/` directories which are user
 
 MARCC uses modules to allow users to load software packages that can be individually loaded with the command `ml` (as described [here](https://www.marcc.jhu.edu/getting-started/software/)). Some R packages have specific version requirements to work together (`sf`, `rgdal`, `rgeos`, etc..), for which specific setups have been prepared by MARCC maintainers. In order to install use these packages that are required by `taxdat`, load the following modules:
 ```
-ml gcc
 ml stack/0.3
 ml r-sf
-ml openmpi
 ml r-rgdal
 ml r-curl
 ml r-mgcv
