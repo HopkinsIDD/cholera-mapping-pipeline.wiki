@@ -68,13 +68,14 @@ git lfs install
 ```
 You should have received a return statement that git LFS has been initialized.
 
-6. If they do not already exist in the `work` folder, clone the cholera mapping Github repositories into `work`. This only needs to be performed once per group account (i.e. all of IDD group), as the `work` folder is shared across all accounts in the same group. Below are the commands if you intend to perform the clone via ssh. Replace the `git@github.com...` arguments with the appropriate target if you intend to perform the clone via HTTPS instead. (See the [Github docs on cloning a repository for more details](https://docs.github.com/en/github/creating-cloning-and-archiving-repositories/cloning-a-repository).)
+6. If they do not already exist in the `work` folder, clone the cholera mapping Github repositories into `work`. This only needs to be performed once per group account (i.e. all of IDD group), as the `work` folder is shared across all accounts in the same group. Below are the commands if you intend to perform the clone via ssh. Replace the `git@github.com...` arguments with the appropriate target if you intend to perform the clone via HTTPS instead. (See the [Github docs on cloning a repository for more details](https://docs.github.com/en/github/creating-cloning-and-archiving-repositories/cloning-a-repository).) 
+
+Note that the cholera-mapping-output repo is quite large and may take a long time to clone.
 
 ```
 git clone git@github.com:hopkinsidd/cholera-mapping-pipeline.git
-git clone git@github.com:hopkinsidd/cholera-covariates.git cholera-mapping-pipeline/Layers
 git clone git@github.com:hopkinsidd/cholera-mapping-output.git cholera-mapping-pipeline/Analysis/data
-git clone git@github.com:hopkinsidd/cholera-covariates.git cholera-mapping-pipeline/Analysis/configs
+git clone git@github.com:hopkinsidd/cholera-configs.git cholera-mapping-pipeline/Analysis/configs
 ```
 
 ## Submitting jobs
