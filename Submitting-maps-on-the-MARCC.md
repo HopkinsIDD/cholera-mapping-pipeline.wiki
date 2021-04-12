@@ -60,13 +60,22 @@ devtools::document("packages/taxdat")
 install.packages("packages/taxdat", type = "source", repos = NULL)
 ``` 
 
-5. Set up git-lfs for your MARCC account in the Linux terminal.
+5. Set up git-lfs for your MARCC account in the Linux terminal. This step needs to be performed one time for each user.
 ```
 mkdir ~/bin
 scp /scratch/users/jcombar1/JUNK06/usr/bin/git-lfs   $HOME/bin
 git lfs install
 ```
 You should have received a return statement that git LFS has been initialized.
+
+6. If they do not already exist in the `work` folder, clone the cholera mapping Github repositories into `work`. This only needs to be performed once per group account (i.e. all of IDD group), as the `work` folder is shared across all accounts in the same group. Below are the commands if you intend to perform the clone via ssh. Replace the `git@github.com...` arguments with the appropriate target if you intend to perform the clone via HTTPS instead. (See the [Github docs on cloning a repository for more details](https://docs.github.com/en/github/creating-cloning-and-archiving-repositories/cloning-a-repository).)
+
+```
+git clone git@github.com:hopkinsidd/cholera-mapping-pipeline.git
+git clone git@github.com:hopkinsidd/cholera-covariates.git cholera-mapping-pipeline/Layers
+git clone git@github.com:hopkinsidd/cholera-mapping-output.git cholera-mapping-pipeline/Analysis/data
+git clone git@github.com:hopkinsidd/cholera-covariates.git cholera-mapping-pipeline/Analysis/configs
+```
 
 ## Submitting jobs
 MARCC uses the SLURM queuing system. The bash script below takes in a directory argument and runs each config file as a separate job array element. One needs only to replace `<userid>` by the MARCC user id, and possibly the array specification depending on the number of configuration files in the directory (note that indexing starts at 0).
