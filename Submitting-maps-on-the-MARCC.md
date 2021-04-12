@@ -66,7 +66,7 @@ mkdir ~/bin
 scp /scratch/users/jcombar1/JUNK06/usr/bin/git-lfs   $HOME/bin
 git lfs install
 ```
-You should have received a return statement that git LFS has been initialized.
+You should have received a return statement that git LFS has been initialized. If you're not sure, you can try typing `git lfs`. If the program installed correctly, you should receive some information about how to use this command. If the program did not install correctly, you should receive a statement that `git lfs` is not a valid command.
 
 6. If they do not already exist in the `work` folder, clone the cholera mapping Github repositories into `work`. This only needs to be performed once per group account (i.e. all of IDD group), as the `work` folder is shared across all accounts in the same group. Below are the commands if you intend to perform the clone via ssh. Replace the `git@github.com...` arguments with the appropriate target if you intend to perform the clone via HTTPS instead. (See the [Github docs on cloning a repository for more details](https://docs.github.com/en/github/creating-cloning-and-archiving-repositories/cloning-a-repository).) 
 
