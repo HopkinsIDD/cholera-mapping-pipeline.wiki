@@ -60,6 +60,14 @@ devtools::document("packages/taxdat")
 install.packages("packages/taxdat", type = "source", repos = NULL)
 ``` 
 
+5. Set up git-lfs for your MARCC account in the Linux terminal.
+```
+mkdir ~/bin
+scp /scratch/users/jcombar1/JUNK06/usr/bin/git-lfs   $HOME/bin
+git lfs install
+```
+You should have received a return statement that git LFS has been initialized.
+
 ## Submitting jobs
 MARCC uses the SLURM queuing system. The bash script below takes in a directory argument and runs each config file as a separate job array element. One needs only to replace `<userid>` by the MARCC user id, and possibly the array specification depending on the number of configuration files in the directory (note that indexing starts at 0).
 
