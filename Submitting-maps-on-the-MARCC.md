@@ -68,7 +68,7 @@ git lfs install
 ```
 You should have received a return statement that git LFS has been initialized. If you're not sure, you can try typing `git lfs`. If the program installed correctly, you should receive some information about how to use this command. If the program did not install correctly, you should receive a statement that `git lfs` is not a valid command.
 
-6. If they do not already exist in the `work` folder, clone the cholera mapping Github repositories into `work`. This only needs to be performed once per group account (i.e. all of IDD group), as the `work` folder is shared across all accounts in the same group. Below are the commands if you intend to perform the clone via ssh. Replace the `git@github.com...` arguments with the appropriate target if you intend to perform the clone via HTTPS instead. (See the [Github docs on cloning a repository for more details](https://docs.github.com/en/github/creating-cloning-and-archiving-repositories/cloning-a-repository).) 
+6. If they do not already exist in the `work/git` folder, clone the cholera mapping Github repositories into `work/git`. This only needs to be performed once per group account (i.e. all of IDD group), as the `work` folder is shared across all accounts in the same group. Below are the commands if you intend to perform the clone via ssh. Replace the `git@github.com...` arguments with the appropriate target if you intend to perform the clone via HTTPS instead. (See the [Github docs on cloning a repository for more details](https://docs.github.com/en/github/creating-cloning-and-archiving-repositories/cloning-a-repository).) 
 
 Note that the cholera-mapping-output repo is quite large and may take a long time to clone.
 
@@ -77,6 +77,7 @@ git clone git@github.com:hopkinsidd/cholera-mapping-pipeline.git
 git clone git@github.com:hopkinsidd/cholera-mapping-output.git cholera-mapping-pipeline/Analysis/data
 git clone git@github.com:hopkinsidd/cholera-configs.git cholera-mapping-pipeline/Analysis/configs
 ```
+28 April 2021 update: cholera-mapping-output is in the upper level work directory and there is a symbolic link in `git/cholera-mapping-pipeline/Analysis/data`
 
 ## Every-time setup
 1. Update all Github repositories and check that they are on the correct branches.
@@ -88,7 +89,54 @@ install.packages("packages/taxdat", type = "source", repos = NULL)
 ``` 
 
 ## Submitting jobs
-MARCC uses the SLURM queuing system. The bash script below takes in a directory argument and runs each config file as a separate job array element. One needs only to replace `<userid>` by the MARCC user id, and possibly the array specification depending on the number of configuration files in the directory (note that indexing starts at 0).
+MARCC uses the SLURM queuing system. The bash script runs each config file as a separate job array element. One needs only to replace `<userid>` by the MARCC user id, and possibly the array specification depending on the number of configuration files in the directory (note that indexing starts at 0).
+
+The largest partition on MARCC is `shared`, which however has a job runtime limit of 72h. If you want to run longer jobs use the `unlimited` partition (more information on partitions [here](https://www.marcc.jhu.edu/getting-started/running-jobs/)).
+
+```
+#!/bin/bash
+#SBATCH --job-name=run_stan_%j.job
+#SBATCH --output=cholera-mapping-output/logs/run_stan_%A_%a.log
+#SBATCH --time=3-00:00
+#SBATCH --mem=10G
+#SBATCH -c 4
+#SBATCH --array=0-70
+#SBATCH -p shared
+
+ml stack/0.3
+ml r-sf
+ml r-rgdal
+ml r-curl
+ml r-mgcv
+ml r-purrr
+ml r-magrittr
+ml r-stringr
+ml r-tibble
+
+echo "Beginning of script"
+date
+TAXDIR='/home-2/<userid>/work/git/cholera-mapping-pipeline'
+CONFIGDIR=$TAXDIR/Analysis/configs
+CONFIG_SUBDIR=single_year_configs
+export LTO=-pg
+
+export CONFIGS=($(find $CONFIGDIR/$CONFIG_SUBDIR -type f))
+if [ $SLURM_ARRAY_TASK_COUNT == ${#CONFIGS[@]} ]
+then
+  echo $RSCRIPT $TAXDIR/Analysis/R/set_parameters.R -c ${CONFIGS[$SLURM_ARRAY_TASK_ID]}
+else
+  echo "Expected $SLURM_ARRAY_TASK_COUNT configs, found ${#CONFIGS[@]}"
+  $RSCRIPT $TAXDIR/Analysis/R/set_parameters.R -c ${CONFIGS[$SLURM_ARRAY_TASK_ID]} -d $TAXDIR -l $TAXDIR/Layers -m TRUE || exit 1
+fi
+
+cd $TAXDIR
+
+
+echo "End of script"
+date
+```
+
+Below is the old SLURM script that was used. Note that `$1` refers to a command line argument to specify the config directory.
 
 ```
 #!/bin/bash
@@ -112,7 +160,7 @@ ml r-tibble
 
 echo "Beginning of script"
 date
-TAXDIR='/home-2/<userid>/work/cholera-mapping-pipeline'
+TAXDIR='/home-2/<userid>/work/git/cholera-mapping-pipeline'
 CONFIGDIR=$1
 export LTO=-pg
 
@@ -126,4 +174,3 @@ echo "End of script"
 date
 ```
 
-The largest partition on MARCC is `shared`, which however has a job runtime limit of 72h. If you want to run longer jobs use the `unlimited` partition (more information on partitions [here](https://www.marcc.jhu.edu/getting-started/running-jobs/)).
