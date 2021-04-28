@@ -80,6 +80,7 @@ git clone git@github.com:hopkinsidd/cholera-configs.git cholera-mapping-pipeline
 28 April 2021 update: cholera-mapping-output is in the upper level work directory and there is a symbolic link in `git/cholera-mapping-pipeline/Analysis/data`
 
 ## Every-time setup
+1. Load the modules under the Module Setup section above.
 1. Update all Github repositories and check that they are on the correct branches.
 1. Enter R from work/git/cholera-mapping-pipeline and reinstall taxdat. (N.B. that there are two folders with similar names -- `work/git/cholera-mapping-pipeline` is correct and `work/cholera-mapping-pipeline` is old)
 ```
