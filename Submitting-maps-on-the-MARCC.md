@@ -78,6 +78,15 @@ git clone git@github.com:hopkinsidd/cholera-mapping-output.git cholera-mapping-p
 git clone git@github.com:hopkinsidd/cholera-configs.git cholera-mapping-pipeline/Analysis/configs
 ```
 
+## Every-time setup
+1. Update all Github repositories and check that they are on the correct branches.
+1. Enter R from work/git/cholera-mapping-pipeline and reinstall taxdat. (N.B. that there are two folders with similar names -- `work/git/cholera-mapping-pipeline` is correct and `work/cholera-mapping-pipeline` is old)
+```
+R
+devtools::document("packages/taxdat")
+install.packages("packages/taxdat", type = "source", repos = NULL)
+``` 
+
 ## Submitting jobs
 MARCC uses the SLURM queuing system. The bash script below takes in a directory argument and runs each config file as a separate job array element. One needs only to replace `<userid>` by the MARCC user id, and possibly the array specification depending on the number of configuration files in the directory (note that indexing starts at 0).
 
