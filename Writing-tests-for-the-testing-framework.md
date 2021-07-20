@@ -31,7 +31,7 @@ Any changes you make to files in your cholera-mapping-pipeline directory will al
 1. Document and install taxdat
     - ```cd ~/cmp/packages/taxdat```
     - ```Rscript -e 'devtools::document()'```
-    - ```Rscript -e 'install.packages(".", type "source", repos = NULL)'```
+    - ```Rscript -e 'install.packages(".", type = "source", repos = NULL)'```
 1. Run tests
     - ```cd ~/cmp/packages/taxdat && Rscript -e 'devtools::test()'```
     - ```cd ~/cmp/tests && Rscript testthat.R```
