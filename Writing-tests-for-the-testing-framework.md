@@ -39,6 +39,6 @@ Any changes you make to files in your cholera-mapping-pipeline directory will al
 
 # Write your own tests
 
-Start by making a copy of `run_test.R` as the basis for your test.
+Start by making a copy of [run_test.R](https://github.com/HopkinsIDD/cholera-mapping-pipeline/blob/dev_jk/Analysis/R/run_test.R) as the basis for your test.
 There are lines you can modify (or remove) about how to create the different parts of your test case using the simulation framework.
 For some of the more complicated functions, only the default arguments are used and you'll need to use Rstudio's help or `?` to see the rest of the arguments.  There are examples of arguments for these functions in [create_standardized_testing_data.R](https://github.com/HopkinsIDD/cholera-mapping-pipeline/blob/master/Analysis/R/create_standardized_testing_data.R)
