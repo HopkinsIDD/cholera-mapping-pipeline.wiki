@@ -13,6 +13,12 @@ From a terminal, run
 ```{sh}
 docker pull hopkinsidd/choleramappingpipeline
 ```
+### Mac Specific configuration
+
+1. Open Docker
+1. Click the gear icon in the upper right hand corner
+1. Click Resources from the menu on the left
+1. Ensure that Memory is at least 4GB (default on mac is 2GB). You may want to set more memory if you are doing larger tests, but at least 4GB is required for compiling the STAN model
 
 # Start a docker session
 
