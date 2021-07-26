@@ -1,3 +1,11 @@
+# Get an API key
+
+1. Log into https://cholera-taxonomy.middle-distance.com/
+1. Scroll to the bottom of the page.
+1. Click the Account Button.
+1. Click the API key button
+1. Click Generate New API Key (this will print your API key to screen).
+
 # Setup Docker
 
 You will need to get docker set up on your computer only once, and pull once each time the main branch is updated.
