@@ -39,6 +39,9 @@ Any changes you make to files in your cholera-mapping-pipeline directory will al
 
 # Run tests
 
+1. Some packages are not set up on docker yet
+    - ```sudo apt install libxt-dev```
+    - ```Rscript -e 'install.packages(c("xfun", "kableExtra", "Cairo", "MCMCvis"))'```
 1. Create environment variables for your api key and username
     - ```export CHOLERA_API_USERNAME=<your_email@wherever>```
     - ```export CHOLERA_API_KEY=<your_api_key>```
