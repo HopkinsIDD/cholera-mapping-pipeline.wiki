@@ -17,10 +17,16 @@ Once downloaded, clone the repo `cholera-covariates` into a folder called `Layer
 ```
 cd cholera-mapping-pipeline
 git clone https://github.com/HopkinsIDD/cholera-covariates.git Layers
+```
+
+The file `Layers/covariate_dictionary.yml` contains the covariate metadata which is used when creating the input to the mapping pipeline.
+
+If you need to ingest new covariates to the database lfs pull the content of the covariates
+
+```
 cd Layers
 git lfs pull
 ```
-The file `Layers/covariate_dictionary.yml` contains the covariate metadata which is used when creating the input to the mapping pipeline.
 
 # Installing `taxdat`
 The pipeline relies on the package `taxdat`. Before installing it be sure to copy the Rscript containing your Cholera Taxonomy and postgres credentials to the package folder:
