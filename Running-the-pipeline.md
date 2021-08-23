@@ -3,8 +3,66 @@ This page gives a short description of how to run the pipeline. Currently it is 
 The pipeline is contained in two repositories, `HopkinsIDD/cholera-mapping-pipeline` (public) which contains scripts and the `taxdat` package, and `HoplinsIDD/cholera-covariates` (private) which contains the raw raster covariates used in the pipeline. This page assumes you have access to the latter. 
 
 A general workflow for running the pipeline consists in:
-- writing configuration files (see the Configuration file section)
-- running the pipeline calling the main script `Analysis/scripts/set_parameters.R`
+- writing configuration files (see the [section on config files](https://github.com/HopkinsIDD/cholera-mapping-pipeline/wiki/Configuration-file)
+- running the pipeline calling the main script `Analysis/R/set_parameters.R`
 - producing run reports with scripts in `Analysis/output`
 
-# Running on idmodeling
+# Setting up the repos
+Start by pulling `cholera-mapping-pipeline`:
+
+```git clone https://github.com/HopkinsIDD/cholera-mapping-pipeline.git```
+
+Once downloaded, clone the repo `cholera-covariates` into a folder called `Layers` and lfs pull its content (this may take a while):
+
+```
+cd cholera-mapping-pipeline
+git clone https://github.com/HopkinsIDD/cholera-covariates.git Layers
+cd Layers
+git lfs pull
+```
+The file `Layers/covariate_dictionary.yml` contains the covariate metadata which is used when creating the input to the mapping pipeline. Once the files a pulled you are ready to run a map.
+
+# Installing `taxdat`
+The pipeline relies on the package `taxdat`. Before installing it be sure to copy the Rscript containing your Cholera Taxonomy and postgres credentials to the package folder:
+
+```
+cp Analysis/R/database_api_key.R packages/taxdat/R
+R -e "roxygen2::roxygenize('packages/taxdat')"
+R CMD INSTALL packages/taxdat
+```
+
+# Writing a config
+The pipeline works with a configuration file to specify the parameters of the run. A description of the fileds is given in the [section on config files](https://github.com/HopkinsIDD/cholera-mapping-pipeline/wiki/Configuration-file). We will use the example in `Analysis/configs/example_config.yml`.
+
+# Running the pipeline
+The pipeline is run calling:
+
+```Rscript Analysis/R/set_parameters.R -c Analysis/example_config.yml```
+
+Data and output are written to `Analysis/data`.
+
+An example of SLURM script to run the model on idmodeling is:
+
+```
+#!/bin/bash
+#SBATCH --job-name=run_setup_%j.job
+#SBATCH --output=logs/run_setup_%A_%a.log
+#SBATCH --time=7-00:00
+#SBATCH --mem=15G
+#SBATCH -c 4
+
+echo "Beginning of script"
+date
+TAXDIR=<path_to_cholera-mapping-pipeline>
+CONFIG=$1
+RSCRIPT=/opt/R/4.0.3/bin/Rscript
+
+cd $TAXDIR
+
+$RSCRIPT $TAXDIR/Analysis/R/set_parameters.R -c $TAXDIR/$CONFIG  || exit 1
+echo "End of script"
+date
+```
+
+# Build run report
+Reports can be built with `Analysis/output/country_data.Rmd`. This report is currently set up for single country runs.
