@@ -2,4 +2,4 @@ This page gives a short description of how to run the pipeline. Currently it is 
 
 The pipeline is contained in two repositories, `HopkinsIDD/cholera-mapping-pipeline` (public) which contains scripts and the `taxdat` package, and `HoplinsIDD/cholera-covariates` (private) which contains the raw raster covariates used in the pipeline. This page assumes you have access to the latter.
 
-# Running on idemodeling
+# Running on idmodeling
