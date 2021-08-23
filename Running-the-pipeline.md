@@ -3,7 +3,7 @@ This page gives a short description of how to run the pipeline. Currently it is 
 The pipeline is contained in two repositories, `HopkinsIDD/cholera-mapping-pipeline` (public) which contains scripts and the `taxdat` package, and `HoplinsIDD/cholera-covariates` (private) which contains the raw raster covariates used in the pipeline. This page assumes you have access to the latter. 
 
 A general workflow for running the pipeline consists in:
-- writing configuration files (see the [section on config files](https://github.com/HopkinsIDD/cholera-mapping-pipeline/wiki/Configuration-file)
+- writing configuration files (see the [section on config files](https://github.com/HopkinsIDD/cholera-mapping-pipeline/wiki/Configuration-file))
 - running the pipeline calling the main script `Analysis/R/set_parameters.R`
 - producing run reports with scripts in `Analysis/output`
 
