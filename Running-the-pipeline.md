@@ -69,6 +69,10 @@ $RSCRIPT $TAXDIR/Analysis/R/set_parameters.R -c $TAXDIR/$CONFIG  || exit 1
 echo "End of script"
 date
 ```
+and can be run:
 
+```
+sbatch run_map.slurm Analysis/example_config.yml
+```
 # Build run report
 Reports can be built with `Analysis/output/country_data.Rmd`. This report is currently set up for single country runs.
