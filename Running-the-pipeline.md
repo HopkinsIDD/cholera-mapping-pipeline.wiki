@@ -12,6 +12,8 @@ Start by pulling `cholera-mapping-pipeline`:
 
 ```git clone https://github.com/HopkinsIDD/cholera-mapping-pipeline.git```
 
+Currently the pipeline is under active development and branches could present significant differences. At this stage it is recommended to run from branch `dev`. If modifying the pipeline, it is recommended to create a new dev branch `dev_<user initials>` and only do pull requests to `dev`.
+
 Once downloaded, clone the repo `cholera-covariates` into a folder called `Layers` and lfs pull its content (this may take a while):
 
 ```
@@ -19,13 +21,19 @@ cd cholera-mapping-pipeline
 git clone https://github.com/HopkinsIDD/cholera-covariates.git Layers
 ```
 
-The file `Layers/covariate_dictionary.yml` contains the covariate metadata which is used when creating the input to the mapping pipeline.
+The file `Layers/covariate_dictionary.yml` contains the covariate metadata which is used when creating the input to the mapping pipeline. In most cases this repo is only used to read covariates and users should not commit changes to the files in the repo.
 
 If you need to ingest new covariates to the database lfs pull the content of the covariates
 
 ```
 cd Layers
 git lfs pull
+```
+
+Then clone the repo `cholera-configs` into a folder called `configs`:
+
+```
+https://github.com/HopkinsIDD/cholera-configs.git configs
 ```
 
 # Installing `taxdat`
