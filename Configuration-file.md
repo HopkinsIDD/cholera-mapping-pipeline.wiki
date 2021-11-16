@@ -35,14 +35,16 @@ stan:
 
 Argument dictionary
 
+* name: custom name for model run
+* aoi: area of interest, change from the default value only for testing purposes (default: raw)
 * res_space: spatial resolution of the model in km
 * res_time: temporal resolution of the model (default: 1 years)
 * case_definition: suspected means sCh will be used (default: suspected)
 * covariate_choices: refer to https://github.com/HopkinsIDD/cholera-covariates/blob/main/covariate_dictionary.yml
 * data_source: (default: sql)
-* ovrt_metadata_table: yes/no overwrite metadata table (default: no)
-* ingest_covariates: (default: no)
-* ingest_new_covariates: (default: no)
+* ovrt_metadata_table: yes/no overwrite metadata table; should always be no except for integration tests (default: no)
+* ingest_covariates: ingest covariates that are not previously ingested, including new aggregations of existing covariates; used only for covariate ingestion runs (default: no)
+* ingest_new_covariates: creates metadata tables for covariates that have not been previously ingested in any form; used only for covariate ingestion runs (default: no)
 * covar_warmup: yes/no should the GAM warmup should be run (default: yes)
 * censoring: yes/no are observations censored in time in the model? (default: no)
 * aggregate: yes/no are observations aggregated to res_time? (default: yes)
