@@ -52,5 +52,5 @@ Argument dictionary
 * time_effect_autocor: yes/no is there a sum-to-zero constraint on time slice random effects, thus imposing autocorrelation? (default: no)
 * beta_sigma_scale: precision for the prior on regression coefficients (default: 1)
 * sigma_eta_scales: value for scaling the time slice random effects (default: 5)
-* tfrac_thresh: All observations with a tfrac below tfrac_thresh are dropped from the model. "0" should be the default value.
-* set_tfrac: All observations tfracs will be overwritten to the value specified by this argument.
+* tfrac_thresh: All observations with a tfrac below tfrac_thresh are dropped from the model. "0" should be the default value. Do not include this argument unless you want to use it.
+* set_tfrac: All observations tfracs will be overwritten to the value specified by this argument. Do not include this argument unless you want to use it.
