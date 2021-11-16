@@ -20,6 +20,7 @@ ovrt_metadata_table: no
 ingest_covariates: no
 ingest_new_covariates: no
 covar_warmup: yes
+warmup: yes
 censoring: no
 aggregate: yes
 time_effect: yes
@@ -45,7 +46,8 @@ Argument dictionary
 * ovrt_metadata_table: yes/no overwrite metadata table; should always be no except for integration tests (default: no)
 * ingest_covariates: ingest covariates that are not previously ingested, including new aggregations of existing covariates; used only for covariate ingestion runs (default: no)
 * ingest_new_covariates: creates metadata tables for covariates that have not been previously ingested in any form; used only for covariate ingestion runs (default: no)
-* covar_warmup: yes/no should the GAM warmup should be run (default: yes)
+* covar_warmup: yes/no should the GAM warmup should be run with covariates (default: yes)
+* warmup: yes/no should the GAM warmup be run (default: yes)
 * censoring: yes/no are observations censored in time in the model? (default: no)
 * aggregate: yes/no are observations aggregated to res_time? (default: yes)
 * time_effect: yes/no is there a random effect for each time slice
