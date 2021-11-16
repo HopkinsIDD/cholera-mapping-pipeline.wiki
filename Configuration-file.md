@@ -34,20 +34,21 @@ stan:
 ```
 
 Argument dictionary
-res_space: spatial resolution of the model in km
-res_time: temporal resolution of the model (default: 1 years)
-case_definition: suspected means sCh will be used (default: suspected)
-covariate_choices: refer to https://github.com/HopkinsIDD/cholera-covariates/blob/main/covariate_dictionary.yml
-data_source: (default: sql)
-ovrt_metadata_table: yes/no overwrite metadata table (default: no)
-ingest_covariates: (default: no)
-ingest_new_covariates: (default: no)
-covar_warmup: yes/no should the GAM warmup should be run (default: yes)
-censoring: yes/no are observations censored in time in the model? (default: no)
-aggregate: yes/no are observations aggregated to res_time? (default: yes)
-time_effect: yes/no is there a random effect for each time slice
-time_effect_autocor: yes/no is there a sum-to-zero constraint on time slice random effects, thus imposing autocorrelation? (default: no)
-beta_sigma_scale: precision for the prior on regression coefficients (default: 1)
-sigma_eta_scales: value for scaling the time slice random effects (default: 5)
-tfrac_thresh: All observations with a tfrac below tfrac_thresh are dropped from the model. "0" should be the default value.
-set_tfrac: All observations tfracs will be overwritten to the value specified by this argument.
+
+* res_space: spatial resolution of the model in km
+* res_time: temporal resolution of the model (default: 1 years)
+* case_definition: suspected means sCh will be used (default: suspected)
+* covariate_choices: refer to https://github.com/HopkinsIDD/cholera-covariates/blob/main/covariate_dictionary.yml
+* data_source: (default: sql)
+* ovrt_metadata_table: yes/no overwrite metadata table (default: no)
+* ingest_covariates: (default: no)
+* ingest_new_covariates: (default: no)
+* covar_warmup: yes/no should the GAM warmup should be run (default: yes)
+* censoring: yes/no are observations censored in time in the model? (default: no)
+* aggregate: yes/no are observations aggregated to res_time? (default: yes)
+* time_effect: yes/no is there a random effect for each time slice
+* time_effect_autocor: yes/no is there a sum-to-zero constraint on time slice random effects, thus imposing autocorrelation? (default: no)
+* beta_sigma_scale: precision for the prior on regression coefficients (default: 1)
+* sigma_eta_scales: value for scaling the time slice random effects (default: 5)
+* tfrac_thresh: All observations with a tfrac below tfrac_thresh are dropped from the model. "0" should be the default value.
+* set_tfrac: All observations tfracs will be overwritten to the value specified by this argument.
