@@ -37,6 +37,7 @@ stan:
 Argument dictionary
 
 * name: custom name for model run
+* OCs: list of OCs that should be used as model input data; if none are listed, all available OCs are used (default: )
 * aoi: area of interest, change from the default value only for testing purposes (default: raw)
 * res_space: spatial resolution of the model in km
 * res_time: temporal resolution of the model (default: 1 years)
