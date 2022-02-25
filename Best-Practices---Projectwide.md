@@ -24,3 +24,12 @@ As of 25 Feb 2022, model diagnostic reports include: data comparison report and 
 1. Commit intermediate model output files to the appropriate `cholera-mapping-output` folder (Only perform this step for report/manuscript final runs). There may not be intermediate model output files for the model diagnostic reports. However, there were intermediate model output files generated in the creation of the Dec 2021 Gavi report and these should be committed to `cholera-mapping-output`.
 1. Update the Kanban board status
 1. Post the diagnostic reports in `cholera-taxonomy` Slack channel.
+
+# Triangular workflow and merging Github branches
+Checklist for Github workflow and merging branches. For additional detail, we are roughly following the Integration-Manager workflow described [here](https://git-scm.com/book/tl/v2/Distributed-Git-Distributed-Workflows) except individuals work on branches and not forks.
+For the following checklist, assume that `dev` is the production branch and you're making updates on `dev_a`. You will start by making a new branch called `dev_a` from `dev`. All of your code changes will be made in `dev_a`. Test that `dev_a` works as expected, ideally by writing unit tests or running a map or both.
+1. Submit a PR for `dev` into `dev_a` and review changes. After reviewing and resolving conflicts, merge `dev` into `dev_a`.
+1. Submit a PR for `dev_a` into `dev` and review changes.
+1. Test that `dev_a` works as expected, ideally by running unit tests, integration tests, a map, or one or more of the above.
+1. If tests produce the expected results, merge the pull request.
+1. If you no longer intend to make changes to `dev_a`, delete the branch. If there are more changes to make, continue working in `dev_a` and follow these steps again from the top when ready to merge.
