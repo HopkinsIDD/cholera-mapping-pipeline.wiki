@@ -36,6 +36,9 @@ Then clone the repo `cholera-configs` into a folder called `configs`:
 https://github.com/HopkinsIDD/cholera-configs.git configs
 ```
 
+# Style
+Find the pinned note in the Slack channel `cholera-taxonomy` that discusses a "pre-commit" file. Download the pre-commit file and move it to `cholera-taxonomy/.git/hooks`.
+
 # Installing `taxdat`
 The pipeline relies on the package `taxdat`. Before installing it be sure to copy the Rscript containing your Cholera Taxonomy and postgres credentials to the package folder:
 
