@@ -1,6 +1,7 @@
 Welcome to the cholera-mapping-pipeline wiki!
 
 Reference pages
+* [Best Practices](https://github.com/HopkinsIDD/cholera-mapping-pipeline/wiki/Best-Practices)
 * [Configuration file](https://github.com/HopkinsIDD/cholera-mapping-pipeline/wiki/Configuration-file)
 * [Running the pipeline](https://github.com/HopkinsIDD/cholera-mapping-pipeline/wiki/Running-the-pipeline)
 * [Submitting maps on the MARCC](https://github.com/HopkinsIDD/cholera-mapping-pipeline/wiki/Submitting-maps-on-the-MARCC)
