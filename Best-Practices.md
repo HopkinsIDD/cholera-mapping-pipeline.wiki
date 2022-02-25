@@ -5,7 +5,9 @@ Checklist to run through when running a map on `cholera-mapping-pipeline`.
 1. Commit the reviewed config file to `cholera-configs`.
 1. Check which branch you are on in `cholera-mapping-pipeline`.
 1. Git pull in `cholera-configs` and `cholera-mapping-pipeline`.
-1. Remove uncommitted changes in `cholera-mapping-pipeline`.
+1. Revert uncommitted changes to files `git reset --hard`
+1. Remove uncommitted files `git clean -fxd`
+1. Re-create `database_api_key.R`
 1. Review the `cholera-configs` Github Kanban board and issues for notes on the run you plan to launch.
 1. Reinstall taxdat.
 1. Check for and remove old data files in the data folder that might be related to your model run.
