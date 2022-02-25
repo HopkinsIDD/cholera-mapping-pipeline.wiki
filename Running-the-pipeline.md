@@ -1,4 +1,4 @@
-This page gives a short description of how to run the pipeline. Currently it is only possible to run the pipeline on our local cluster `idmodeling`, or using the docker image as described [the section on writing tests](https://github.com/HopkinsIDD/cholera-mapping-pipeline/wiki/Writing-tests-for-the-testing-framework).
+This page gives a short description of how to run the pipeline. Currently it is only possible to run the pipeline on our local cluster `idmodeling`, or using the docker image as described [the section on writing tests](https://github.com/HopkinsIDD/cholera-mapping-pipeline/wiki/Writing-tests-for-the-testing-framework). Before starting work on the pipeline, you will also want to review the [Best Practices](https://github.com/HopkinsIDD/cholera-mapping-pipeline/wiki/Best-Practices) page for information about the project workflows.
 
 The pipeline is contained in two repositories, `HopkinsIDD/cholera-mapping-pipeline` (public) which contains scripts and the `taxdat` package, and `HoplinsIDD/cholera-covariates` (private) which contains the raw raster covariates used in the pipeline. This page assumes you have access to the latter. 
 
