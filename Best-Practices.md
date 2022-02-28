@@ -3,8 +3,8 @@ Checklist to run through when running a map on `cholera-mapping-pipeline`.
 ## Before launching a run
 1. You and at least one other member of the team should review the config file that will be run.
 1. Commit the reviewed config file to `cholera-configs`.
-1. Check which branch you are on in `cholera-mapping-pipeline`.
-1. Git pull in `cholera-configs` and `cholera-mapping-pipeline`.
+1. Check which branch you are on in `cholera-configs`, `cholera-mapping-pipeline`, and `cholera-covariates`.
+1. Git pull in `cholera-configs`, `cholera-mapping-pipeline`, and `cholera-covariates`.
 1. Revert uncommitted changes to files `git reset --hard`
 1. Remove uncommitted files `git clean -fxd`
 1. Re-create `database_api_key.R`
