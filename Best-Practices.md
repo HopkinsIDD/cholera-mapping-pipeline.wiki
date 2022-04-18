@@ -11,10 +11,13 @@ Checklist to run through when running a map on `cholera-mapping-pipeline`.
 1. Review the `cholera-configs` Github Kanban board and issues for notes on the run you plan to launch.
 1. Reinstall taxdat.
 1. Check for and remove old data files in the data folder that might be related to your model run.
+1. Run `taxdat::add_explicit_file_names_to_config` on your config.
 1. Review the shell (.sh) script that will be used to launch your model run.
 ## After launching a run
 1. Record the branch name(s) for all repos, commit hash for `cholera-mapping-pipeline`, the config settings, and other model launch notes in the Github issue of the `cholera-configs` Kanban board.
 1. Update the Kanban board status
+## Between launching a run, and the run ending
+1. Do not either reinstall taxdat or make changes to the git repo.
 ## After the run is done
 1. Review the model logs to see if the run finished successfully.
 1. Commit the model logs to the appropriate `cholera-configs` folder.
