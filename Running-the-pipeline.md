@@ -87,3 +87,53 @@ sbatch run_map.slurm Analysis/example_config.yml
 ```
 # Build run report
 Reports can be built with `Analysis/output/country_data.Rmd`. This report is currently set up for single country runs.
+
+
+# Segmented Job
+
+You may want to submit jobs so that the data preparation is done in one job and the stan submission is done in another job (these sections have different space/core requirements).  You could use two scripts stan_not_included.sh (first) and stan_included.sh (second): 
+
+```
+#!/bin/bash
+#SBATCH --job-name=run_setup_%j.job
+#SBATCH --nodelist=idmodeling2
+#SBATCH --output=logs/run_setup_%A_%a_preparation.log
+#SBATCH --time=1-00:00
+#SBATCH --mem=15G
+
+echo "Beginning of script"
+date
+TAXDIR=<path_to_cholera-mapping-pipeline>
+CONFIG=$1
+RSCRIPT=/opt/R/4.0.3/bin/Rscript
+
+cd $TAXDIR
+export CHOLERA_SKIP_STAN=TRUE
+$RSCRIPT $TAXDIR/Analysis/R/set_parameters.R -c $TAXDIR/$CONFIG  || exit 1
+sbatch stan_included.sh
+echo "End of script"
+date
+```
+
+and
+
+```
+#!/bin/bash
+#SBATCH --job-name=run_setup_%j.job
+#SBATCH --output=logs/run_setup_%A_%a_stan.log
+#SBATCH --time=7-00:00
+#SBATCH --mem=15G
+#SBATCH -c 4
+
+echo "Beginning of script"
+date
+TAXDIR=<path_to_cholera-mapping-pipeline>
+CONFIG=$1
+RSCRIPT=/opt/R/4.0.3/bin/Rscript
+
+cd $TAXDIR
+export CHOLERA_SKIP_STAN=FALSE
+$RSCRIPT $TAXDIR/Analysis/R/set_parameters.R -c $TAXDIR/$CONFIG  || exit 1
+echo "End of script"
+date
+```
