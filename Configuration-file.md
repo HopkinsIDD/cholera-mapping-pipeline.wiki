@@ -55,7 +55,7 @@ Argument dictionary
 * time_effect_autocor: yes/no is there a sum-to-zero constraint on time slice random effects, thus imposing autocorrelation? (default: no)
 * beta_sigma_scale: precision for the prior on regression coefficients (default: 1)
 * sigma_eta_scale: value for scaling the time slice random effects (default: 5)
-* tfrac_thresh: All observations with a tfrac below tfrac_thresh are dropped from the model. "0" should be the default value. Do not include this argument unless you want to use it.
+* tfrac_thresh: All observations with a tfrac below tfrac_thresh are dropped from the model. Do not include this argument unless you want to use it. (default: 0)
 * set_tfrac: All observations tfracs will be overwritten to the value specified by this argument. Do not include this argument unless you want to use it.
 * use_weights: Apply alternate weights to observations contributing to the likelihood. 8/2022 This option is obsolete as we do not anticipate using this method. (default: no)
-* use_pop_weight: Weight 20 x 20 km grid cells according to their 1 x 1 km subgridded population weight. A weight of 0.9 means that 90% of the population in the 20x20 km grid cell should be used as the denominator in the incidence rate calculation for that grid cell (i.e. 10% of the 1x1 km subgrid cells fall outside of the observation's location period border (default: yes)
+* use_pop_weight: Weight 20 x 20 km grid cells according to their 1 x 1 km subgridded population weight. A weight of 0.9 means that 90% of the population in the 20x20 km grid cell should be used as the denominator in the incidence rate calculation for that grid cell (i.e. 10% of the 1x1 km subgrid cells fall outside of the observation's location period border) (default: yes)
