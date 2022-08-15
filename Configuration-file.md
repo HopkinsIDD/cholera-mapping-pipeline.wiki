@@ -12,11 +12,7 @@ smoothing_period: 1
 case_definition: suspected
 start_time: '2016-01-01'
 end_time: '2020-12-31'
-covariate_choices:
-- dist_to_water
-- dist_to_coast
-- water_access
-- san_access
+covariate_choices: ['dist_to_water', 'dist_to_coast', 'water_access', 'san_access']
 data_source: sql
 ovrt_metadata_table: no
 ingest_covariates: no
@@ -31,9 +27,10 @@ tfrac_thresh: 0.25
 use_pop_weight: yes
 beta_sigma_scale: 1.0
 sigma_eta_scale: 5
+genquant: 'update_yearly_dagar_timevary_speedup_flexible_generate.stn'
 stan:
   ncores: 2
-  model: update_yearly_dagar_timevary_speedup_flexible.stan
+  model: 'update_yearly_dagar_timevary_speedup_flexible.stan'
   niter: 5
   recompile: yes
 ```
