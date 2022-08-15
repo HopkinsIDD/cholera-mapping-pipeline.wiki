@@ -27,10 +27,10 @@ tfrac_thresh: 0.25
 use_pop_weight: yes
 beta_sigma_scale: 1.0
 sigma_eta_scale: 5
-genquant: 'update_yearly_dagar_timevary_speedup_flexible_generate.stn'
 stan:
   ncores: 2
   model: 'update_yearly_dagar_timevary_speedup_flexible.stan'
+  genquant: 'update_yearly_dagar_timevary_speedup_flexible_generate.stan'
   niter: 5
   recompile: yes
 ```
