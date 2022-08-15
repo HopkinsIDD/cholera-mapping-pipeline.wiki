@@ -1,7 +1,7 @@
-Here is an example configuration file.
+Here is an example configuration file with the baseline model settings, as of August 2022.
 
 ```
-name: KEN_2015_2019_20km
+name: KEN_2016_2020_20km
 taxonomy: taxonomy-working/working-entry1
 countries: KEN
 countries_name: KEN
@@ -10,22 +10,25 @@ res_space: 20
 res_time: 1 years
 smoothing_period: 1
 case_definition: suspected
-start_time: '2015-01-01'
-end_time: '2015-01-31'
+start_time: '2016-01-01'
+end_time: '2020-12-31'
 covariate_choices:
 - dist_to_water
+- dist_to_coast
 - water_access
+- san_access
 data_source: sql
 ovrt_metadata_table: no
 ingest_covariates: no
 ingest_new_covariates: no
 covar_warmup: yes
 warmup: yes
-censoring: no
+censoring: yes
 aggregate: yes
 time_effect: yes
 time_effect_autocor: no
 tfrac_thresh: 0.25
+use_pop_weight: yes
 beta_sigma_scale: 1.0
 sigma_eta_scale: 5
 stan:
