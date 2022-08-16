@@ -38,6 +38,8 @@ stan:
 Argument dictionary
 
 * name: custom name for model run
+* countries: location ID in the middle distance database
+* countries_name: custom location name
 * OCs: list of OCs that should be used as model input data; if none are listed, all available OCs are used (default: )
 * aoi: area of interest, change from the default value only for testing purposes (default: raw)
 * res_space: spatial resolution of the model in km
