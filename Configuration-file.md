@@ -3,17 +3,17 @@ Here is an example configuration file with the baseline model settings, as of Au
 ```
 name: KEN_2016_2020_20km
 taxonomy: taxonomy-working/working-entry1
-countries: KEN
-countries_name: KEN
+countries: ['405']
+countries_name: ['KEN']
 aoi: raw
 res_space: 20
-res_time: 1 years
+res_time: '1 years'
 smoothing_period: 1
-case_definition: suspected
+case_definition: 'suspected'
 start_time: '2016-01-01'
 end_time: '2020-12-31'
 covariate_choices: ['dist_to_water', 'dist_to_coast', 'water_access', 'san_access']
-data_source: sql
+data_source: 'sql'
 ovrt_metadata_table: no
 ingest_covariates: no
 ingest_new_covariates: no
