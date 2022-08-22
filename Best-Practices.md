@@ -20,12 +20,12 @@ Checklist to run through when running a map on `cholera-mapping-pipeline`.
 1. Do not either reinstall taxdat or make changes to the git repo.
 ## After the run is done
 1. Review the model logs to see if the run finished successfully.
-1. Commit the model logs to the appropriate `cholera-configs` folder.
+1. Commit the model logs to the appropriate `cholera-mapping-reports` folder.
 1. Commit the Stan-generated model files to the appropriate `cholera-mapping-output` folder (Only perform this step for report/manuscript final runs).
 1. Update the Kanban board status
 ## After the model diagnostic reports are run
 As of 25 Feb 2022, model diagnostic reports include: data comparison report and country data report RMD files
-1. Commit the html diagnostic files to the appropriate `cholera-configs` folder.
+1. Commit logs and diagnostic reports to the appropriate `cholera-mapping-reports` folder.
 1. Commit intermediate model output files to the appropriate `cholera-mapping-output` folder (Only perform this step for report/manuscript final runs). There may not be intermediate model output files for the model diagnostic reports. However, there were intermediate model output files generated in the creation of the Dec 2021 Gavi report and these should be committed to `cholera-mapping-output`.
 1. Update the Kanban board status
 1. Post the diagnostic reports in `cholera-taxonomy` Slack channel.
