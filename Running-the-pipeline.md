@@ -36,6 +36,18 @@ Then clone the repo `cholera-configs` into a folder called `configs`:
 https://github.com/HopkinsIDD/cholera-configs.git configs
 ```
 
+Clone the repo `cholera-mapping-output` into a folder called `Analysis/data`: 
+
+```
+git clone git@github.com:HopkinsIDD/cholera-mapping-output.git
+```
+
+Clone the repo cholera-mapping-reports to a folder that will store logs and diagnostic reports from production runs:
+
+```
+git clone git@github.com:HopkinsIDD/cholera-mapping-reports.git
+```
+
 ## Dealing with large repositories
 
 If you have trouble checking out branches in a repo with large file storage (`cholera-covariates`, `cholera-mapping-output`, `cholera-mapping-reports`), follow the next steps to resolve this issue.
