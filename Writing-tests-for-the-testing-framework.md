@@ -65,3 +65,13 @@ Any changes you make to files in your cholera-mapping-pipeline directory will al
 Start by making a copy of [run_test.R](https://github.com/HopkinsIDD/cholera-mapping-pipeline/blob/dev_jk/Analysis/R/run_test.R) as the basis for your test.
 There are lines you can modify (or remove) about how to create the different parts of your test case using the simulation framework.
 For some of the more complicated functions, only the default arguments are used and you'll need to use Rstudio's help or `?` to see the rest of the arguments.  There are examples of arguments for these functions in [create_standardized_testing_data.R](https://github.com/HopkinsIDD/cholera-mapping-pipeline/blob/master/Analysis/R/create_standardized_testing_data.R)
+
+# Test case terminology
+## Covariates
+1. `nonspatial`: `nonspatial==TRUE` means the covariate is spatially varied in a random way. 
+2. `nontemporal`: `nontermpoal==TRUE` means the covariate is termporally varied in a random way.  
+3. `spatially_smoothed`: `spatially_smoothed==TRUE` means the covariate is spatially smoothed and covairate across different grid cells is correlated. 
+4. `temporally_smoothed`: `temporally_smoothed==TRUE` means the covariate is termporally smoothed and covairate across different years is correlated. 
+5. `polygonal`: 
+6. `radiating`:
+7. `constant`
