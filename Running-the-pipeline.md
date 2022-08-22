@@ -36,6 +36,17 @@ Then clone the repo `cholera-configs` into a folder called `configs`:
 https://github.com/HopkinsIDD/cholera-configs.git configs
 ```
 
+## Dealing with large repositories
+
+If you have trouble checking out branches in a repo with large file storage (`cholera-covariates`, `cholera-mapping-output`, `cholera-mapping-reports`), follow the next steps to resolve this issue.
+
+```
+export GIT_LFS_SKIP_SMUDGE=true
+git checkout <branch>
+unset GIT_LFS_SKIP_SMUDGE
+git lfs pull
+```
+
 # Style
 Find the pinned note in the Slack channel `cholera-taxonomy` that discusses a "pre-commit" file. Download the pre-commit file and move it to `cholera-taxonomy/.git/hooks`.
 
