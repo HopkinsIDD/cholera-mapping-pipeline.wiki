@@ -55,7 +55,7 @@ We don't need the whole covariates for marcc submissions, so we only pretend to 
 ```
 cd /data/aazman1/$USER/cholera-mapping-pipeline/
 mkdir /data/aazman1/$USER/cholera-mapping-pipeline/Layers
-touch /data/aazman1/$USER/Layers/cholera-mapping-pipeline/covariate_dictionary.yml
+touch /data/aazman1/$USER/cholera-mapping-pipeline/Layers/covariate_dictionary.yml
 ```
 
 ## Module setup
