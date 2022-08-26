@@ -48,12 +48,14 @@ git clone https://github.com/HopkinsIDD/cholera-configs.git
 ln -s /data/aazman1/$USER/cholera-configs /data/aazman1/$USER/cholera-mapping-pipeline/Analysis/configs
 ```
 
-### Fake cholera-covariatesw
+### Fake cholera-covariates
+
+We don't need the whole covariates for marcc submissions, so we only pretend to have it.
 
 ```
-cd /data/aazman1/$USER
-mkdir /data/aazman1/$USER/Layers
-touch /data/aazman1/$USER/Layers/covariate_dictionary.yml
+cd /data/aazman1/$USER/cholera-mapping-pipeline/
+mkdir /data/aazman1/$USER/cholera-mapping-pipeline/Layers
+touch /data/aazman1/$USER/Layers/cholera-mapping-pipeline/covariate_dictionary.yml
 ```
 
 ## Module setup
