@@ -48,6 +48,13 @@ git clone https://github.com/HopkinsIDD/cholera-configs.git
 ln -s /data/aazman1/$USER/cholera-configs /data/aazman1/$USER/cholera-mapping-pipeline/Analysis/configs
 ```
 
+### Fake cholera-covariatesw
+
+```
+cd /data/aazman1/$USER
+mkdir /data/aazman1/$USER/Layers
+touch /data/aazman1/$USER/Layers/covariate_dictionary.yml
+```
 
 ## Module setup
 
