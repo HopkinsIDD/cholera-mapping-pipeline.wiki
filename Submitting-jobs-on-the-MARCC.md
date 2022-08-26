@@ -34,6 +34,7 @@ On the login node, run:
 
 ```
 cd /data/aazman1/$USER
+ml git-lfs
 git clone https://github.com/HopkinsIDD/cholera-mapping-output.git -b <output branch>
 ln -s /data/aazman1/$USER/cholera-mapping-output /data/aazman1/$USER/cholera-mapping-pipeline/Analysis/data
 ```
