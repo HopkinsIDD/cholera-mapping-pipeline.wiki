@@ -35,7 +35,19 @@ On the login node, run:
 ```
 cd /data/aazman1/$USER
 git clone https://github.com/HopkinsIDD/cholera-mapping-output.git -b <output branch>
+ln -s /data/aazman1/$USER/cholera-mapping-output /data/aazman1/$USER/cholera-mapping-pipeline/Analysis/data
 ```
+
+### Clone cholera-configs
+
+On the login node, run:
+
+```
+cd /data/aazman1/$USER
+git clone https://github.com/HopkinsIDD/cholera-configs.git
+ln -s /data/aazman1/$USER/cholera-configs /data/aazman1/$USER/cholera-mapping-pipeline/Analysis/configs
+```
+
 
 ## Module setup
 
@@ -46,10 +58,10 @@ If loading the modules manually, remember to include `module purge` before loadi
 ## First time installation
 
 
-### Submit the [mark setup submission script](https://github.com/HopkinsIDD/cholera-mapping-pipeline/blob/marcc_submission/marcc_install_cmdstan.sh)
+### Submit the [mark setup submission script](https://github.com/HopkinsIDD/cholera-mapping-pipeline/blob/marcc_submission/marcc_submission_scripts/marcc_install_cmdstan.sh)
 
 ```
-sbatch /data/aazman1/$USER/cholera-mapping-pipeline/marcc_install_cmdstan.sh
+sbatch /data/aazman1/$USER/cholera-mapping-pipeline/marcc_submission_scripts/marcc_install_cmdstan.sh
 ```
 
 ## Every time
