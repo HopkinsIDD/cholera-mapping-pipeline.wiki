@@ -48,7 +48,9 @@ If loading the modules manually, remember to include `module purge` before loadi
 
 ### Submit the [mark setup submission script](https://github.com/HopkinsIDD/cholera-mapping-pipeline/blob/marcc_submission/marcc_install_cmdstan.sh)
 
+```
 sbatch /data/aazman1/$USER/cholera-mapping-pipeline/marcc_install_cmdstan.sh
+```
 
 ## Every time
 
