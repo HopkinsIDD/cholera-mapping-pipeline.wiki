@@ -51,7 +51,7 @@ ln -s /data/aazman1/$USER/cholera-configs /data/aazman1/$USER/cholera-mapping-pi
 
 ## Module setup
 
-MARCC uses modules to allow users to load software packages that can be individually loaded with the command `ml` (as described [here](https://www.marcc.jhu.edu/getting-started/software/)). Some R packages have specific version requirements to work together (`sf`, `rgdal`, `rgeos`, etc..), for which specific setups have been prepared by MARCC maintainers. See [a submission script](https://github.com/HopkinsIDD/cholera-mapping-pipeline/blob/marcc_submission/marcc_install_cmdstan.sh) for the modules we use.
+MARCC uses modules to allow users to load software packages that can be individually loaded with the command `ml` (as described [here](https://www.marcc.jhu.edu/getting-started/software/)). Some R packages have specific version requirements to work together (`sf`, `rgdal`, `rgeos`, etc..), for which specific setups have been prepared by MARCC maintainers. See [a submission script](https://github.com/HopkinsIDD/cholera-mapping-pipeline/blob/marcc_submission/marcc_submission_scripts/marcc_install_cmdstan.sh) for the modules we use.
 
 If loading the modules manually, remember to include `module purge` before loading modules as part of a submission script. MARCC has default modules, and in order to run more smoothly across users, we assume there are no default modules.
 
