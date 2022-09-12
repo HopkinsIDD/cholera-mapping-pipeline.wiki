@@ -1,3 +1,5 @@
+This page refers to adding new covariates in the old pipeline.
+
 ## Creating a config entry
 
 The first step to adding a covariate 
