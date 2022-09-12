@@ -1,5 +1,6 @@
 Here are step-by-step directions for submitting maps on the MARCC. Currently the data must be pulled on idmodeling and copied over to the MARCC, where the only the Stan model will be run.
 
+[Here is the reference to MARCC documentation.](https://www.arch.jhu.edu/access/user-guide/)
 If you don't have an account yet, you should start by requesting one [here](https://www.marcc.jhu.edu/request-an-account/).
 
 ## Login to the MARCC from the terminal
