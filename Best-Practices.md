@@ -1,5 +1,5 @@
 # Running maps
-Checklist to run through when running a map on `cholera-mapping-pipeline`.
+Checklist to run through when running a map on `cholera-mapping-pipeline` using the old pipeline.
 ## Before launching a run
 1. You and at least one other member of the team should review the config file that will be run.
 1. Commit the reviewed config file to `cholera-configs`.
@@ -16,19 +16,28 @@ Checklist to run through when running a map on `cholera-mapping-pipeline`.
 ## After launching a run
 1. Record the branch name(s) for all repos, commit hash for `cholera-mapping-pipeline`, the config settings, and other model launch notes in the Github issue of the `cholera-configs` Kanban board.
 1. Update the Kanban board status
+
 ## Between launching a run, and the run ending
 1. Do not either reinstall taxdat or make changes to the git repo.
+1. For many production runs, the data pull and diagnostic reports may be run on idmodeling but the Stan model is run on ARCH Rockfish cluster. In these situations, model files may be transferred between the two servers using the `scp` or `rsync` commands.
+
 ## After the run is done
 1. Review the model logs to see if the run finished successfully.
-1. Commit the model logs to the appropriate `cholera-mapping-reports` folder.
-1. Commit the Stan-generated model files to the appropriate `cholera-mapping-output` folder (Only perform this step for report/manuscript final runs).
-1. Update the Kanban board status
+1. Always generate the country data report. Generate the data comparison report and generated quantities report as appropriate to the purpose of the model run. (Run all three for final production runs.)
+1. Update the Kanban board status as appropriate
+1. 
+
 ## After the model diagnostic reports are run
 As of 25 Feb 2022, model diagnostic reports include: data comparison report and country data report RMD files
 1. Commit logs and diagnostic reports to the appropriate `cholera-mapping-reports` folder.
 1. Commit intermediate model output files to the appropriate `cholera-mapping-output` folder (Only perform this step for report/manuscript final runs). There may not be intermediate model output files for the model diagnostic reports. However, there were intermediate model output files generated in the creation of the Dec 2021 Gavi report and these should be committed to `cholera-mapping-output`.
 1. Update the Kanban board status
 1. Post the diagnostic reports in `cholera-taxonomy` Slack channel.
+
+## For production runs
+1. Commit all **approved **model input and output model files to the appropriate `cholera-mapping-output` folder.
+1. If you are in the process of running models for a production run but the model is not yet approved, you do not need to commit model files to the `cholera-mapping-output` repository. Instead, you may use `scp` or `rsync` for large file transfer. 
+1. **Do NOT delete any model files that may eventually become an approved production run.** If, for example, you are running variations of a production run to see if we can improve model fit, do not delete the original Stan model output.
 
 # Triangular workflow and merging Github branches
 Checklist for Github workflow and merging branches. For additional detail, we are roughly following the Integration-Manager workflow described [here](https://git-scm.com/book/tl/v2/Distributed-Git-Distributed-Workflows) except individuals work on branches and not forks.
