@@ -13,6 +13,11 @@ case_definition: 'suspected'
 start_time: '2016-01-01'
 end_time: '2020-12-31'
 covariate_choices: ['dist_to_water', 'dist_to_coast', 'water_access', 'san_access']
+covariate_transformations: 
+ - name: 'pop_1_years_20_20'
+   transform_name: 'log_pop'
+   transform_function: !expr |
+    .Primitive("log")
 data_source: 'sql'
 ovrt_metadata_table: no
 ingest_covariates: no
@@ -46,6 +51,7 @@ Argument dictionary
 * res_time: temporal resolution of the model (default: 1 years)
 * case_definition: suspected means sCh will be used (default: suspected)
 * covariate_choices: refer to https://github.com/HopkinsIDD/cholera-covariates/blob/main/covariate_dictionary.yml
+* covariate_transformations: a list of covariates that need to be transformed (e.g., log scale). 'name' refers to the name of the covariate that need to be transformed and the name could be found in the covar_cube. 'transform_name': the name of the newly transformed covariate. 'transformation_function': to specify the transformation function for a specific covariate. the function format is: "!expr |" followed by the actual function. 
 * data_source: (default: sql)
 * ovrt_metadata_table: yes/no overwrite metadata table; should always be no except for integration tests (default: no)
 * ingest_covariates: ingest covariates that are not previously ingested, including new aggregations of existing covariates; used only for covariate ingestion runs (default: no)
