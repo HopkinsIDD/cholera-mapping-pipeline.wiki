@@ -25,7 +25,6 @@ Checklist to run through when running a map on `cholera-mapping-pipeline` using 
 1. Review the model logs to see if the run finished successfully.
 1. Always generate the country data report. Generate the data comparison report and generated quantities report as appropriate to the purpose of the model run. (Run all three for final production runs.)
 1. Update the Kanban board status as appropriate
-1. 
 
 ## After the model diagnostic reports are run
 As of 25 Feb 2022, model diagnostic reports include: data comparison report and country data report RMD files
@@ -33,6 +32,7 @@ As of 25 Feb 2022, model diagnostic reports include: data comparison report and 
 1. Commit intermediate model output files to the appropriate `cholera-mapping-output` folder (Only perform this step for report/manuscript final runs). There may not be intermediate model output files for the model diagnostic reports. However, there were intermediate model output files generated in the creation of the Dec 2021 Gavi report and these should be committed to `cholera-mapping-output`.
 1. Update the Kanban board status
 1. Post the diagnostic reports in `cholera-taxonomy` Slack channel.
+1. Team members should then post comments on the Kanban board issue after reviewing diagnostic reports. Additional information on approving runs may be found on [this wiki page](https://github.com/HopkinsIDD/cholera-mapping-pipeline/wiki/Approving-Production-Runs).
 
 ## For production runs
 1. Commit all **approved **model input and output model files to the appropriate `cholera-mapping-output` folder.
