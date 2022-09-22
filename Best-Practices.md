@@ -37,7 +37,7 @@ As of 25 Feb 2022, model diagnostic reports include: data comparison report and 
 ## For production runs
 1. Commit all **approved **model input and output model files to the appropriate `cholera-mapping-output` folder.
 1. If you are in the process of running models for a production run but the model is not yet approved, you do not need to commit model files to the `cholera-mapping-output` repository. Instead, you may use `scp` or `rsync` for large file transfer. 
-1. **Do NOT delete any model files that may eventually become an approved production run.** If, for example, you are running variations of a production run to see if we can improve model fit, do not delete the original Stan model output.
+1. **Do NOT delete any model files that may eventually become an approved production run.** If, for example, you are running variations of a production run to see if we can improve model fit, do not delete the original Stan model output. To avoid accidental overwriting, we recommend transferring files to **empty folders**.
 
 # Triangular workflow and merging Github branches
 Checklist for Github workflow and merging branches. For additional detail, we are roughly following the Integration-Manager workflow described [here](https://git-scm.com/book/tl/v2/Distributed-Git-Distributed-Workflows) except individuals work on branches and not forks.
