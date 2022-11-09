@@ -25,6 +25,7 @@ ingest_new_covariates: no
 covar_warmup: yes
 warmup: yes
 censoring: yes
+censoring_thresh: 0.75
 aggregate: yes
 time_effect: yes
 time_effect_autocor: no
@@ -59,6 +60,7 @@ Argument dictionary
 * covar_warmup: yes/no should the GAM warmup should be run with covariates (default: yes)
 * warmup: yes/no should the GAM warmup be run (default: yes)
 * censoring: yes/no are observations censored in time in the model? (default: no)
+* censoring_thresh: 
 * aggregate: yes/no are observations aggregated to res_time? (default: yes)
 * time_effect: yes/no is there a random effect for each time slice
 * time_effect_autocor: yes/no is there a sum-to-zero constraint on time slice random effects, thus imposing autocorrelation? (default: no)
