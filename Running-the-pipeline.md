@@ -108,6 +108,16 @@ and can be run:
 ```
 sbatch run_map.slurm Analysis/example_config.yml
 ```
+
+## Environmental variables
+Environmental variables (envvars) may be set at runtime in order to specify run-specific options. The following envvars are available:
+* CHOLERA_API_USERNAME
+* CHOLERA_API_KEY
+* CHOLERA_API_WEBSITE: toggles data pull from live database or database snapshot on idmodeling
+* CHOLERA_SQL_USERNAME
+* CHOLERA_SQL_PASSWORD
+* CHOLERA_SQL_WEBSITE: toggles data pull from live database or database snapshot on idmodeling
+
 # Build run report
 Reports can be built with `Analysis/output/country_data.Rmd`. This report is currently set up for single country runs.
 
