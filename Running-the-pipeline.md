@@ -112,11 +112,22 @@ sbatch run_map.slurm Analysis/example_config.yml
 ## Environmental variables
 In the old pipeline, environmental variables (envvars) may be set at runtime in order to specify run-specific options. The following envvars are available:
 
-* CHOLERA_API_USERNAME: (default: NONE, which has the effect from pulling the envvar from the file "Analysis/R/database_api_key.R")
-* CHOLERA_API_KEY: (default: NONE, which has the effect from pulling the envvar from the file "Analysis/R/database_api_key.R")
+_set_parameters.R_
+
+* CHOLERA_CONFIG: (default: "config.yml")
+* CHOLERA_ON_MARCC: (default: FALSE)
+* PRODUCTION_RUN: (default: TRUE)
+* REINSTALL_TAXDAT: (default: TRUE)
+* CHOLERA_SKIP_sTAN: stops running after prepare_initial_values.R (default: FALSE)
+
+
+_prepare_map_data_revised.R_
+
+* CHOLERA_API_USERNAME: (default: "NONE", which has the effect from pulling the envvar from the file "Analysis/R/database_api_key.R")
+* CHOLERA_API_KEY: (default: "NONE", which has the effect from pulling the envvar from the file "Analysis/R/database_api_key.R")
 * CHOLERA_API_WEBSITE: Only one option is available (default: "", which has the effect of pulling from the middle-distance website).
-* CHOLERA_SQL_USERNAME: (default: NONE, which has the effect from pulling the envvar from the file "Analysis/R/database_api_key.R")
-* CHOLERA_SQL_PASSWORD: (default: NONE, which has the effect from pulling the envvar from the file "Analysis/R/database_api_key.R")
+* CHOLERA_SQL_USERNAME: (default: "NONE", which has the effect from pulling the envvar from the file "Analysis/R/database_api_key.R")
+* CHOLERA_SQL_PASSWORD: (default: "NONE", which has the effect from pulling the envvar from the file "Analysis/R/database_api_key.R")
 * CHOLERA_SQL_WEBSITE: Specify the website from which the SQL data pull should be made. Enables pulling data from the database snapshot on idmodeling when the value is 'localhost' (default: "", which has the effect of pulling from the middle-distance website).
 
 # Build run report
