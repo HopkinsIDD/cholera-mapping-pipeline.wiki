@@ -110,7 +110,8 @@ sbatch run_map.slurm Analysis/example_config.yml
 ```
 
 ## Environmental variables
-Environmental variables (envvars) may be set at runtime in order to specify run-specific options. The following envvars are available:
+In the old pipeline, environmental variables (envvars) may be set at runtime in order to specify run-specific options. The following envvars are available:
+
 * CHOLERA_API_USERNAME: (default: NONE, which has the effect from pulling the envvar from the file "Analysis/R/database_api_key.R")
 * CHOLERA_API_KEY: (default: NONE, which has the effect from pulling the envvar from the file "Analysis/R/database_api_key.R")
 * CHOLERA_API_WEBSITE: Only one option is available (default: "", which has the effect of pulling from the middle-distance website).
