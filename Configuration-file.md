@@ -30,6 +30,7 @@ aggregate: yes
 time_effect: yes
 time_effect_autocor: no
 tfrac_thresh: 0.25
+sfrac_thresh: 1e-3
 use_pop_weight: yes
 beta_sigma_scale: 1.0
 sigma_eta_scale: 5
@@ -43,35 +44,54 @@ stan:
   recompile: yes
 ```
 
-Argument dictionary
+# Argument dictionary
 
-* name: custom name for model run
-* countries: location ID in the middle distance database
+## Basic model specification
+* `name`: custom name for model run
+* `countries`: location ID in the middle distance database
 * countries_name: custom location name
-* OCs: list of OCs that should be used as model input data; if none are listed, all available OCs are used (default: )
+* OCs: list of OCs that should be used as model input data; if none are listed, all available OCs are used (no default)
 * aoi: area of interest, change from the default value only for testing purposes (default: raw)
 * res_space: spatial resolution of the model in km
 * res_time: temporal resolution of the model (default: 1 years)
 * case_definition: suspected means sCh will be used (default: suspected)
-* covariate_choices: refer to https://github.com/HopkinsIDD/cholera-covariates/blob/main/covariate_dictionary.yml
-* covariate_transformations: a list of covariates that need to be transformed (e.g., log scale). 'name' refers to the name of the covariate that need to be transformed and the name could be found in the covar_cube. 'transform_name': the name of the newly transformed covariate. 'transformation_function': to specify the transformation function for a specific covariate. the function format is: "!expr |" followed by the actual function. 
 * data_source: (default: sql)
 * ovrt_metadata_table: yes/no overwrite metadata table; should always be no except for integration tests (default: no)
-* ingest_covariates: ingest covariates that are not previously ingested, including new aggregations of existing covariates; used only for covariate ingestion runs (default: no)
-* ingest_new_covariates: creates metadata tables for covariates that have not been previously ingested in any form; used only for covariate ingestion runs (default: no)
+
+## Model Structure and Priors
+* covariate_choices: refer to https://github.com/HopkinsIDD/cholera-covariates/blob/main/covariate_dictionary.yml
+* covariate_transformations: a list of covariates that need to be transformed (e.g., log scale). 'name' refers to the name of the covariate that need to be transformed and the name could be found in the covar_cube. 'transform_name': the name of the newly transformed covariate. 'transformation_function': to specify the transformation function for a specific covariate. the function format is: "!expr |" followed by the actual function. At baseline, no covariate transformations are applied.
+* obs_model: Designate which observation model should be used in the Stan model; 1: poisson, 2: quasipoisson, 3: negative binomial (default: 1)
+* od_param: Overdispersion parameter that accompanies the obs_model selection. If Poisson, od_param is NULL (default: NULL)
+* time_effect: yes/no is there a random effect for each time slice. At baseline, this should be yes. (default: no)
+* time_effect_autocor: yes/no is there a sum-to-zero constraint on time slice random effects, thus imposing autocorrelation? At baseline, this should be no. (default: no)
+* use_intercept : 0/1 Should an intercept be used (1) or not (0)? (default: 0)
+
+
+## Priors
+* beta_sigma_scale: precision for the prior on regression coefficients (default: 1)
+* sigma_eta_scale: value for scaling the time slice random effects (default: 1) The baseline value was initially 5. 11/2022: considering moving to 2 (narrower eta prior)
+* exp_prior: Should a double exponential prior be applied to covariate coefficients? Useful when considering many covariates at once and want a shrinkage prior (default: no)
+* use_weights: Apply alternate weights to observations contributing to the likelihood. 8/2022 This option is obsolete as we do not anticipate using this method. (default: no) 12/2022 QUESTION: IT LOOKS LIKE THE DEFAULT IS YES IN GET_STAN_PARAMS?
+* do_infer_sd_eta: Should the SD of the prior of the etas be inferred? If this is set to 0, the config parameter sigma_eta_scale is used as SD of the prior. If this is set to 1, the config parameter is inferred. (default: 0)
+* do_zerosum_cnst: Should there be a soft zero-sum constraint on etas for the non-temporal auto-correlation model? 0 means no. 1 means yes. (default: 0)
+
+## GAM Warmup
 * covar_warmup: yes/no should the GAM warmup should be run with covariates (default: yes)
 * warmup: yes/no should the GAM warmup be run (default: yes)
-* censoring: yes/no are observations censored in time in the model? (default: no)
-* censoring_thresh: 
-* aggregate: yes/no are observations aggregated to res_time? (default: yes)
-* time_effect: yes/no is there a random effect for each time slice
-* time_effect_autocor: yes/no is there a sum-to-zero constraint on time slice random effects, thus imposing autocorrelation? (default: no)
-* beta_sigma_scale: precision for the prior on regression coefficients (default: 1)
-* sigma_eta_scale: value for scaling the time slice random effects (default: 5) 11/2022: considering moving to 2 (narrower eta prior)
-* tfrac_thresh: All observations with a tfrac below tfrac_thresh are dropped from the model. Do not include this argument unless you want to use it. (default: 0) 08/2022: We decided to use 0.25 at baseline in our models (i.e., drop observations with tfrac below 0.25), but the default value was not changed in the code.
-* set_tfrac: All observations tfracs will be overwritten to the value specified by this argument. Do not include this argument unless you want to use it.
-* use_weights: Apply alternate weights to observations contributing to the likelihood. 8/2022 This option is obsolete as we do not anticipate using this method. (default: no)
-* use_pop_weight: Weight 20 x 20 km grid cells according to their 1 x 1 km subgridded population weight. A weight of 0.9 means that 90% of the population in the 20x20 km grid cell should be used as the denominator in the incidence rate calculation for that grid cell (i.e. 10% of the 1x1 km subgrid cells fall outside of the observation's location period border) (default: yes)
-* obs_model: Designate which observation model should be used in the Stan model; 1: poisson, 2: quasipoisson, 3: negative binomial (default: 1)
-* lambda: Overdispersion parameter that accompanies the obs_model selection. If Poisson, lambda is NULL (default: NULL)
-* exp_prior: Should a double exponential prior be applied to covariate coefficients? Useful when considering many covariates at once and want a shrinkage prior (default: no)
+
+## Observation Data Processing
+The below operations are processed in the order listed below in the old pipeline (where applicable). For example, since `tfrac_thresh` is applied after `aggregate`, only aggregated observations with a tfrac below the `tfrac_thresh` are dropped from modeling.
+* aggregate: yes/no Is there an attempt to aggregate observations to res_time? At baseline, this should be yes. (no default)
+* tfrac_thresh: All observations with a tfrac below tfrac_thresh are dropped from the model. Do not include this argument unless you want to use it. (no default) 08/2022: We decided to use 0.25 at baseline in our models (i.e., drop observations with tfrac below 0.25), but the default value was not changed in the code.
+* censoring: yes/no Should observations below the `censoring_thresh` contribute to the model likelihood as censored observations? (default: no)
+* censoring_thresh: All observations with a tfrac below tfrac_thresh are considered censored observations by the model. (default: 0.95)
+* set_tfrac: All observations tfracs will be overwritten to the value specified by this argument. Do not include this argument unless you want to use it. 12/2022: When specified in conjunction with censoring, this value is assigned only to observations above `censoring_thresh`. (no default)
+
+## Spatial Grid Settings
+* use_pop_weight: Weight 20 x 20 km grid cells according to their 1 x 1 km subgridded population weight. A weight of 0.9 means that 90% of the population in the 20x20 km grid cell should be used as the denominator in the incidence rate calculation for that grid cell (i.e. 10% of the 1x1 km subgrid cells fall outside of the observation's location period border) 12/2022: While this option is still configurable in the R data processing pipeline, it has been removed from the Stan model. That is to say, the population weight feature should always be turned on and the option cannot be turned off in the Stan model code. We should treat this option as obsolete. (default: yes)
+* sfrac_thresh: This parameter is used to drop grid cells with overlaps below the specific sfrac threshold in two ways. 12/2022: Javier and Elizabeth decided that it was best to assign the same threshold to these two different circumstances. 1) Cells are dropped from the master grid if the proportion of spatial overlap (based on area) with a location period does not exceed the threshold. 2) Cells are unlinked from observations whose location periods if the proportion of spatial overlap (based on area) does not exceed the threshold. (default: 1e-3)
+
+## Covariate Ingestion
+* ingest_covariates: ingest covariates that are not previously ingested, including new aggregations of existing covariates; used only for covariate ingestion runs (default: no)
+* ingest_new_covariates: creates metadata tables for covariates that have not been previously ingested in any form; used only for covariate ingestion runs (default: no)
