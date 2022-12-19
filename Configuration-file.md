@@ -29,6 +29,7 @@ censoring_thresh: 0.75
 aggregate: yes
 time_effect: yes
 time_effect_autocor: no
+use_intercept: no
 tfrac_thresh: 0.25
 sfrac_thresh: 1e-3
 use_pop_weight: yes
