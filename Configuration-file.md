@@ -35,6 +35,7 @@ use_pop_weight: yes
 beta_sigma_scale: 1.0
 sigma_eta_scale: 5
 obs_model: 1
+od_param: NULL
 exp_prior: no
 stan:
   ncores: 2
