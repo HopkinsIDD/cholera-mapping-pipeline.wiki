@@ -2,7 +2,6 @@ Here is an example configuration file with the baseline model settings. This wil
 
 ```
 name: KEN_2016_2020_20km
-taxonomy: taxonomy-working/working-entry1
 countries: ['405']
 countries_name: ['KEN']
 aoi: raw
@@ -12,16 +11,14 @@ smoothing_period: 1
 case_definition: 'suspected'
 start_time: '2016-01-01'
 end_time: '2020-12-31'
+data_source: 'sql'
+ovrt_metadata_table: no
 covariate_choices: ['dist_to_water', 'dist_to_coast', 'water_access', 'san_access']
 covariate_transformations: 
  - name: 'pop_1_years_20_20'
    transform_name: 'log_pop'
    transform_function: !expr |
     .Primitive("log")
-data_source: 'sql'
-ovrt_metadata_table: no
-ingest_covariates: no
-ingest_new_covariates: no
 covar_warmup: yes
 warmup: yes
 censoring: yes
@@ -39,6 +36,8 @@ obs_model: 1
 od_param: NULL
 exp_prior: no
 snap_tol: 7/365
+ingest_covariates: no
+ingest_new_covariates: no
 stan:
   ncores: 2
   model: 'update_yearly_dagar_timevary_speedup_flexible.stan'
@@ -54,15 +53,19 @@ stan:
 * `countries`: location ID in the middle distance database
 * `countries_name`: custom location name
 * `OCs`: list of OCs that should be used as model input data; if none are listed, all available OCs are used (no default)
-* `aoi`: area of interest, change from the default value only for testing purposes. At baseline, this is raw.
+* `aoi`: area of interest, change from the default value only for testing purposes. At baseline, this is "raw".
 * `res_space`: spatial resolution of the model in km
-* `res_time`: temporal resolution of the model. At baseline, this is 1 years.
-* `case_definition`: suspected means sCh will be used. At baseline, this is suspected.
-* `data_source`: At baseline, this is sql. The API is not functional for mapping pipeline purposes.
+* `res_time`: temporal resolution of the model. At baseline, this is "1 years".
+* `smoothing_period`: 1
+* `case_definition`: suspected means sCh will be used for modeling. At baseline, this is "suspected" and no other options are currently valid.
+* `start_time`: modeling start date, format 'yyyy-mm-dd'
+* `end_time`: modeling end date, format 'yyyy-mm-dd'
+* `data_source`: At baseline, this is 'sql'. The API is not currently functional for mapping pipeline purposes.
 * `ovrt_metadata_table`: yes/no overwrite metadata table; should always be no except for integration tests (default: no)
+* `taxonomy`: 1/11/23 I believe this is a vestigial argument that no longer needs to be included in configs. Formerly, "taxonomy-working/working-entry1"
 
 ## Model Structure and Priors
-* `covariate_choices`: refer to https://github.com/HopkinsIDD/cholera-covariates/blob/main/covariate_dictionary.yml
+* `covariate_choices`: a list of covariates to include in the model; refer to https://github.com/HopkinsIDD/cholera-covariates/blob/main/covariate_dictionary.yml
 * `covariate_transformations`: a list of covariates that need to be transformed (e.g., log scale). 'name' refers to the name of the covariate that need to be transformed and the name could be found in the covar_cube. 'transform_name': the name of the newly transformed covariate. 'transformation_function': to specify the transformation function for a specific covariate. the function format is: "!expr |" followed by the actual function. At baseline, no covariate transformations are applied.
 * `obs_model`: Designate which observation model should be used in the Stan model; 1: poisson, 2: quasipoisson, 3: negative binomial (default: 1)
 * `od_param`: Overdispersion parameter that accompanies the obs_model selection. If Poisson, od_param is NULL (default: NULL)
