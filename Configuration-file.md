@@ -1,4 +1,4 @@
-Here is an example configuration file with the baseline model settings. This will be kept up-to-date for the version of pipeline in dev.
+Here is an example configuration file with the baseline model settings. This will be kept up-to-date for the version of pipeline in dev. Last updated %x
 
 ```
 name: KEN_2016_2020_20km
