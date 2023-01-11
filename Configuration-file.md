@@ -52,7 +52,6 @@ stan:
 * `name`: custom name for model run
 * `countries`: location ID in the middle distance database
 * `countries_name`: custom location name
-* `OCs`: list of OCs that should be used as model input data; if none are listed, all available OCs are used (no default)
 * `aoi`: area of interest, change from the default value only for testing purposes. At baseline, this is "raw".
 * `res_space`: spatial resolution of the model in km
 * `res_time`: temporal resolution of the model. At baseline, this is "1 years".
@@ -62,17 +61,19 @@ stan:
 * `end_time`: modeling end date, format 'yyyy-mm-dd'
 * `data_source`: At baseline, this is 'sql'. The API is not currently functional for mapping pipeline purposes.
 * `ovrt_metadata_table`: yes/no overwrite metadata table; should always be no except for integration tests (default: no)
+### Optional arguments
+* `OCs`: list of OCs that should be used as model input data; if none are listed, all available OCs are used (no default)
 * `taxonomy`: 1/11/23 I believe this is a vestigial argument that no longer needs to be included in configs. Formerly, "taxonomy-working/working-entry1"
 
 ## Model Structure and Priors
 * `covariate_choices`: a list of covariates to include in the model; refer to https://github.com/HopkinsIDD/cholera-covariates/blob/main/covariate_dictionary.yml
-* `covariate_transformations`: a list of covariates that need to be transformed (e.g., log scale). 'name' refers to the name of the covariate that need to be transformed and the name could be found in the covar_cube. 'transform_name': the name of the newly transformed covariate. 'transformation_function': to specify the transformation function for a specific covariate. the function format is: "!expr |" followed by the actual function. At baseline, no covariate transformations are applied.
 * `obs_model`: Designate which observation model should be used in the Stan model; 1: poisson, 2: quasipoisson, 3: negative binomial (default: 1)
 * `od_param`: Overdispersion parameter that accompanies the obs_model selection. If Poisson, od_param is NULL (default: NULL)
 * `time_effect`: yes/no Is there a random effect for each time slice? At baseline, this should be yes. (default: no)
 * `time_effect_autocor`: yes/no Is there assumed autocorrelation between time slices, modeled with a zero-sum constraint on etas? At baseline, this should be no. (default: no)
 * `use_intercept`: 0/1 Should a global intercept be used (1) or not (0) in the model? (default: 0)
-
+### Optional arguments
+* `covariate_transformations`: a list of covariates that need to be transformed (e.g., log scale). 'name' refers to the name of the covariate that need to be transformed and the name could be found in the covar_cube. 'transform_name': the name of the newly transformed covariate. 'transformation_function': to specify the transformation function for a specific covariate. the function format is: "!expr |" followed by the actual function. At baseline, no covariate transformations are applied.
 
 ## Priors
 * `beta_sigma_scale`: precision for the prior on regression coefficients (default: 1)
