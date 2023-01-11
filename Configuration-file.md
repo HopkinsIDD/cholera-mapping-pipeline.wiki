@@ -33,7 +33,7 @@ censoring_thresh: 0.9
 set_tfrac: 1
 snap_tol: 7/365
 use_pop_weight: yes
-sfrac_thresh: 1e-3
+sfrac_thresh: 1e-2
 ingest_covariates: no
 ingest_new_covariates: no
 stan:
