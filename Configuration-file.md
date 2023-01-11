@@ -86,7 +86,7 @@ stan:
 ## Observation Data Processing
 The below operations are processed in the order listed below in the old pipeline (where applicable). For example, since `tfrac_thresh` is applied after `aggregate`, only aggregated observations with a tfrac below the `tfrac_thresh` are dropped from modeling.
 * `aggregate`: yes/no Is there an attempt to aggregate observations to res_time? At baseline, this should be yes. (no default)
-* `tfrac_thresh`: All observations with a tfrac below tfrac_thresh are dropped from the model. Do not include this argument unless you want to use it. (no default) 08/2022: We decided to use 0.25 at baseline in our models (i.e., drop observations with tfrac below 0.25), but the default value was not changed in the code.
+* `tfrac_thresh`: All observations with a tfrac below tfrac_thresh are dropped from the model. Do not include this argument unless you want to use it. 08/2022: We decided to use 0.25 at baseline in our models (i.e., drop observations with tfrac below 0.25), but the default value was not changed in the code. 12/2022: We changed our mind and decided to try and use 0 at baseline in models moving forward. (no default is set but it is functionally 0)
 * `censoring`: yes/no Should observations below the `censoring_thresh` contribute to the model likelihood as censored observations? (default: no)
 * `censoring_thresh`: All observations with a tfrac below tfrac_thresh are considered censored observations by the model. (default: 0.95)
 * `set_tfrac`: All observations tfracs will be overwritten to the value specified by this argument. Do not include this argument unless you want to use it. 12/2022: When specified in conjunction with censoring, this value is assigned only to observations above `censoring_thresh`. (no default)
