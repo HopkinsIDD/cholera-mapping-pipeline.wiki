@@ -19,30 +19,33 @@ covariate_transformations:
    transform_name: 'log_pop'
    transform_function: !expr |
     .Primitive("log")
-covar_warmup: yes
-warmup: yes
-censoring: yes
-censoring_thresh: 0.75
-aggregate: yes
+obs_model: 1
+od_param: NULL
 time_effect: yes
 time_effect_autocor: no
 use_intercept: no
-tfrac_thresh: 0.25
-sfrac_thresh: 1e-3
-use_pop_weight: yes
 beta_sigma_scale: 1.0
 sigma_eta_scale: 5
-obs_model: 1
-od_param: NULL
 exp_prior: no
+do_infer_sd_eta: 0
+do_zerosum_cnst: 0
+covar_warmup: yes
+warmup: yes
+aggregate: yes
+tfrac_thresh: 0
+censoring: yes
+censoring_thresh: 0.9
+set_tfrac: 1
 snap_tol: 7/365
+use_pop_weight: yes
+sfrac_thresh: 1e-3
 ingest_covariates: no
 ingest_new_covariates: no
 stan:
   ncores: 2
-  model: 'update_yearly_dagar_timevary_speedup_flexible.stan'
-  genquant: 'update_yearly_dagar_timevary_speedup_flexible_generate.stan'
-  niter: 5
+  model: 'mapping_model_inference.stan'
+  genquant: 'mapping_model_generate.stan'
+  niter: 2000
   recompile: yes
 ```
 
@@ -79,9 +82,10 @@ stan:
 * `beta_sigma_scale`: precision for the prior on regression coefficients (default: 1)
 * `sigma_eta_scale`: value for scaling the time slice random effects (default: 1) The baseline value was initially 5. 11/2022: considering moving to 2 (narrower eta prior)
 * `exp_prior`: Should a double exponential prior be applied to covariate coefficients? Useful when considering many covariates at once and want a shrinkage prior (default: no)
-* `use_weights`: Apply alternate weights to observations contributing to the likelihood. 8/2022 This option is obsolete as we do not anticipate using this method. (default: no)
 * `do_infer_sd_eta`: Should the SD of the prior of the etas be inferred? If this is set to 0, the config parameter sigma_eta_scale is used as SD of the prior. If this is set to 1, the config parameter is inferred. (default: 0)
 * `do_zerosum_cnst`: Should there be a soft zero-sum constraint on etas for the non-temporal auto-correlation model? 0 means no. 1 means yes. (default: 0)
+### Optional arguments
+* `use_weights`: Apply alternate weights to observations contributing to the likelihood. 8/2022 This option is obsolete as we do not anticipate using this method. (default: no)
 
 ## GAM Warmup
 * `covar_warmup`: yes/no should the GAM warmup should be run with covariates (default: yes)
