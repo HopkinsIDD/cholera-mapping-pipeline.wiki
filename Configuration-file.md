@@ -115,10 +115,10 @@ The below operations are processed in the order listed below in the old pipeline
 * `ingest_new_covariates`: creates metadata tables for covariates that have not been previously ingested in any form; used only for covariate ingestion runs (default: no)
 
 ## Stan
-All Stan arguments should be specified under a `stan` section of the config
-`ncores`: 4
-`model`: Name of the Stan model file for basic modeling. At baseline, "mapping_model_inference.stan"
-`genquant`: Name of the Stan model file with the generated quantities section. At baseline, "mapping_model_generate.stan"
-`niter`: Number of total iterations to run. The first half will be considered warmup and the second half will be actual samples. At baseline, this should be 2000.
-`recompile`: Indicates whether the Stan model code should be recompiled at runtime. At baseline, "yes"
+All Stan arguments should be specified under a `stan` section of the config.
+* `ncores`: 4
+* `model`: Name of the Stan model file for basic modeling. At baseline, "mapping_model_inference.stan"
+* `genquant`: Name of the Stan model file with the generated quantities section. At baseline, "mapping_model_generate.stan"
+* `niter`: Number of total iterations to run. The first half will be considered warmup and the second half will be actual samples. At baseline, this should be 2000.
+* `recompile`: Indicates whether the Stan model code should be recompiled at runtime. At baseline, "yes"
   
