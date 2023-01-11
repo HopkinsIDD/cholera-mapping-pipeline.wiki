@@ -13,12 +13,7 @@ start_time: '2016-01-01'
 end_time: '2020-12-31'
 data_source: 'sql'
 ovrt_metadata_table: no
-covariate_choices: ['dist_to_water', 'dist_to_coast', 'water_access', 'san_access']
-covariate_transformations: 
- - name: 'pop_1_years_20_20'
-   transform_name: 'log_pop'
-   transform_function: !expr |
-    .Primitive("log")
+covariate_choices: 
 obs_model: 1
 od_param: NULL
 time_effect: yes
@@ -49,6 +44,17 @@ stan:
   recompile: yes
 ```
 
+Here are alternate config settings to consider.
+```
+covariate_choices: ['dist_to_water', 'dist_to_coast', 'water_access', 'san_access']
+covariate_transformations: 
+ - name: 'pop_1_years_20_20'
+   transform_name: 'log_pop'
+   transform_function: !expr |
+    .Primitive("log")
+```
+
+
 # Argument dictionary
 
 ## Basic model specification
@@ -69,7 +75,7 @@ stan:
 * `taxonomy`: 1/11/23 I believe this is a vestigial argument that no longer needs to be included in configs. Formerly, "taxonomy-working/working-entry1"
 
 ## Model Structure and Priors
-* `covariate_choices`: a list of covariates to include in the model; refer to https://github.com/HopkinsIDD/cholera-covariates/blob/main/covariate_dictionary.yml
+* `covariate_choices`: A list of covariates to include in the model. If no values are provided, it is a no-covariate model; refer to https://github.com/HopkinsIDD/cholera-covariates/blob/main/covariate_dictionary.yml
 * `obs_model`: Designate which observation model should be used in the Stan model; 1: poisson, 2: quasipoisson, 3: negative binomial (default: 1)
 * `od_param`: Overdispersion parameter that accompanies the obs_model selection. If Poisson, od_param is NULL (default: NULL)
 * `time_effect`: yes/no Is there a random effect for each time slice? At baseline, this should be yes. (default: no)
