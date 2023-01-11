@@ -75,7 +75,7 @@ stan:
 * `beta_sigma_scale`: precision for the prior on regression coefficients (default: 1)
 * `sigma_eta_scale`: value for scaling the time slice random effects (default: 1) The baseline value was initially 5. 11/2022: considering moving to 2 (narrower eta prior)
 * `exp_prior`: Should a double exponential prior be applied to covariate coefficients? Useful when considering many covariates at once and want a shrinkage prior (default: no)
-* `use_weights`: Apply alternate weights to observations contributing to the likelihood. 8/2022 This option is obsolete as we do not anticipate using this method. (default: no) 12/2022 QUESTION: IT LOOKS LIKE THE DEFAULT IS YES IN GET_STAN_PARAMS?
+* `use_weights`: Apply alternate weights to observations contributing to the likelihood. 8/2022 This option is obsolete as we do not anticipate using this method. (default: no)
 * `do_infer_sd_eta`: Should the SD of the prior of the etas be inferred? If this is set to 0, the config parameter sigma_eta_scale is used as SD of the prior. If this is set to 1, the config parameter is inferred. (default: 0)
 * `do_zerosum_cnst`: Should there be a soft zero-sum constraint on etas for the non-temporal auto-correlation model? 0 means no. 1 means yes. (default: 0)
 
