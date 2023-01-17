@@ -64,7 +64,7 @@ covariate_transformations:
 * `aoi`: area of interest, change from the default value only for testing purposes. At baseline, this is "raw".
 * `res_space`: spatial resolution of the model in km
 * `res_time`: temporal resolution of the model. At baseline, this is "1 years".
-* `smoothing_period`: 1
+* `smoothing_period`: number of time slices of the spatial random effects. Values different than 1 are not currently supported. (default: 1)
 * `case_definition`: suspected means sCh will be used for modeling. At baseline, this is "suspected" and no other options are currently valid.
 * `start_time`: modeling start date, format 'yyyy-mm-dd'
 * `end_time`: modeling end date, format 'yyyy-mm-dd'
