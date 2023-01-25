@@ -120,7 +120,7 @@ _set_parameters.R_
 * CHOLERA_ON_MARCC: (default: FALSE)
 * PRODUCTION_RUN: (default: TRUE)
 * REINSTALL_TAXDAT: (default: TRUE)
-* CHOLERA_SKIP_sTAN: stops running after prepare_initial_values.R (default: FALSE)
+* CHOLERA_SKIP_STAN: stops running after prepare_initial_values.R (default: FALSE)
 
 
 _prepare_map_data_revised.R_
