@@ -14,7 +14,7 @@ Start by pulling `cholera-mapping-pipeline`:
 
 Currently the pipeline is under active development and branches could present significant differences. At this stage it is recommended to run from branch `dev`. If modifying the pipeline, it is recommended to create a new dev branch `dev_<user initials>` and only do pull requests to `dev`.
 
-** Jan 2023: Cloning cholera-covariates should no longer be necessary for installing the pipeline. This step may be skipped. **
+**Jan 2023: Cloning cholera-covariates should no longer be necessary for installing the pipeline. This step may be skipped.**
 Once downloaded, clone the repo `cholera-covariates` into a folder called `Layers` and lfs pull its content (this may take a while):
 
 ```
@@ -29,9 +29,9 @@ If you need to ingest new covariates to the database lfs pull the content of the
 cd Layers
 git lfs pull
 ```
-** Jan 2023: End Skip **
+**Jan 2023: End Skip**
 
-Clone the repo `cholera-configs` into a folder called `Analysis/configs`. This repo will hold all YML configuration files. Configuration files are organized into folders named after runs. Each country will have a separate config file.
+Clone the repo `cholera-configs` into a folder called `Analysis/configs`. This repo will hold all YML configuration files and the `covariate_dictionary.yml`, which contains the covariate metadata which is used when creating the input to the mapping pipeline. Configuration files are organized into folders named after runs. Each country will have a separate config file.
 
 ```
 git clone git@github.com:HopkinsIDD/cholera-configs.git cholera-mapping-pipeline/Analysis/configs
