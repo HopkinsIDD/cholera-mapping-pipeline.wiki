@@ -15,6 +15,7 @@ Start by pulling `cholera-mapping-pipeline`:
 Currently the pipeline is under active development and branches could present significant differences. At this stage it is recommended to run from branch `dev`. If modifying the pipeline, it is recommended to create a new dev branch `dev_<user initials>` and only do pull requests to `dev`.
 
 **Jan 2023: Cloning cholera-covariates should no longer be necessary for installing the pipeline. This step may be skipped.**
+
 Once downloaded, clone the repo `cholera-covariates` into a folder called `Layers` and lfs pull its content (this may take a while):
 
 ```
@@ -43,7 +44,7 @@ Clone the repo `cholera-mapping-output` into a folder called `Analysis/data`. Th
 git clone git@github.com:HopkinsIDD/cholera-mapping-output.git cholera-mapping-pipeline/Analysis/data
 ```
 
-Clone the repo cholera-mapping-reports to a folder that will store logs and diagnostic reports from production runs. These files were originally stored in cholera-configs but they started getting too big. Instead, we will now create a folder to hold diagnostic reports and logs, named the same as in cholera-configs.
+Clone the repo cholera-mapping-reports to a folder called `Analysis/output` that will store logs and diagnostic reports from production runs. These files were originally stored in cholera-configs but they started getting too big (but some reports may still exist in this repository). Instead, we will now create a folder to hold diagnostic reports and logs, named the same as in cholera-configs.
 
 ```
 git clone git@github.com:HopkinsIDD/cholera-mapping-reports.git cholera-mapping-pipeline/Analysis/output
