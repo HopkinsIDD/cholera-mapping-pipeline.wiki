@@ -62,7 +62,7 @@ git lfs pull
 ```
 
 # Style
-Find the pinned note in the Slack channel `cholera-taxonomy` that discusses a "pre-commit" file. Download the pre-commit file and move it to `cholera-taxonomy/.git/hooks`.
+Find the pinned note in the Slack channel `cholera-taxonomy` that discusses a "pre-commit" file. Download the pre-commit file and move it to `cholera-mapping-pipeline/.git/hooks`.
 
 # Installing `taxdat`
 The pipeline relies on the package `taxdat`. Before installing it be sure to copy the Rscript containing your Cholera Taxonomy and postgres credentials to the package folder:
