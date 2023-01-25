@@ -74,7 +74,7 @@ R CMD INSTALL packages/taxdat
 ```
 
 # Writing a config
-The pipeline works with a configuration file to specify the parameters of the run. A description of the fileds is given in the [section on config files](https://github.com/HopkinsIDD/cholera-mapping-pipeline/wiki/Configuration-file). We will use the example in `Analysis/configs/example_config.yml` (todo).
+The pipeline works with a configuration file to specify the parameters of the run. A description of the file is given in the [section on config files](https://github.com/HopkinsIDD/cholera-mapping-pipeline/wiki/Configuration-file). We will use the example in `Analysis/configs/example_config.yml`.
 
 # Running the pipeline
 The pipeline is run calling:
