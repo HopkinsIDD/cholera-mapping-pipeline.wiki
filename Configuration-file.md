@@ -122,3 +122,14 @@ All Stan arguments should be specified under a `stan` section of the config.
 * `niter`: Number of total iterations to run. The first half will be considered warmup and the second half will be actual samples. At baseline, this should be 2000.
 * `recompile`: Indicates whether the Stan model code should be recompiled at runtime. At baseline, "yes"
   
+## Custom filenames
+The user may specify custom filenames, otherwise default names will be constructed according to the model settings. All filenames should be listed without the path but with the file extension.
+### Optional arguments
+* `observations_filename`: Name of the preprocess rdata file
+* `covariate_filename`: Name of the covar rdata file
+* `stan_input_filename`: Name of the stan input rdata file
+* `initial_values_filename`: Name of the initial values rdata file
+* `stan_output_filename`: Name of the stan output rdata file
+* `stan_genquant_filename`: Name of the generated quantities rds file
+* `country_data_report_filename`: Name of the country data report html file
+* `data_comparison_report_filename`: Name of the data comparison report html file
