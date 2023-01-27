@@ -14,4 +14,5 @@ Situation: You've made a Pull Request to one of the protected branches (eg, mast
 <img width="389" alt="image" src="https://user-images.githubusercontent.com/5208766/215205054-13939c4e-ea1e-4368-803c-771517bfdedd.png">
 
 4. If the error appears to be in the Docker image, we will need to make updates to the repository on the `update_docker` branch. When changes are pushed to this branch, Github Actions will deploy a new Docker image to hopkinsidd/choleramappingpipeline Dockerhub. The latest dev image on our Dockerhub will then be used in future Github Action checks to this repository.
-<img width="550" alt="image" src="https://user-images.githubusercontent.com/5208766/215206266-f89967fa-03b9-4a37-9a0f-2e5e9fc67df9.png">
+
+<More to add>
