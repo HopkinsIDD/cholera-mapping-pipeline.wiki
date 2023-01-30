@@ -77,7 +77,7 @@ covariate_transformations:
 ## Model Structure and Priors
 * `covariate_choices`: A list of covariates to include in the model. If no values are provided, it is a no-covariate model; refer to https://github.com/HopkinsIDD/cholera-covariates/blob/main/covariate_dictionary.yml
 * `obs_model`: Designate which observation model should be used in the Stan model; 1: poisson, 2: quasipoisson, 3: negative binomial (default: 1)
-* `od_param`: Overdispersion parameter that accompanies the obs_model selection. If Poisson, od_param is NULL (default: NULL)
+* `od_param`: Overdispersion parameter that accompanies the obs_model selection. If Poisson, od_param is NULL (default: NA)
 * `time_effect`: yes/no Is there a random effect for each time slice? At baseline, this should be yes. (default: no)
 * `time_effect_autocorr`: yes/no Is there assumed autocorrelation between time slices, modeled with a zero-sum constraint on etas? At baseline, this should be no. (default: no)
 * `use_intercept`: 0/1 Should a global intercept be used (1) or not (0) in the model? (default: 0)
