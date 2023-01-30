@@ -19,7 +19,7 @@ https://www.docker.com/products/docker-desktop
 From a terminal, run
 
 ```{sh}
-docker pull hopkinsidd/choleramappingpipeline
+docker pull hopkinsidd/choleramappingpipeline:latest-dev
 ```
 ### Mac Specific configuration
 
@@ -37,7 +37,7 @@ To change the memory settings on Mac:
 # Start a docker session
 
 1. Clone this repository in a local directory
-1. Run ```docker run -it -v <absolute path to local cholera-mapping-pipeline directory>:/home/app/cmp hopkinsidd/choleramappingpipeline```
+1. Run ```docker run -it -v <absolute path to local cholera-mapping-pipeline directory>:/home/app/cmp hopkinsidd/choleramappingpipeline:latest-dev```
 
 ## Making changes to files in cholera-mapping-pipeline
 
