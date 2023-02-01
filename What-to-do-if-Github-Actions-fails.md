@@ -15,6 +15,16 @@ Situation: You made a Pull Request to one of the protected branches (eg, master,
 3. If the error appears to be a failing `taxdat` unit test, you may see something like below under the "Run taxdat tests" section of the Github Actions. You should then identify which test(s) failed and review the code in `packages/taxdat/tests/testthat` to revise the unit test or identify which part of the pipeline code is not working as expected. You may see a similar image under the "Run integration tests" section if there is a failure in the integration test, which is a full pipeline model run for Kenya. To revise the integration test or identify which part of the pipeline code is not working as expected, you may desire to review the code in `test/`. 
 <img width="389" alt="image" src="https://user-images.githubusercontent.com/5208766/215205054-13939c4e-ea1e-4368-803c-771517bfdedd.png">
 
-4. If the error appears to be in the Docker image, we will need to make updates to the repository on the `update_docker` branch. When changes are pushed to this branch, Github Actions will deploy a new Docker image to hopkinsidd/choleramappingpipeline Dockerhub. The latest dev image on our Dockerhub will then be used in future Github Action checks to this repository.
+4. One reason that an integration test may fail is that a new R package is required to run the pipeline code. Before adding new R package requirements, the code contributor should consider whether it is absolutely necessary to use a function in this package or not. It is preferred to use functions in existing R packages if possible. If it is determined that loading this package is absolutely necessary, the R package will need to be added to the Docker image by performing actions on the `update_docker` branch. This is a special branch. When changes are pushed to this branch, Github Actions will deploy a new Docker image to hopkinsidd/choleramappingpipeline Dockerhub. The latest dev image on our Dockerhub will then be used in future Github Action checks to this repository. See more below.
+
+# Resolving failed unit tests
+
+# Adding an R package to the Docker image
+If it is deemed absolutely necessary to add an R package to the Docker image, we will need to make changes to the `update_docker` branch. The below descriptions assume that `dev` is the primary production branch.
+
+1. Install Docker on your local machine. Mac users may need to change some of the default memory settings in Docker Desktop (See #
+1. Merge `dev` into `update_docker` branch.
+1. Checkout and pull `update_docker`.
+
 
 <More to add>
