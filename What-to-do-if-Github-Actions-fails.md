@@ -20,11 +20,51 @@ Situation: You made a Pull Request to one of the protected branches (eg, master,
 # Resolving failed unit tests
 
 # Adding an R package to the Docker image
-If it is deemed absolutely necessary to add an R package to the Docker image, we will need to make changes to the `update_docker` branch. The below descriptions assume that `dev` is the primary production branch.
+If it is deemed absolutely necessary to add an R package to the Docker image, we will need to make changes to the `update_docker` branch. The below descriptions assume that `dev` is the primary production branch. For additional reference, consult the Dropbox training video "cholera_mapping_training_recordings/2022-10-05 Standardizing Runs and Using Docker" starting minute 57.
 
-1. Install Docker on your local machine. Mac users may need to change some of the default memory settings in Docker Desktop (See #
+1. Install Docker on your local machine. Mac users may need to change some of the default memory settings in Docker Desktop (See more [here](https://github.com/HopkinsIDD/cholera-mapping-pipeline/wiki/Writing-tests-for-the-testing-framework#setup-docker).)
 1. Merge `dev` into `update_docker` branch.
 1. Checkout and pull `update_docker`.
+1. Pull the latest-dev image from Dockerhub.
+```
+docker pull hopkinsidd/choleramappingpipeline:latest-dev
+```
+You should see a message that your image is up-to-date or a set of progress bars that show your computer pulling an updated image from Dockerhub.
+1. Run the docker image mounted onto the cholera-mapping-pipeline repository in your Terminal. Windows and Linux users should be able to run the command as follows:
+```
+docker run -it -v <full-path-to-repository>/cholera-mapping-pipeline:/home/app/cmp hopkinsidd/choleramappingpipeline:latest-dev
+```
+Mac users with an Apple silicon chip should use the following command to ensure cross-platform compatibility:
+```
+docker run --platform=linux/amd64 -it -v <full-path-to-repository>/cholera-mapping-pipeline:/home/app/cmp hopkinsidd/choleramappingpipeline:latest-dev
+```
+Assuming this was successful, your Terminal commands will now be executed inside the Docker.
+1. Now, you want to install the new R package(s) in R in the Docker. In the Terminal, open R. While in R, execute:
+```
+renv::install("my-new-package")
+## the package installs successfully!
+renv::snapshot(packages = rownames(installed.packages()))
+## R will ask you if you want to update "my-new-package" in the Renv.lock file. Say "Yes"
+```
+1. Exit R in Docker. We should now review the files in the Docker home directory (not the cholera-mapping-pipeline repository directory) for evidence that your new packages were installed. It is good practice to `diff` the files that were expected to change. For example:
+```
+diff renv.lock cmp/renv.lock
+diff .Rprofile cmp/Docker.Rprofile
+diff -r renv cmp/renv
+diff -r .cache cmp/renv.cache
+```
+In the above lines, the first file or folder listed (e.g., renv.lock) is the object that may have been updated when you installed the new R package. The second file or folder listed (e.g., cmp/renv.lock) should be the comparable object that exists in the current Docker image.
 
+1. Once you confirm that the expected changes were made, we now need to copy the updated objects from the Docker home directory to the cholera-mapping-pipeline repository directory. The reason is as follows: when changes are pushed to the `update_docker` repository, we have a Github Action that deploys the files from the repository to Dockerhub and updates the Docker image therein. Thus, we need to copy the files that were created in the Docker home directory to our GH repository in order to ensure that the updated files get pushed into our new Docker build.
+
+To copy the files, you may execute:
+```
+cp renv.lock cmp/renv.lock
+cp .Rprofile cmp/Docker.Rprofile
+cp -r renv/. cmp/renv/
+cp -r .cache/. cmp/renv.cache/
+```
+
+1. Now exit the Docker with the command `exit`. You should see
 
 <More to add>
