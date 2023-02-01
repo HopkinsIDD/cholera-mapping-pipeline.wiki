@@ -18,6 +18,7 @@ Situation: You made a Pull Request to one of the protected branches (eg, master,
 4. One reason that an integration test may fail is that a new R package is required to run the pipeline code. Before adding new R package requirements, the code contributor should consider whether it is absolutely necessary to use a function in this package or not. It is preferred to use functions in existing R packages if possible. If it is determined that loading this package is absolutely necessary, the R package will need to be added to the Docker image by performing actions on the `update_docker` branch. This is a special branch. When changes are pushed to this branch, Github Actions will deploy a new Docker image to hopkinsidd/choleramappingpipeline Dockerhub. The latest dev image on our Dockerhub will then be used in future Github Action checks to this repository. See more below.
 
 # Resolving failed unit tests
+Review the code in `packages/taxdat/tests` <add more here>
 
 # Adding an R package to the Docker image
 If it is deemed absolutely necessary to add an R package to the Docker image, we will need to make changes to the `update_docker` branch. The below descriptions assume that `dev` is the primary production branch. For additional reference, consult the Dropbox training video "cholera_mapping_training_recordings/2022-10-05 Standardizing Runs and Using Docker" starting minute 57.
@@ -30,7 +31,7 @@ If it is deemed absolutely necessary to add an R package to the Docker image, we
 docker pull hopkinsidd/choleramappingpipeline:latest-dev
 ```
 You should see a message that your image is up-to-date or a set of progress bars that show your computer pulling an updated image from Dockerhub.
-1. Run the docker image mounted onto the cholera-mapping-pipeline repository in your Terminal. Windows and Linux users should be able to run the command as follows:
+5. Run the docker image mounted onto the cholera-mapping-pipeline repository in your Terminal. Windows and Linux users should be able to run the command as follows:
 ```
 docker run -it -v <full-path-to-repository>/cholera-mapping-pipeline:/home/app/cmp hopkinsidd/choleramappingpipeline:latest-dev
 ```
@@ -39,14 +40,14 @@ Mac users with an Apple silicon chip should use the following command to ensure 
 docker run --platform=linux/amd64 -it -v <full-path-to-repository>/cholera-mapping-pipeline:/home/app/cmp hopkinsidd/choleramappingpipeline:latest-dev
 ```
 Assuming this was successful, your Terminal commands will now be executed inside the Docker.
-1. Now, you want to install the new R package(s) in R in the Docker. In the Terminal, open R. While in R, execute:
+6. Now, you want to install the new R package(s) in R in the Docker. In the Terminal, open R. While in R, execute:
 ```
 renv::install("my-new-package")
 ## the package installs successfully!
 renv::snapshot(packages = rownames(installed.packages()))
 ## R will ask you if you want to update "my-new-package" in the Renv.lock file. Say "Yes"
 ```
-1. Exit R in Docker. We should now review the files in the Docker home directory (not the cholera-mapping-pipeline repository directory) for evidence that your new packages were installed. It is good practice to `diff` the files that were expected to change. For example:
+7. Exit R in Docker. We should now review the files in the Docker home directory (not the cholera-mapping-pipeline repository directory) for evidence that your new packages were installed. It is good practice to `diff` the files that were expected to change. For example:
 ```
 diff renv.lock cmp/renv.lock
 diff .Rprofile cmp/Docker.Rprofile
@@ -55,16 +56,29 @@ diff -r .cache cmp/renv.cache
 ```
 In the above lines, the first file or folder listed (e.g., renv.lock) is the object that may have been updated when you installed the new R package. The second file or folder listed (e.g., cmp/renv.lock) should be the comparable object that exists in the current Docker image.
 
-1. Once you confirm that the expected changes were made, we now need to copy the updated objects from the Docker home directory to the cholera-mapping-pipeline repository directory. The reason is as follows: when changes are pushed to the `update_docker` repository, we have a Github Action that deploys the files from the repository to Dockerhub and updates the Docker image therein. Thus, we need to copy the files that were created in the Docker home directory to our GH repository in order to ensure that the updated files get pushed into our new Docker build.
+8. Once you confirm that the expected changes were made, we now need to copy the updated objects from the Docker home directory to the cholera-mapping-pipeline repository directory. The reason is as follows: when changes are pushed to the `update_docker` repository, we have a Github Action that deploys the files from the repository to Dockerhub and updates the Docker image therein. Thus, we need to copy the files that were created in the Docker home directory to our GH repository in order to ensure that the updated files get pushed into our new Docker build.
 
 To copy the files, you may execute:
 ```
 cp renv.lock cmp/renv.lock
 cp .Rprofile cmp/Docker.Rprofile
 cp -r renv/. cmp/renv/
+## note that copying the cache make take a long time
 cp -r .cache/. cmp/renv.cache/
 ```
 
-1. Now exit the Docker with the command `exit`. You should see
+9. Now exit the Docker with the command `exit`. You are back in your local computer's Terminal. 
+
+10. Make sure you have git lfs installed, as you may be required to commit large files to the repository. Then you will add all of the new files and folders to the repository.
+```
+## if you don't already have lfs installed
+git lfs install 
+## note that adding the cache may take a long time
+git add renv.lock renv.cache/ renv/ Docker.Rprofile 
+git commit
+git push
+```
+
+11. Go to the cholera-mapping-repository on the Github website. Under `Actions` you should see a new process running on `update_docker` branch. If this process completes successfully, you should be able to see that a new Docker image was built and pushed to Dockerhub [here](https://hub.docker.com/repository/docker/hopkinsidd/choleramappingpipeline/general).
 
 <More to add>
