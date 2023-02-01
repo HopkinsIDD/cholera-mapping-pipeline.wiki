@@ -62,7 +62,19 @@ git lfs pull
 ```
 
 # Style
-Find the pinned note in the Slack channel `cholera-taxonomy` that discusses a "pre-commit" file. Download the pre-commit file and move it to `cholera-mapping-pipeline/.git/hooks`.
+Find the pinned note in the Slack channel `cholera-taxonomy` that discusses a "pre-commit" file. 
+1. Download the pre-commit file and move it to `cholera-mapping-pipeline/.git/hooks`.
+1. Make sure that the pre-commit file is executable. In the terminal, type:
+```
+chmod 755 cholera-mapping-pipeline/.git/hooks/pre-commit
+```
+1. You may need to add a .gitconfig option for the pre-commit file to work. In the terminal, type:
+```
+git config --global hooks.R.Rscript Rscript
+```
+1. You may also need to install the R package `formatR`. 
+
+Congratulations, now any time you make a commit, your code will be automatically styled according to the settings in the pre-commit file.
 
 # Installing `taxdat`
 The pipeline relies on the package `taxdat`. Before installing it be sure to copy the Rscript containing your Cholera Taxonomy and postgres credentials to the package folder:
