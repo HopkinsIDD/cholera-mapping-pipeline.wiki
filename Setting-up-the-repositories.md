@@ -79,7 +79,7 @@ R CMD INSTALL packages/taxdat
 ```
 
 # .gitconfig settings
-Our repository has contributors working on different platforms (Linux, Mac, Windows), which means that we need to add an option to our .gitconfig to facilitate cross-platform code contributions. Documentation on this issue is [here](https://docs.github.com/en/get-started/getting-started-with-git/configuring-git-to-handle-line-endings). You will need to edit your `˜/.gitconfig` or repository-specific `˜/<repository>/.gitattributes` file if you have not already done so for other projects. To edit your global .gitconfit, in the terminal, execute the following lines:
+Our repository has contributors working on different platforms (Linux, Mac, Windows), which means that we need to add an option to our .gitconfig to facilitate cross-platform code contributions. Documentation on this issue is [here](https://docs.github.com/en/get-started/getting-started-with-git/configuring-git-to-handle-line-endings). You will need to edit your `˜/.gitconfig` or repository-specific `˜/<repository>/.gitattributes` file if you have not already done so for other projects. To edit your global .gitconfig, in the terminal, execute the following lines:
 
 Mac users
 ```
