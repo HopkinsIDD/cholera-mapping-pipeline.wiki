@@ -74,7 +74,7 @@ covariate_transformations:
 * `OCs`: list of OCs that should be used as model input data; if none are listed, all available OCs are used (no default)
 * `taxonomy`: 1/11/23 I believe this is a vestigial argument that no longer needs to be included in configs. Formerly, "taxonomy-working/working-entry1"
 
-## Model Structure and Priors
+## Model Structure 
 * `covariate_choices`: A list of covariates to include in the model. If no values are provided, it is a no-covariate model; refer to https://github.com/HopkinsIDD/cholera-covariates/blob/main/covariate_dictionary.yml
 * `obs_model`: Designate which observation model should be used in the Stan model; 1: poisson, 2: quasipoisson, 3: negative binomial (default: 1)
 * `od_param`: Overdispersion parameter that accompanies the obs_model selection. If Poisson, od_param is NULL (default: NA)
