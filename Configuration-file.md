@@ -121,6 +121,8 @@ All Stan arguments should be specified under a `stan` section of the config.
 * `genquant`: Name of the Stan model file with the generated quantities section. At baseline, "mapping_model_generate.stan"
 * `niter`: Number of total iterations to run. The first half will be considered warmup and the second half will be actual samples. At baseline, this should be 2000.
 * `recompile`: Indicates whether the Stan model code should be recompiled at runtime. At baseline, "yes"
+### Optional arguments
+* `debug`: Turn on Stan debugging (default: no)
   
 ## Custom filenames
 The user may specify custom filenames, otherwise default names will be constructed according to the model settings. All filenames should be listed without the path but with the file extension.
