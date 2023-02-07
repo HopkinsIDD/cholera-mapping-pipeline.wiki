@@ -60,7 +60,7 @@ covariate_transformations:
 ## Basic model specification
 * `name`: custom name for model run
 * `countries`: location ID in the middle distance database
-* `countries_name`: custom location name
+* `countries_name`: country ISO code
 * `aoi`: area of interest, change from the default value only for testing purposes. At baseline, this is "raw".
 * `res_space`: spatial resolution of the model in km
 * `res_time`: temporal resolution of the model. At baseline, this is "1 years".
