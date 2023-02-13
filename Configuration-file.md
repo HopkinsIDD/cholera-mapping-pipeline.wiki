@@ -125,7 +125,7 @@ All Stan arguments should be specified under a `stan` section of the config.
 * `debug`: Turn on Stan debugging (default: no)
   
 ## Custom filenames
-The user may specify custom filenames, otherwise default names will be constructed according to the model settings. All filenames should be listed without the path but with the file extension.
+The user may specify custom filenames, otherwise default names will be constructed according to the model settings. All filenames should be listed without the path but with the file extension. If using the config writer ...
 ### Optional arguments
 * `observations_filename`: Name of the preprocess rdata file
 * `covariate_filename`: Name of the covar rdata file
