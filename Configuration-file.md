@@ -58,7 +58,7 @@ covariate_transformations:
 # Argument dictionary
 
 ## Basic model specification
-* `name`: custom name for model run
+* `name`: custom name for model run; does not need to include the country ISO code as countries_name will have this information
 * `countries`: location ID in the middle distance database
 * `countries_name`: country ISO code
 * `aoi`: area of interest, change from the default value only for testing purposes. At baseline, this is "raw".
