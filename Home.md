@@ -6,4 +6,5 @@ Reference pages
 * [Setting up repositories](https://github.com/HopkinsIDD/cholera-mapping-pipeline/wiki/Setting-up-the-repositories)
 * [Running the pipeline](https://github.com/HopkinsIDD/cholera-mapping-pipeline/wiki/Running-the-pipeline)
 * [Submitting maps on the MARCC](https://github.com/HopkinsIDD/cholera-mapping-pipeline/wiki/Submitting-jobs-on-the-MARCC)
+* [dev Pipeline Documentation](https://github.com/HopkinsIDD/cholera-mapping-pipeline/wiki/dev-Documentation)
 * Simple queries on the covariate database on idmodeling
