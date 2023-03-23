@@ -144,5 +144,44 @@ It will also be good to check the CPU use and memory use efficiency for the **co
 
 Just to help conceptualize how much resource is needed for the Stan model run of the mapping pipeline, here's the efficiency statistics for the previously completed run: [PTC 2023 ID-01 RUN](https://github.com/HopkinsIDD/cholera-mapping-reports/tree/ptc_2023_1-6/ID-01_reports/log/ID-01/stan)
 
+**CMR ID-01 2011-2015:**
+&nbsp;&nbsp;Nodes-1
+&nbsp;&nbsp;Cores per node-4
+&nbsp;&nbsp;CPU Efficiency-98.17%
+&nbsp;&nbsp;Memory Efficiency-20.78% of 30.00 GB
 
+**CMR ID-01 2016-2020:**
+&nbsp;&nbsp;Nodes-1
+&nbsp;&nbsp;Cores per node-4
+&nbsp;&nbsp;CPU Efficiency-96.65%
+&nbsp;&nbsp;Memory Efficiency-17.18% of 30.00 GB
 
+**KEN ID-01 2011-2015:**
+&nbsp;&nbsp;Nodes-1
+&nbsp;&nbsp;Cores per node-4
+&nbsp;&nbsp;CPU Efficiency-71.66%
+&nbsp;&nbsp;Memory Efficiency-25.43% of 30.00 GB
+
+**KEN ID-01 2016-2020:**
+&nbsp;&nbsp;Nodes-1
+&nbsp;&nbsp;Cores per node-4
+&nbsp;&nbsp;CPU Efficiency-94.69%
+&nbsp;&nbsp;Memory Efficiency-26.32% of 30.00 GB
+
+**MWI ID-01 2016-2020:**
+&nbsp;&nbsp;Nodes-1
+&nbsp;&nbsp;Cores per node-4
+&nbsp;&nbsp;CPU Efficiency-82.78%
+&nbsp;&nbsp;Memory Efficiency-3.11% of 30.00 GB
+
+**UGA ID-01 2011-2015:**
+&nbsp;&nbsp;Nodes-1
+&nbsp;&nbsp;Cores per node-4
+&nbsp;&nbsp;CPU Efficiency-97.38%
+&nbsp;&nbsp;Memory Efficiency-14.54% of 30.00 GB
+
+**UGA ID-01 2016-2020:**
+&nbsp;&nbsp;Nodes-1
+&nbsp;&nbsp;Cores per node-4
+&nbsp;&nbsp;CPU Efficiency-98.90%
+&nbsp;&nbsp;Memory Efficiency-11.22% of 30.00 GB
