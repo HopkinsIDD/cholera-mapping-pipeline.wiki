@@ -138,4 +138,11 @@ Rscript -e "library(withr, lib.loc='$R_LIBRARY_DIRECTORY'); library(processx, li
 ## Optimize CPU use and memory use
 Generally, the Rockfish technicians can only help us extend the 3-day time limit to 5 or 6 days once, so we can't keep asking for longer running times. It would be helpful if we could always try to optimize our workflow and programs so that we don't go over the time limit very frequently. 
 
+It will also be good to check the CPU use and memory use efficiency for the **completed** runs in order to know how many cores and how much memory exactly are necessary for the programs. Consider using the following command: 
+
+`seff <slurm-job-id>`
+
+Just to help conceptualize how much resource is needed for the Stan model run of the mapping pipeline, here's the efficiency statistics for the previously completed run: [PTC 2023 ID-01 RUN](https://github.com/HopkinsIDD/cholera-mapping-reports/tree/ptc_2023_1-6/ID-01_reports/log/ID-01/stan)
+
+
 
