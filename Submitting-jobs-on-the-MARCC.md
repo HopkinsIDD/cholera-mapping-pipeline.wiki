@@ -5,7 +5,9 @@ If you don't have an account yet, you should start by requesting one [here](http
 
 ## Login to the MARCC from the terminal
 
-`ssh -X login.rockfish.jhu.edu -l johndoe@jhu.edu`
+`ssh -X userid@login.rockfish.jhu.edu`
+
+You may check the section System Access of this [page](https://www.arch.jhu.edu/user-guide/#) for the reference.
 
 ## Directory setup
 
