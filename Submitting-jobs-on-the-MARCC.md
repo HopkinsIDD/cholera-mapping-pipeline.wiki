@@ -187,3 +187,20 @@ Just to help conceptualize how much resource is needed for the Stan model run of
 &nbsp;&nbsp;Cores per node-4
 &nbsp;&nbsp;CPU Efficiency-98.90%
 &nbsp;&nbsp;Memory Efficiency-11.22% of 30.00 GB
+
+
+This suggests that when running Stan models, 10 GB of memory should already suffice. 
+
+After talking to the Rockfish technicians, there is a way to reduce the running time for some of our Stan models. In the following header of the Shell script: 
+```
+#!/bin/bash
+#SBATCH --job-name multi_cpu
+#SBATCH --time=2-23:59:59
+#SBATCH --mem=10G
+#SBATCH --array=1%1           #if running one job at a time
+#SBATCH --ntasks=1            #clarify that there's only one job to run
+#SBATCH --cpus-per-task=48    #for each job, how many cores/CPUs should be used
+#SBATCH --partition=defq
+#SBATCH --account=aazman1
+```
+If we have one country run that will require more than 3 days and need its efficiency improved, we could try using all 48 cores (there could be more threads than 48, depending on what specific types of CPUs are assigned) for this one task. Supposedly, having all available cores working together should increase the speed a lot if we have set the R program in a way that can benefit a lot from parallel computation. However, this depends on how the Stan model really works and it needs more confirmation. 
