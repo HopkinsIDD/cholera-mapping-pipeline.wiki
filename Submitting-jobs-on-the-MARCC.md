@@ -138,6 +138,8 @@ Rscript -e "library(withr, lib.loc='$R_LIBRARY_DIRECTORY'); library(processx, li
 ```
 
 ## Optimize CPU use and memory use
+
+### Our experience 
 Generally, the Rockfish technicians can only help us extend the 3-day time limit to 5 or 6 days once, so we can't keep asking for longer running times. It would be helpful if we could always try to optimize our workflow and programs so that we don't go over the time limit very frequently. 
 
 It will also be good to check the CPU use and memory use efficiency for the **completed** runs in order to know how many cores and how much memory exactly are necessary for the programs. Consider using the following command: 
@@ -189,6 +191,7 @@ Just to help conceptualize how much resource is needed for the Stan model run of
 &nbsp;&nbsp;Memory Efficiency-11.22% of 30.00 GB
 
 
+### Potential solutions 
 This suggests that when running Stan models, 10 GB of memory should already suffice. 
 
 After talking to the Rockfish technicians, there is a way to reduce the running time for some of our Stan models. In the following header of the Shell script: 
@@ -204,3 +207,15 @@ After talking to the Rockfish technicians, there is a way to reduce the running 
 #SBATCH --account=aazman1
 ```
 If we have one country run that will require more than 3 days and need its efficiency improved, we could try using all 48 cores (there could be more threads than 48, depending on what specific types of CPUs are assigned) for this one task. Supposedly, having all available cores working together should increase the speed a lot if we have set the R program in a way that can benefit a lot from parallel computation. However, this depends on how the Stan model really works and it needs more confirmation. 
+
+If we want to run multiple country runs that are supposed to complete within 3 days, the previous settings should continue to work well: 
+```
+#!/bin/bash
+#SBATCH --job-name submit_multiple
+#SBATCH --time=2-23:59:59
+#SBATCH --mem=10G
+#SBATCH -c 4               #how many cores to use
+#SBATCH --array=0-43%44    #how many parallel runs 
+#SBATCH --partition=defq
+#SBATCH --account=aazman1
+```
