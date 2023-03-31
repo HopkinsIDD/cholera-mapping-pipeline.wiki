@@ -15,12 +15,18 @@ data_source: 'sql'
 ovrt_metadata_table: no
 covariate_choices: 
 obs_model: 1
-od_param: 0
+inv_od_sd_adm0: 5e-3,
+inv_od_sd_nopool: 1e-2,
+h_mu_sd_inv_od: 1e-2,
+h_sd_sd_inv_od: 5e-2, 
+mu_sd_w: 2, 
 time_effect: yes
 time_effect_autocor: no
 use_intercept: no
 beta_sigma_scale: 1.0
 sigma_eta_scale: 5
+mu_alpha: 0, 
+sd_alpha: 1, 
 exp_prior: no
 do_infer_sd_eta: 0
 do_zerosum_cnst: 0
