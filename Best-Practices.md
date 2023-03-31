@@ -44,7 +44,7 @@ As of 25 Feb 2022, model diagnostic reports include: data comparison report and 
 2. Add the parameter explicitly to the config writer script `Analysis/R/write_batch_mapping_config_general.R` and related taxdat function (`automate_mapping_config`) in `packages/taxdat/R/config_helpers.R`
 3. Add a config check function for each parameter and encode the default value into the check function in `packages/taxdat/R/setup_helpers.R` (eg, check_<param_name>)
 4. Add a unit test using the testthat package for the newly-added check function in `packages/taxdat/tests/testthat/test_setup_helpers.R`
-5. Update the config file parameters wiki page on Github with the name of the parameter and what it is used for
+5. Update the config file parameters [wiki page on Github](https://github.com/HopkinsIDD/cholera-mapping-pipeline/wiki/Configuration-file) with the name of the parameter and what it is used for
 
 # Triangular workflow and merging Github branches
 Checklist for Github workflow and merging branches. For additional detail, we are roughly following the Integration-Manager workflow described [here](https://git-scm.com/book/tl/v2/Distributed-Git-Distributed-Workflows) except individuals work on branches and not forks.
