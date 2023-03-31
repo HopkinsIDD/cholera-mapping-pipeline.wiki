@@ -88,6 +88,7 @@ covariate_transformations:
 * `inv_od_sd_nopool`: the sd of the prior of the inverse dispersion on the subnational level observations when there is no pooling [March 2023: Will be phased in when dev_obs_model is merged to dev]
 * `h_mu_sd_inv_od`: the sd of the prior of the mean of the hierarchical inverse dispersion on the subnational level observations when there is pooling [March 2023: Will be phased in when dev_obs_model is merged to dev]
 * `h_sd_sd_inv_od`: the sd of the prior of the sd of the hierarchical inverse dispersion on the subnational level observations when there is pooling [March 2023: Will be phased in when dev_obs_model is merged to dev]
+* `mu_sd_w`: the mean of the standard deviation of w, with a default value as 2. [this may need more clarification]
 * `time_effect`: yes/no Is there a random effect for each time slice? At baseline, this should be yes. (default: no)
 * `time_effect_autocorr`: yes/no Is there assumed autocorrelation between time slices, modeled with a zero-sum constraint on etas? At baseline, this should be no. (default: no)
 * `use_intercept`: 0/1 Should a global intercept be used (1) or not (0) in the model? (default: 0)
@@ -97,6 +98,8 @@ covariate_transformations:
 ## Priors
 * `beta_sigma_scale`: precision for the prior on regression coefficients (default: 1)
 * `sigma_eta_scale`: value for scaling the time slice random effects (default: 1) The baseline value was initially 5. 11/2022: considering moving to 2 (narrower eta prior)
+* `mu_alpha`: the mean of the prior for the intercept parameter Alpha, with a default value as 0. [may use some corrections]
+* `sd_alpha`: the standard deviation of the prior for the intercept parameter Alpha, with a default value as 1. [may use some corrections]
 * `exp_prior`: Should a double exponential prior be applied to covariate coefficients? Useful when considering many covariates at once and want a shrinkage prior (default: no)
 * `do_infer_sd_eta`: Should the SD of the prior of the etas be inferred? If this is set to 0, the config parameter sigma_eta_scale is used as SD of the prior. If this is set to 1, the config parameter is inferred. (default: 0)
 * `do_zerosum_cnst`: Should there be a soft zero-sum constraint on etas for the non-temporal auto-correlation model? 0 means no. 1 means yes. (default: 0)
