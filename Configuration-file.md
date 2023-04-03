@@ -16,7 +16,7 @@ ovrt_metadata_table: no
 covariate_choices: 
 obs_model: 1
 inv_od_sd_adm0: 5e-3,
-inv_od_sd_nopool: 1e-2,
+inv_od_sd_nopool: 1,
 h_mu_sd_inv_od: 1e-2,
 h_sd_sd_inv_od: 5e-2, 
 mu_sd_w: 2, 
