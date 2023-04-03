@@ -48,7 +48,7 @@ stan:
   model: 'mapping_model_inference.stan'
   genquant: 'mapping_model_generate.stan'
   niter: 2000 [will be replaced by iter_warmup and iter_sampling, April 3rd, 2023]
-  iter_warmup: 1000
+  iter_warmup: 1100
   iter_sampling: 1000
   recompile: yes
 ```
