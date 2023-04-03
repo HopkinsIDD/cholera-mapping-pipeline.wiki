@@ -137,7 +137,7 @@ All Stan arguments should be specified under a `stan` section of the config.
 * `model`: Name of the Stan model file for basic modeling. At baseline, "mapping_model_inference.stan"
 * `genquant`: Name of the Stan model file with the generated quantities section. At baseline, "mapping_model_generate.stan"
 * `niter`: Number of total iterations to run. The first half will be considered warmup and the second half will be actual samples. At baseline, this should be 2000. [this will be replaced by `iter_warmup` and `iter_sampling`, April 3rd, 2023]
-* `iter_warmup`: Number of iterations to run the warm up model with a default as 1000 
+* `iter_warmup`: Number of iterations to run the warm up model with a default as 1100 
 * `iter_sampling`: Number of iterations to run the official Stan model with a default as 1000 
 * `recompile`: Indicates whether the Stan model code should be recompiled at runtime. At baseline, "yes"
 ### Optional arguments
