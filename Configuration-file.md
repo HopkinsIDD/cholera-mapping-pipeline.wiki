@@ -19,7 +19,8 @@ inv_od_sd_adm0: 5e-3,
 inv_od_sd_nopool: 1,
 h_mu_sd_inv_od: 1e-2,
 h_sd_sd_inv_od: 5e-2, 
-mu_sd_w: 2, 
+mu_sd_w: 10, 
+sd_sd_w: 3, 
 time_effect: yes
 time_effect_autocor: no
 use_intercept: no
@@ -46,7 +47,9 @@ stan:
   ncores: 4
   model: 'mapping_model_inference.stan'
   genquant: 'mapping_model_generate.stan'
-  niter: 2000
+  niter: 2000 [will be replaced by iter_warmup and iter_sampling, April 3rd, 2023]
+  iter_warmup: 1000
+  iter_sampling: 1000
   recompile: yes
 ```
 
@@ -88,7 +91,8 @@ covariate_transformations:
 * `inv_od_sd_nopool`: the sd of the prior of the inverse dispersion on the subnational level observations when there is no pooling [March 2023: Will be phased in when dev_obs_model is merged to dev]
 * `h_mu_sd_inv_od`: the sd of the prior of the mean of the hierarchical inverse dispersion on the subnational level observations when there is pooling [March 2023: Will be phased in when dev_obs_model is merged to dev]
 * `h_sd_sd_inv_od`: the sd of the prior of the sd of the hierarchical inverse dispersion on the subnational level observations when there is pooling [March 2023: Will be phased in when dev_obs_model is merged to dev]
-* `mu_sd_w`: the mean of the standard deviation of w, with a default value as 2. [this may need more clarification]
+* `mu_sd_w`: the mean of the standard deviation of w, with a default value as 10. [this may need more clarification]
+* `sd_sd_w`: the standard deviation of the standard deviation of w, with a default value as 3. [this may need more clarification]
 * `time_effect`: yes/no Is there a random effect for each time slice? At baseline, this should be yes. (default: no)
 * `time_effect_autocorr`: yes/no Is there assumed autocorrelation between time slices, modeled with a zero-sum constraint on etas? At baseline, this should be no. (default: no)
 * `use_intercept`: 0/1 Should a global intercept be used (1) or not (0) in the model? (default: 0)
@@ -132,7 +136,9 @@ All Stan arguments should be specified under a `stan` section of the config.
 * `ncores`: 4
 * `model`: Name of the Stan model file for basic modeling. At baseline, "mapping_model_inference.stan"
 * `genquant`: Name of the Stan model file with the generated quantities section. At baseline, "mapping_model_generate.stan"
-* `niter`: Number of total iterations to run. The first half will be considered warmup and the second half will be actual samples. At baseline, this should be 2000.
+* `niter`: Number of total iterations to run. The first half will be considered warmup and the second half will be actual samples. At baseline, this should be 2000. [this will be replace by `iter_warmup` and `iter_sampling`, April 3rd, 2023]
+* `iter_warmup`: Number of iterations to run the warm up model with a default as 1000 
+* `iter_sampling`: Number of iterations to run the official Stan model with a default as 1000 
 * `recompile`: Indicates whether the Stan model code should be recompiled at runtime. At baseline, "yes"
 ### Optional arguments
 * `debug`: Turn on Stan debugging (default: no)
