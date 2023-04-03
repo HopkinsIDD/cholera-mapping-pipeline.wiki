@@ -191,30 +191,46 @@ Just to help conceptualize how much resource is needed for the Stan model run of
 &nbsp;&nbsp;Memory Efficiency-11.22% of 30.00 GB
 
 
-### Potential solutions 
+### Suggested Shell script headers 
 This suggests that when running Stan models, 10 GB of memory should already suffice. 
 
-After talking to the Rockfish technicians, there is a way to reduce the running time for some of our Stan models. In the following header of the Shell script: 
+After talking to the Rockfish technicians, they suggested using all 48 CUPs for each run, which was later proven not to be helpful. The testing run `13888447_1` used all CUPs by submitting a Shell script with the following header setting. 
 ```
 #!/bin/bash
 #SBATCH --job-name multi_cpu
 #SBATCH --time=2-23:59:59
-#SBATCH --mem=10G
+#SBATCH --mem=12G
 #SBATCH --array=1%1           #if running one job at a time
 #SBATCH --ntasks=1            #clarify that there's only one job to run
 #SBATCH --cpus-per-task=48    #for each job, how many cores/CPUs should be used
 #SBATCH --partition=defq
 #SBATCH --account=aazman1
 ```
-If we have one country run that will require more than 3 days and need its efficiency improved, we could try using all 48 cores (there could be more threads than 48, depending on what specific types of CPUs are assigned) for this one task. Supposedly, having all available cores working together should increase the speed a lot if we have set the R program in a way that can benefit a lot from parallel computation. However, this depends on how the Stan model really works and it needs more confirmation. 
 
-If we want to run multiple country runs that are supposed to complete within 3 days, the previous settings should continue to work well: 
+However, this run was only 5% completed after three days and had very low efficiency, which means the current Stan model cannot automatically use more than 4 cores for parallel computation: 
+```
+Job ID: 13888447
+Array Job ID: 13888447_1
+Cluster: slurm
+User/Group: kzou7/aazman1
+State: TIMEOUT (exit code 0)
+Nodes: 1
+Cores per node: 48
+CPU Utilized: 00:00:03
+CPU Efficiency: 0.00% of 144-00:22:24 core-walltime
+Job Wall-clock time: 3-00:00:28
+Memory Utilized: 2.90 GB
+Memory Efficiency: 24.15% of 12.00 GB
+```
+
+However, using 4 CPUs/cores is still recommended because 4 chains are supposed to be simulated in the Stan model. With this experience, the following Shell script header is suggested for running the Stan model: 
+
 ```
 #!/bin/bash
 #SBATCH --job-name submit_multiple
 #SBATCH --time=2-23:59:59
 #SBATCH --mem=10G
-#SBATCH -c 4               #how many cores to use
+#SBATCH --cpus-per-task=4  #how many cores to use
 #SBATCH --array=0-43%44    #how many parallel runs 
 #SBATCH --partition=defq
 #SBATCH --account=aazman1
