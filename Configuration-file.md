@@ -87,12 +87,12 @@ covariate_transformations:
 * `covariate_choices`: A list of covariates to include in the model. If no values are provided, it is a no-covariate model; refer to https://github.com/HopkinsIDD/cholera-covariates/blob/main/covariate_dictionary.yml
 * `obs_model`: Designate which observation model should be used in the Stan model; 1: poisson, 2: quasipoisson, 3: negative binomial (default: 1)
 * `od_param`: Overdispersion parameter that accompanies the obs_model selection. If Poisson, od_param is 0 (default: 0) [March 2023: Will be phased out when dev_obs_model is merged to dev]
-* `inv_od_sd_adm0`: the sd of the prior of the inverse dispersion on the national level observations [March 2023: Will be phased in when dev_obs_model is merged to dev]
-* `inv_od_sd_nopool`: the sd of the prior of the inverse dispersion on the subnational level observations when there is no pooling [March 2023: Will be phased in when dev_obs_model is merged to dev]
-* `h_mu_sd_inv_od`: the sd of the prior of the mean of the hierarchical inverse dispersion on the subnational level observations when there is pooling [March 2023: Will be phased in when dev_obs_model is merged to dev]
-* `h_sd_sd_inv_od`: the sd of the prior of the sd of the hierarchical inverse dispersion on the subnational level observations when there is pooling [March 2023: Will be phased in when dev_obs_model is merged to dev]
-* `mu_sd_w`: the mean of the standard deviation of w, with a default value as 10. [this may need more clarification]
-* `sd_sd_w`: the standard deviation of the standard deviation of w, with a default value as 3. [this may need more clarification]
+* `inv_od_sd_adm0`: the sd of the prior of the inverse dispersion on the national level observations 
+* `inv_od_sd_nopool`: the sd of the prior of the inverse dispersion on the subnational level observations when there is no pooling 
+* `h_mu_sd_inv_od`: the sd of the prior of the mean of the hierarchical inverse dispersion on the subnational level observations when there is pooling 
+* `h_sd_sd_inv_od`: the sd of the prior of the sd of the hierarchical inverse dispersion on the subnational level observations when there is pooling 
+* `mu_sd_w`: the mean of the hyperprior for the standard deviation of w, the spatial random effect (default: 10)
+* `sd_sd_w`: the standard deviation of the hyperprior for the standard deviation of w (default: 3)
 * `time_effect`: yes/no Is there a random effect for each time slice? At baseline, this should be yes. (default: no)
 * `time_effect_autocorr`: yes/no Is there assumed autocorrelation between time slices, modeled with a zero-sum constraint on etas? At baseline, this should be no. (default: no)
 * `use_intercept`: 0/1 Should a global intercept be used (1) or not (0) in the model? (default: 0)
