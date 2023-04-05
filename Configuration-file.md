@@ -28,6 +28,7 @@ beta_sigma_scale: 1.0
 sigma_eta_scale: 5
 mu_alpha: 0, 
 sd_alpha: 1, 
+use_rho_prior: no, 
 exp_prior: no
 do_infer_sd_eta: 0
 do_zerosum_cnst: 0
@@ -104,6 +105,7 @@ covariate_transformations:
 * `sigma_eta_scale`: value for scaling the time slice random effects (default: 1) The baseline value was initially 5. 11/2022: considering moving to 2 (narrower eta prior)
 * `mu_alpha`: the mean of the prior for the intercept parameter Alpha, with a default value as 0. [may use some corrections]
 * `sd_alpha`: the standard deviation of the prior for the intercept parameter Alpha, with a default value as 1. [may use some corrections]
+* `use_rho_prior`: whether or not to use the rho prior, which has a default value as no/FALSE. [may use some corrections]
 * `exp_prior`: Should a double exponential prior be applied to covariate coefficients? Useful when considering many covariates at once and want a shrinkage prior (default: no)
 * `do_infer_sd_eta`: Should the SD of the prior of the etas be inferred? If this is set to 0, the config parameter sigma_eta_scale is used as SD of the prior. If this is set to 1, the config parameter is inferred. (default: 0)
 * `do_zerosum_cnst`: Should there be a soft zero-sum constraint on etas for the non-temporal auto-correlation model? 0 means no. 1 means yes. (default: 0)
