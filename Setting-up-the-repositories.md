@@ -77,7 +77,7 @@ cp Analysis/R/database_api_key.R packages/taxdat/R (this command is not recommen
 R -e "roxygen2::roxygenize('packages/taxdat')"
 R CMD INSTALL packages/taxdat
 ```
-> The `database_api_key.R` script is not required to be within the R package and it is in there however, it will cause issues when updating the NAMESPACE for the package and eventually lead to unit test failures upon merging. 
+> The `database_api_key.R` script is not required to be within the R package and when it is in there however, it will cause issues when updating the NAMESPACE for the package and eventually lead to unit test failures upon merging. 
 
 # .gitconfig settings
 Our repository has contributors working on different platforms (Linux, Mac, Windows), which means that we need to add an option to our .gitconfig to facilitate cross-platform code contributions. Documentation on this issue is [here](https://docs.github.com/en/get-started/getting-started-with-git/configuring-git-to-handle-line-endings). You will need to edit your `˜/.gitconfig` or repository-specific `˜/<repository>/.gitattributes` file if you have not already done so for other projects. To edit your global .gitconfig, in the terminal, execute the following lines:
