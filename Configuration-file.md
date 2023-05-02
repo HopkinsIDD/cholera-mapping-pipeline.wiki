@@ -44,6 +44,7 @@ use_pop_weight: yes
 sfrac_thresh: 1e-2
 ingest_covariates: no
 ingest_new_covariates: no
+do_parallel_prep: yes
 stan:
   ncores: 4
   model: 'mapping_model_inference.stan'
