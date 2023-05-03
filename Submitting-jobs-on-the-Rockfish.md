@@ -71,10 +71,12 @@ MARCC uses modules to allow users to load software packages that can be individu
 
 If loading the modules manually, remember to include `module purge` before loading modules as part of a submission script. MARCC has default modules, and in order to run more smoothly across users, we assume there are no default modules.
 
+
 ## First time installation
 
-
 ### Submit the [stan setup submission script](https://github.com/HopkinsIDD/cholera-mapping-pipeline/blob/dev/submission_Shell_scripts/marcc_install_cmdstan.sh)
+
+This is to set up the Stan platform for the pipeline. 
 
 ```
 sbatch /data/aazman1/$USER/cholera-mapping-pipeline/submission_Shell_scripts/marcc_install_cmdstan.sh
@@ -82,11 +84,15 @@ sbatch /data/aazman1/$USER/cholera-mapping-pipeline/submission_Shell_scripts/mar
 
 ### Submit the [taxdat-related_packages installation script](https://github.com/HopkinsIDD/cholera-mapping-pipeline/blob/dev/submission_Shell_scripts/marcc_install_taxdat-related_packages.sh)
 
+This is to install all the dependencies for the taxdat package. 
+
 ```
 sbatch /data/aazman1/$USER/cholera-mapping-pipeline/submission_Shell_scripts/marcc_install_taxdat-related_packages.sh
 ```
 
-### Submit the [taxdat installation/reinstallation script](https://github.com/HopkinsIDD/cholera-mapping-pipeline/blob/dev/submission_Shell_scripts/marcc_reinstall_taxdat.sh). You may also need to submit this script each time after you pull new changes for the package. 
+### Submit the [taxdat installation/reinstallation script](https://github.com/HopkinsIDD/cholera-mapping-pipeline/blob/dev/submission_Shell_scripts/marcc_reinstall_taxdat.sh). 
+
+This is to install/reinstall the taxdat package. You may also need to submit this script each time after you pull new changes for the package. 
 
 ```
 sbatch /data/aazman1/$USER/cholera-mapping-pipeline/submission_Shell_scripts/marcc_reinstall_taxdat.sh
@@ -152,6 +158,7 @@ Rscript -e "library(withr, lib.loc='$R_LIBRARY_DIRECTORY'); library(processx, li
 
 ## Use pre-made Shell scripts for job submission 
 You can find all the Shell scripts in the [Shell scripts folder](https://github.com/HopkinsIDD/cholera-mapping-pipeline/tree/dev/submission_Shell_scripts) and submit the one you need. 
+
 
 
 ## Optimize CPU use and memory use
