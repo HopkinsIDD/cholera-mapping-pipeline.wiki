@@ -160,3 +160,6 @@ The user may specify custom filenames, otherwise default names will be construct
 * `stan_genquant_filename`: Name of the generated quantities rds file
 * `country_data_report_filename`: Name of the country data report html file
 * `data_comparison_report_filename`: Name of the data comparison report html file
+
+# Writing a config file
+`write_batch_mapping_config_general.R` script under Analysis/R folder in the cholera mapping pipeline directory is used to generate config files automatically. Configs can be generated in a batch process using this script. Cholera_directory, config path, countriess and cholera start date/end date need to be specified by users. Parameters need to be specified based on each run.
