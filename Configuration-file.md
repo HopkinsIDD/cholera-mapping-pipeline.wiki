@@ -105,9 +105,9 @@ covariate_transformations:
 ## Priors
 * `beta_sigma_scale`: precision for the prior on regression coefficients (default: 1)
 * `sigma_eta_scale`: value for scaling the time slice random effects (default: 1) The baseline value was initially 5. 11/2022: considering moving to 2 (narrower eta prior)
-* `mu_alpha`: the mean of the prior for the intercept parameter Alpha, with a default value as 0. [may use some corrections]
-* `sd_alpha`: the standard deviation of the prior for the intercept parameter Alpha, with a default value as 1. [may use some corrections]
-* `use_rho_prior`: whether or not to use the rho prior, which has a default value as no/FALSE. [may use some corrections]
+* `mu_alpha`: the mean of the prior for the intercept parameter Alpha (default: 0)
+* `sd_alpha`: the standard deviation of the prior for the intercept parameter Alpha (default: 1)
+* `use_rho_prior`: whether or not to use the rho prior (default: no/F)
 * `exp_prior`: Should a double exponential prior be applied to covariate coefficients? Useful when considering many covariates at once and want a shrinkage prior (default: no)
 * `do_infer_sd_eta`: Should the SD of the prior of the etas be inferred? If this is set to 0, the config parameter sigma_eta_scale is used as SD of the prior. If this is set to 1, the config parameter is inferred. (default: 0)
 * `do_zerosum_cnst`: Should there be a soft zero-sum constraint on etas for the non-temporal auto-correlation model? 0 means no. 1 means yes. (default: 0)
@@ -127,7 +127,7 @@ The below operations are processed in the order listed below in the old pipeline
 * `set_tfrac`: yes/no Should all tfrac values be overwritten with the value of 1? When specified in conjunction with a model with censoring, this value is assigned only to observations above `censoring_thresh`. (default: no)
 * `snap_tol`: Two-year observations have two tfracs in a model with yearly time slices, one for each year it spans. If the smaller tfrac for a multi-year observation falls below the `snap_tol` value, the observation's TL or TR will be changed such that the new, modified observation time range will fall solely within the year with the larger tfrac. If aggregation is on, tfrac "snapping" occurs twice - both before and after aggregation. For example, with a snap_tol = 7/365, an observation from 2020-12-30 to 2021-01-05 (left tfrac = 2/365, right tfrac = 5/365) will be changed to have a time range of 2021-01-01 to 2021-01-05. (default: 7/365)
 * `ncpus_parallel_prep`:
-* `do_parallel_prep`:
+* `do_parallel_prep`: 
 
 ## Spatial Grid Settings
 * `use_pop_weight`: Weight 20 x 20 km grid cells according to their 1 x 1 km subgridded population weight. A weight of 0.9 means that 90% of the population in the 20x20 km grid cell should be used as the denominator in the incidence rate calculation for that grid cell (i.e. 10% of the 1x1 km subgrid cells fall outside of the observation's location period border) 12/2022: While this option is still configurable in the R data processing pipeline, it has been removed from the Stan model. That is to say, the population weight feature should always be turned on and the option cannot be turned off in the Stan model code. We should treat this option as obsolete. (default: yes)
@@ -162,4 +162,4 @@ The user may specify custom filenames, otherwise default names will be construct
 * `data_comparison_report_filename`: Name of the data comparison report html file
 
 # Writing a config file
-`write_batch_mapping_config_general.R` script under Analysis/R folder in the cholera mapping pipeline directory is used to generate config files automatically. Configs can be generated in a batch process using this script. Cholera_directory, config path, countriess and cholera start date/end date need to be specified by users. Parameters need to be specified based on each run.
+`write_batch_mapping_config_general.R` script under Analysis/R folder in the cholera mapping pipeline directory is used to generate config files automatically. Configs can be generated in a batch process using this script. Cholera_directory, config path, countries and cholera start date/end date need to be specified by users. Parameters need to be specified based on each run.
