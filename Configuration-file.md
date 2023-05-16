@@ -126,7 +126,7 @@ The below operations are processed in the order listed below in the old pipeline
 * `censoring_thresh`: All observations with a tfrac below tfrac_thresh are considered censored observations by the model. (default: 0.95)
 * `set_tfrac`: yes/no Should all tfrac values be overwritten with the value of 1? When specified in conjunction with a model with censoring, this value is assigned only to observations above `censoring_thresh`. (default: no)
 * `snap_tol`: Two-year observations have two tfracs in a model with yearly time slices, one for each year it spans. If the smaller tfrac for a multi-year observation falls below the `snap_tol` value, the observation's TL or TR will be changed such that the new, modified observation time range will fall solely within the year with the larger tfrac. If aggregation is on, tfrac "snapping" occurs twice - both before and after aggregation. For example, with a snap_tol = 7/365, an observation from 2020-12-30 to 2021-01-05 (left tfrac = 2/365, right tfrac = 5/365) will be changed to have a time range of 2021-01-01 to 2021-01-05. (default: 7/365)
-* `ncpus_parallel_prep`: Number of cpus that should be assigned to data processing parallelization
+* `ncpus_parallel_prep`: Number of cpus that should be assigned to data processing parallelization. The argument here should match the SLURM shell script --cpus-per-task (-c).
 * `do_parallel_prep`: yes/no Toggle data processing parallelization on and off
 
 ## Spatial Grid Settings
