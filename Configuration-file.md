@@ -126,8 +126,8 @@ The below operations are processed in the order listed below in the old pipeline
 * `censoring_thresh`: All observations with a tfrac below tfrac_thresh are considered censored observations by the model. (default: 0.95)
 * `set_tfrac`: yes/no Should all tfrac values be overwritten with the value of 1? When specified in conjunction with a model with censoring, this value is assigned only to observations above `censoring_thresh`. (default: no)
 * `snap_tol`: Two-year observations have two tfracs in a model with yearly time slices, one for each year it spans. If the smaller tfrac for a multi-year observation falls below the `snap_tol` value, the observation's TL or TR will be changed such that the new, modified observation time range will fall solely within the year with the larger tfrac. If aggregation is on, tfrac "snapping" occurs twice - both before and after aggregation. For example, with a snap_tol = 7/365, an observation from 2020-12-30 to 2021-01-05 (left tfrac = 2/365, right tfrac = 5/365) will be changed to have a time range of 2021-01-01 to 2021-01-05. (default: 7/365)
-* `ncpus_parallel_prep`:
-* `do_parallel_prep`: 
+* `ncpus_parallel_prep`: Number of cpus that should be assigned to data processing parallelization
+* `do_parallel_prep`: yes/no Toggle data processing parallelization on and off
 
 ## Spatial Grid Settings
 * `use_pop_weight`: Weight 20 x 20 km grid cells according to their 1 x 1 km subgridded population weight. A weight of 0.9 means that 90% of the population in the 20x20 km grid cell should be used as the denominator in the incidence rate calculation for that grid cell (i.e. 10% of the 1x1 km subgrid cells fall outside of the observation's location period border) 12/2022: While this option is still configurable in the R data processing pipeline, it has been removed from the Stan model. That is to say, the population weight feature should always be turned on and the option cannot be turned off in the Stan model code. We should treat this option as obsolete. (default: yes)
