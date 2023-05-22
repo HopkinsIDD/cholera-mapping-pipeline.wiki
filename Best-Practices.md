@@ -43,6 +43,8 @@ As of 25 Feb 2022, model diagnostic reports include: data comparison report and 
 1. Use the parameter-specified config in the pipeline code (eg, Use "config$<param_name>" directly in a pipeline script such as "prepare_stan_input.R")
 1. Add the parameter explicitly to the config writer script `Analysis/R/write_batch_mapping_config_general.R` and related taxdat function (`automate_mapping_config`) in `packages/taxdat/R/config_helpers.R`
 1. Add a config check function for each parameter and encode the default value into the check function in `packages/taxdat/R/setup_helpers.R` (eg, check_<param_name>)
+1. Review the validity of `check_update_config` to use the check function appropriately in `packages/taxdat/R/setup_helpers.R` 
+1. Review `automate_mapping_config` in `packages/taxdat/R/config_helpers.R`
 1. Call the check function in the config writer script and in the `set_parameters` file. That way, when no parameter is specified, the default parameter encoded in the check function will be used.
 1. Add a unit test using the testthat package for the newly-added check function in `packages/taxdat/tests/testthat/test_setup_helpers.R`
 1. Update the config file parameters [wiki page on Github](https://github.com/HopkinsIDD/cholera-mapping-pipeline/wiki/Configuration-file) -- add the parameter to the example config and update the argument dictionary with the parameter name and description.
