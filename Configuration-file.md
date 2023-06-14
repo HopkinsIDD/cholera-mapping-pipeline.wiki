@@ -96,6 +96,7 @@ covariate_transformations:
 * `inv_od_sd_nopool`: the sd of the prior of the inverse dispersion on the subnational level observations when there is no pooling 
 * `h_mu_sd_inv_od`: the sd of the prior of the mean of the hierarchical inverse dispersion on the subnational level observations when there is pooling 
 * `h_sd_sd_inv_od`: the sd of the prior of the sd of the hierarchical inverse dispersion on the subnational level observations when there is pooling 
+* `spatial_effect`: yes/no Should we include a spatial random effect in the model (default: yes)
 * `mu_sd_w`: the mean of the hyperprior for the standard deviation of w, the spatial random effect (default: 10)
 * `sd_sd_w`: the standard deviation of the hyperprior for the standard deviation of w (default: 3)
 * `time_effect`: yes/no Is there a random effect for each time slice? At baseline, this should be yes. (default: no)
@@ -133,7 +134,8 @@ The below operations are processed in the order listed below in the old pipeline
 
 ## Spatial Grid Settings
 * `use_pop_weight`: Weight 20 x 20 km grid cells according to their 1 x 1 km subgridded population weight. A weight of 0.9 means that 90% of the population in the 20x20 km grid cell should be used as the denominator in the incidence rate calculation for that grid cell (i.e. 10% of the 1x1 km subgrid cells fall outside of the observation's location period border) 12/2022: While this option is still configurable in the R data processing pipeline, it has been removed from the Stan model. That is to say, the population weight feature should always be turned on and the option cannot be turned off in the Stan model code. We should treat this option as obsolete. (default: yes)
-* `sfrac_thresh`: This parameter is used to drop grid cells with overlaps below the specific sfrac threshold in two ways. 12/2022: Javier and Elizabeth decided that it was best to assign the same threshold to these two different circumstances. 1) Cells are dropped from the master grid if the proportion of spatial overlap (based on pop-weighted area) with a location period does not exceed the threshold. 2) Cells are unlinked from observations whose location periods if the proportion of spatial overlap (based on pop-weighted area) does not exceed the threshold. (default: 1e-3)
+* `sfrac_thresh`: This parameter is used to drop grid cells from the master grid if the proportion of spatial overlap (based on pop-weighted area) with a location period does not exceed the threshold. (default: 1e-3)
+* `sfrac_thresh_lp`: This parameter is used to unlink cells from location periods if the proportion of spatial overlap (based on pop-weighted area) does not exceed the threshold. (default: 1e-3)
 
 ## Covariate Ingestion
 * `ingest_covariates`: ingest covariates that are not previously ingested, including new aggregations of existing covariates; used only for covariate ingestion runs (default: no)
@@ -144,7 +146,6 @@ All Stan arguments should be specified under a `stan` section of the config.
 * `ncores`: 4
 * `model`: Name of the Stan model file for basic modeling. At baseline, "mapping_model_inference.stan"
 * `genquant`: Name of the Stan model file with the generated quantities section. At baseline, "mapping_model_generate.stan"
-* `niter`: Number of total iterations to run. The first half will be considered warmup and the second half will be actual samples. At baseline, this should be 2000. [this will be replaced by `iter_warmup` and `iter_sampling`, April 3rd, 2023]
 * `iter_warmup`: Number of iterations to run the warm up model with a default as 1100 
 * `iter_sampling`: Number of iterations to run the official Stan model with a default as 1000 
 * `recompile`: Indicates whether the Stan model code should be recompiled at runtime. At baseline, "yes"
