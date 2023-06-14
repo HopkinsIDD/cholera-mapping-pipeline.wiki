@@ -14,9 +14,10 @@ end_time: '2020-12-31'
 data_source: 'sql'
 ovrt_metadata_table: no
 covariate_choices: 
-obs_model: 1
+obs_model: 3
 inv_od_sd_adm0: 5e-3,
 inv_od_sd_nopool: 1,
+spatial_effect: yes
 h_mu_sd_inv_od: 1e-2,
 h_sd_sd_inv_od: 5e-2, 
 mu_sd_w: 10, 
@@ -31,9 +32,9 @@ sd_alpha: 1,
 use_rho_prior: no, 
 exp_prior: no
 do_infer_sd_eta: 0
-do_zerosum_cnst: 0
+do_zerosum_cnst: 1
 covar_warmup: yes
-warmup: yes
+warmup: no
 aggregate: yes
 tfrac_thresh: 0
 censoring: yes
@@ -41,7 +42,8 @@ censoring_thresh: 0.9
 set_tfrac: no
 snap_tol: 7/365
 use_pop_weight: yes
-sfrac_thresh: 1e-2
+sfrac_thresh: 0.05
+sfrac_thresh_lp: 0.05
 ingest_covariates: no
 ingest_new_covariates: no
 do_parallel_prep: yes
