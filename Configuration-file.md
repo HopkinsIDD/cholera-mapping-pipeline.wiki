@@ -37,13 +37,15 @@ covar_warmup: yes
 warmup: no
 aggregate: yes
 tfrac_thresh: 0
+drop_multiyear_adm0: no
 censoring: yes
 censoring_thresh: 0.9
 set_tfrac: no
 snap_tol: 7/365
 use_pop_weight: yes
-sfrac_thresh: 0.05
-sfrac_thresh_lp: 0.05
+sfrac_thresh_border: 0.05
+sfrac_thresh_conn: 0.05
+spatial_effect: yes
 ingest_covariates: no
 ingest_new_covariates: no
 do_parallel_prep: yes
@@ -52,7 +54,6 @@ stan:
   ncores: 4
   model: 'mapping_model_inference.stan'
   genquant: 'mapping_model_generate.stan'
-  niter: 2000 [will be replaced by iter_warmup and iter_sampling, April 3rd, 2023]
   iter_warmup: 1100
   iter_sampling: 1000
   recompile: yes
@@ -91,7 +92,6 @@ covariate_transformations:
 ## Model Structure 
 * `covariate_choices`: A list of covariates to include in the model. If no values are provided, it is a no-covariate model; refer to https://github.com/HopkinsIDD/cholera-covariates/blob/main/covariate_dictionary.yml
 * `obs_model`: Designate which observation model should be used in the Stan model; 1: poisson, 2: quasipoisson, 3: negative binomial (default: 1)
-* `od_param`: Overdispersion parameter that accompanies the obs_model selection. If Poisson, od_param is 0 (default: 0) [March 2023: Will be phased out when dev_obs_model is merged to dev]
 * `inv_od_sd_adm0`: the sd of the prior of the inverse dispersion on the national level observations 
 * `inv_od_sd_nopool`: the sd of the prior of the inverse dispersion on the subnational level observations when there is no pooling 
 * `h_mu_sd_inv_od`: the sd of the prior of the mean of the hierarchical inverse dispersion on the subnational level observations when there is pooling 
@@ -102,6 +102,7 @@ covariate_transformations:
 * `time_effect`: yes/no Is there a random effect for each time slice? At baseline, this should be yes. (default: no)
 * `time_effect_autocorr`: yes/no Is there assumed autocorrelation between time slices, modeled with a zero-sum constraint on etas? At baseline, this should be no. (default: no)
 * `use_intercept`: 0/1 Should a global intercept be used (1) or not (0) in the model? (default: 0)
+
 ### Optional arguments
 * `covariate_transformations`: a list of covariates that need to be transformed (e.g., log scale). 'name' refers to the name of the covariate that need to be transformed and the name could be found in the covar_cube. 'transform_name': the name of the newly transformed covariate. 'transformation_function': to specify the transformation function for a specific covariate. the function format is: "!expr |" followed by the actual function. At baseline, no covariate transformations are applied.
 
@@ -114,6 +115,7 @@ covariate_transformations:
 * `exp_prior`: Should a double exponential prior be applied to covariate coefficients? Useful when considering many covariates at once and want a shrinkage prior (default: no)
 * `do_infer_sd_eta`: Should the SD of the prior of the etas be inferred? If this is set to 0, the config parameter sigma_eta_scale is used as SD of the prior. If this is set to 1, the config parameter is inferred. (default: 0)
 * `do_zerosum_cnst`: Should there be a soft zero-sum constraint on etas for the non-temporal auto-correlation model? 0 means no. 1 means yes. (default: 0)
+
 ### Optional arguments
 * `use_weights`: Apply alternate weights to observations contributing to the likelihood. 8/2022 This option is obsolete as we do not anticipate using this method. (default: no)
 
@@ -125,6 +127,7 @@ covariate_transformations:
 The below operations are processed in the order listed below in the old pipeline (where applicable). For example, since `tfrac_thresh` is applied after `aggregate`, only aggregated observations with a tfrac below the `tfrac_thresh` are dropped from modeling.
 * `aggregate`: yes/no Is there an attempt to aggregate observations to res_time? At baseline, this should be yes. (default: yes)
 * `tfrac_thresh`: All observations with a tfrac below tfrac_thresh are dropped from the model. Do not include this argument unless you want to use it. 08/2022: We decided to use 0.25 at baseline in our models (i.e., drop observations with tfrac below 0.25), but the default value was not changed in the code. 12/2022: We changed our mind and decided to try and use 0 at baseline in models moving forward. (default: 0)
+* `drop_multiyear_adm0`: yes/no Should we drop multi-year admin 0 observations (default: no)
 * `censoring`: yes/no Should observations below the `censoring_thresh` contribute to the model likelihood as censored observations? (default: no)
 * `censoring_thresh`: All observations with a tfrac below tfrac_thresh are considered censored observations by the model. (default: 0.95)
 * `set_tfrac`: yes/no Should all tfrac values be overwritten with the value of 1? When specified in conjunction with a model with censoring, this value is assigned only to observations above `censoring_thresh`. (default: no)
@@ -134,8 +137,8 @@ The below operations are processed in the order listed below in the old pipeline
 
 ## Spatial Grid Settings
 * `use_pop_weight`: Weight 20 x 20 km grid cells according to their 1 x 1 km subgridded population weight. A weight of 0.9 means that 90% of the population in the 20x20 km grid cell should be used as the denominator in the incidence rate calculation for that grid cell (i.e. 10% of the 1x1 km subgrid cells fall outside of the observation's location period border) 12/2022: While this option is still configurable in the R data processing pipeline, it has been removed from the Stan model. That is to say, the population weight feature should always be turned on and the option cannot be turned off in the Stan model code. We should treat this option as obsolete. (default: yes)
-* `sfrac_thresh`: This parameter is used to drop grid cells from the master grid if the proportion of spatial overlap (based on pop-weighted area) with a location period does not exceed the threshold. (default: 1e-3)
-* `sfrac_thresh_lp`: This parameter is used to unlink cells from location periods if the proportion of spatial overlap (based on pop-weighted area) does not exceed the threshold. (default: 1e-3)
+* `sfrac_thresh_border`: This parameter is used to drop grid cells from the master grid if the proportion of spatial overlap (based on pop-weighted area) with a location period does not exceed the threshold. (default: 1e-3)
+* `sfrac_thresh_conn`: This parameter is used to unlink cells from location periods if the proportion of spatial overlap (based on pop-weighted area) does not exceed the threshold. (default: 1e-3)
 
 ## Covariate Ingestion
 * `ingest_covariates`: ingest covariates that are not previously ingested, including new aggregations of existing covariates; used only for covariate ingestion runs (default: no)
