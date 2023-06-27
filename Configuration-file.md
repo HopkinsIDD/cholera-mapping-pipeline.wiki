@@ -13,7 +13,10 @@ start_time: '2016-01-01'
 end_time: '2020-12-31'
 data_source: 'sql'
 ovrt_metadata_table: no
-summary_admin_levels: '[0,1,2]'
+summary_admin_levels:
+- 0.0
+- 1.0
+- 2.0
 covariate_choices: ~
 obs_model: 3
 inv_od_sd_adm0: 5e-3,
