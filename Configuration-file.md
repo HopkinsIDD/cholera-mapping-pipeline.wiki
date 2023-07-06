@@ -136,7 +136,7 @@ The below operations are processed in the order listed below in the old pipeline
 * `aggregate`: yes/no Is there an attempt to aggregate observations to res_time? At baseline, this should be yes. (default: yes)
 * `tfrac_thresh`: All observations with a tfrac below tfrac_thresh are dropped from the model. Do not include this argument unless you want to use it. 08/2022: We decided to use 0.25 at baseline in our models (i.e., drop observations with tfrac below 0.25), but the default value was not changed in the code. 12/2022: We changed our mind and decided to try and use 0 at baseline in models moving forward. (default: 0)
 * `drop_multiyear_adm0`: yes/no Should we drop multi-year admin 0 observations (default: no)
-* `drop_censored_adm0`: yes/no Should we drop censored observations if there are other full observations that exist (default: yes)
+* `drop_censored_adm0`: yes/no Should we drop censored admin 0 observations if there are other full observations that exist? This applies only to non-multi-year admin 0 observations. (default: yes)
 * `drop_censored_adm0_thresh`: must be a value greater than 1. If the censored observation has less than `drop_censored_adm0_thresh` times fewer cases than the maximum full observation, then the observation is dropped. e.g., the max full observation has 1000 cases, `drop_censored_adm0_thresh` is 5, censored observation has 199 cases --> 199*5 < 1000 --> drop the censored observation (default: 2)
 * `censoring`: yes/no Should observations below the `censoring_thresh` contribute to the model likelihood as censored observations? (default: no)
 * `censoring_thresh`: All observations with a tfrac below tfrac_thresh are considered censored observations by the model. (default: 0.95)
