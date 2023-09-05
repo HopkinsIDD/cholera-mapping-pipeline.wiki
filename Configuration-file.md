@@ -17,6 +17,7 @@ summary_admin_levels:
 - 0.0
 - 1.0
 - 2.0
+adjust_pop_UN: yes
 covariate_choices: ~
 obs_model: 3
 inv_od_sd_adm0: 5e-3,
@@ -24,6 +25,7 @@ inv_od_sd_nopool: 1,
 spatial_effect: yes
 h_mu_sd_inv_od: 1e-2,
 h_sd_sd_inv_od: 5e-2, 
+do_sd_w_mixture: yes,
 mu_sd_w: 10, 
 sd_sd_w: 3, 
 time_effect: yes
@@ -41,7 +43,7 @@ covar_warmup: yes
 warmup: no
 aggregate: yes
 tfrac_thresh: 0
-drop_multiyear_adm0: no
+drop_multiyear_adm0: yes
 drop_censored_adm0: yes
 drop_censored_adm0_thresh: 2
 censoring: yes
@@ -55,7 +57,7 @@ spatial_effect: yes
 ingest_covariates: no
 ingest_new_covariates: no
 do_parallel_prep: yes
-ncpus_parallel_prep: 8
+ncpus_parallel_prep: 2
 stan:
   ncores: 4
   model: 'mapping_model_inference.stan'
@@ -92,6 +94,7 @@ covariate_transformations:
 * `data_source`: At baseline, this is 'sql'. The API is not currently functional for mapping pipeline purposes.
 * `ovrt_metadata_table`: yes/no overwrite metadata table; should always be no except for integration tests (default: no)
 * `summary_admin_levels`: Vector of summary admin levels for genquant output shapefiles (default: [0,1,2])
+* `adjust_pop_UN`: yes/no Should we adjust the total country population to match the UN WPP 2022 estimates for that year (default: yes) 
 
 ### Optional arguments
 * `OCs`: list of OCs that should be used as model input data; if none are listed, all available OCs are used (no default)
@@ -123,6 +126,7 @@ covariate_transformations:
 * `exp_prior`: Should a double exponential prior be applied to covariate coefficients? Useful when considering many covariates at once and want a shrinkage prior (default: no)
 * `do_infer_sd_eta`: Should the SD of the prior of the etas be inferred? If this is set to 0, the config parameter sigma_eta_scale is used as SD of the prior. If this is set to 1, the config parameter is inferred. (default: 0)
 * `do_zerosum_cnst`: Should there be a soft zero-sum constraint on etas for the non-temporal auto-correlation model? 0 means no. 1 means yes. (default: 0)
+* `do_sd_w_mixture`: yes/no Should we use a mixture prior on std dev of w? If yes, the sigmas on std dev of w are estimated. If no, the prior on std dev of w is normal(5, 0.5) and std dev of w is fixed (default: yes)
 
 ### Optional arguments
 * `use_weights`: Apply alternate weights to observations contributing to the likelihood. 8/2022 This option is obsolete as we do not anticipate using this method. (default: no)
