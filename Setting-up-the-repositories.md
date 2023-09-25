@@ -1,4 +1,4 @@
-The cholera mapping pipeline may only be run from the idmodeling server. The below repositories should be set up on your idmodeling server account.
+The data and grid pull components of the cholera mapping pipeline may only be run from the idmodeling server. The below repositories should be set up on your idmodeling server account.
 
 # Setting up the repos
 Start by pulling `cholera-mapping-pipeline`:
