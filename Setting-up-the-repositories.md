@@ -25,6 +25,15 @@ git lfs pull
 ```
 **Jan 2023: End Skip**
 
+Instead of directly cloning the cholera-covariates repo, we recommend to create a new folder called `Layers` under `cholera-mapping-pipeline` folder by using the following code:
+
+```
+cd cholera-mapping-pipeline
+mkdir Layers
+```
+
+Download the covariate_dictionary.yml in the repo (https://github.com/HopkinsIDD/cholera-covariates.git) and move it to `cholera-mapping-pipeline/Layers`
+
 Clone the repo `cholera-configs` into a folder called `Analysis/configs`. This repo will hold all YML configuration files and the `covariate_dictionary.yml`, which contains the covariate metadata which is used when creating the input to the mapping pipeline. Configuration files are organized into folders named after runs. Each country will have a separate config file.
 
 ```
