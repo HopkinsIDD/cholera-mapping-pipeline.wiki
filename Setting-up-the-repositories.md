@@ -87,10 +87,14 @@ srun --nodelist=idmodeling2 --mem=8G -c 4 --time=02:00:00 --pty /opt/R/4.0.3/bin
 ```
 This command will start an interactive R terminal. Then, you should type commands:
 ```
-setwd("{put_your_own_path}/cholera-mapping-pipeline/packages/taxdat/")
+setwd("{your_own_path}/cholera-mapping-pipeline/packages/taxdat/")
 devtools::document()
 install.packages(".", type = "source", repos = NULL)
 ```
+Replace {your_own_path} according to your own repo path. If everything goes well, the package taxdat should be installed successfully. 
+### Some known issues
+#### Package terra
+If you have error about terra installation, such as *ubable to collate and parse R files for package terra*, then go to the webpage https://cran.r-project.org/src/contrib/Archive/terra/
 
 # .gitconfig settings
 Our repository has contributors working on different platforms (Linux, Mac, Windows), which means that we need to add an option to our .gitconfig to facilitate cross-platform code contributions. Documentation on this issue is [here](https://docs.github.com/en/get-started/getting-started-with-git/configuring-git-to-handle-line-endings). You will need to edit your `˜/.gitconfig` or repository-specific `˜/<repository>/.gitattributes` file if you have not already done so for other projects. To edit your global .gitconfig, in the terminal, execute the following lines:
