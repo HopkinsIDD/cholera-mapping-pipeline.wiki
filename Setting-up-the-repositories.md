@@ -73,6 +73,10 @@ Congratulations, now any time you make a commit, your code will be automatically
 
 # Installing `taxdat`
 The pipeline relies on the package `taxdat`. Before installing it be sure to copy the Rscript containing your Cholera Taxonomy and postgres credentials to the package folder:
+## For idm cluster
+```
+srun --nodelist=idmodeling2 --mem=8G -c 4 --time=02:00:00 --pty /opt/R/4.0.3/bin/R
+```
 
 ```
 cp Analysis/R/database_api_key.R packages/taxdat/R (this command is not recommended for using anymore, reasons are below)
