@@ -118,3 +118,11 @@ $RSCRIPT $TAXDIR/Analysis/R/set_parameters.R -c $TAXDIR/$CONFIG  || exit 1
 echo "End of script"
 date
 ```
+
+# Postprocessing results
+
+The following steps allow to postprocess results of interest and produce output figures.
+
+1. Run `Analysis/postprocess_results.R`: this script extract and postprocesses results for all configs in a user-specified directory. The user needs to specify were data objects are located, and where intermediate and final outputs should be saved to.
+2. Run `Analysis/postprocess_results_figures_and_tables.R`: this script produces output figures and tables for a given user-specified config directory. The script assumes that `Analysis/postprocess_results.R` has already been run on the given config directory. The aim of these figures and tables is mostly to verify that validity of the postprocessing steps.
+3. Run `Analysis/make_final_figures_and_tables.R`: this script takes in two distinct output filename prefixes and produces "final" figures and tables in the perspective of publication. The script is intended to compare different time periods. It assumes that `Analysis/postprocess_results.R` has already been run on both config directories.
