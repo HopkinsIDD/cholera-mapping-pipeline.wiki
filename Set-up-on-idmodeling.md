@@ -1,0 +1,1 @@
+This page describes the set up instructions to run the pipeline on idmodeling.
