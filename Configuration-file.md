@@ -21,52 +21,63 @@ summary_admin_levels:
 covariate_choices: ~
 adjust_pop_UN: yes
 obs_model: 3
-inv_od_sd_adm0: 5e-3,
-inv_od_sd_nopool: 1,
-spatial_effect: yes
-h_mu_sd_inv_od: 1e-2,
-h_sd_sd_inv_od: 5e-2, 
-do_sd_w_mixture: yes,
-mu_sd_w: 10, 
-sd_sd_w: 3, 
-time_effect: yes
-time_effect_autocor: no
-use_intercept: no
-beta_sigma_scale: 1.0
-sigma_eta_scale: 5
-mu_alpha: 0, 
-sd_alpha: 1, 
-use_rho_prior: no, 
-exp_prior: no
-do_infer_sd_eta: 0
-do_zerosum_cnst: 1
-covar_warmup: yes
-warmup: no
-aggregate: yes
-tfrac_thresh: 0
+inv_od_sd_adm0: 0.01
+inv_od_sd_nopool: 1.0
+mu_sd_w: 10.0
+sd_sd_w: 3.0
+ncpus_parallel_prep: 2
+do_parallel_prep: yes
 drop_multiyear_adm0: yes
 drop_censored_adm0: yes
-drop_censored_adm0_thresh: 2
-censoring: yes
-censoring_thresh: 0.9
-set_tfrac: no
-snap_tol: 7/365
-use_pop_weight: yes
-sfrac_thresh_border: 0.05
-sfrac_thresh_conn: 0.05
+drop_censored_adm0_thresh: 2.0
+time_effect: yes
+time_effect_autocorr: no
 spatial_effect: yes
+do_sd_w_mixture: yes
+use_intercept: no
+beta_sigma_scale: 1.0
+sigma_eta_scale: 1.0
+mu_alpha: 0.0
+sd_alpha: 1.0
+exp_prior: no
+do_infer_sd_eta: no
+do_zerosum_cnst: yes
+use_weights: no
+use_rho_prior: yes
+covar_warmup: yes
+warmup: yes
+aggregate: yes
+tfrac_thresh: 0
+censoring: yes
+censoring_thresh: 1
+set_tfrac: yes
+snap_tol: 0.0191781
+use_pop_weight: yes
+sfrac_thresh_border: 0.3
+sfrac_thresh_conn: 0.05
 ingest_covariates: no
 ingest_new_covariates: no
-do_parallel_prep: yes
-ncpus_parallel_prep: 2
+drop_low_pop_lps: yes
+drop_low_pop_lps_thresh: 15
 stan:
   ncores: 4
   model: 'mapping_model_inference.stan'
   genquant: 'mapping_model_generate.stan'
-  iter_warmup: 1100
+  iter_warmup: 1000
   iter_sampling: 1000
   recompile: yes
+file_names:
+  observations_filename: KEN_2016-01-01_2020-12-31_custom_name_<hash>.preprocess.rdata
+  covariate_filename: KEN_2016-01-01_2020-12-31_custom_name_<hash>.covar.rdata
+  stan_input_filename: KEN_2016-01-01_2020-12-31_custom_name_<hash>.stan_input.rdata
+  initial_values_filename: KEN_2016-01-01_2020-12-31_custom_name_<hash>.initial_values.rdata
+  stan_output_filename: KEN_2016-01-01_2020-12-31_custom_name_<hash>.stan_output.rdata
+  stan_genquant_filename: KEN_2016-01-01_2020-12-31_custom_name_<hash>.stan_genquant.rds
+  country_data_report_filename: KEN_2016-01-01_2020-12-31_custom_name_<hash>.country-data-report.html
+  data_comparison_report_filename: KEN_2016-01-01_2020-12-31_custom_name_<hash>.data-comparison-reports.html
 ```
+In the file names above, <hash> refers to an md5sum hash of the entire above config that gets created automatically when using the config writer script in Analysis/R/write_batch_mapping_config_general.R.
+
 
 Here is an example of how to specify a model with covariates and covariate transformations.
 ```
