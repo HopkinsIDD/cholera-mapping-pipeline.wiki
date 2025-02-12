@@ -1,0 +1,1 @@
+Pengcheng to describe how to run prepare_covariates_cmd
