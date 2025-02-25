@@ -18,6 +18,7 @@ To do the covariate ingestion， R needs these additional packages installed.
     * `-c` List of covariates to use, specified as abbreviations separated by comma. The abbreviation for covariate is defined in `covariate_dictionary.yml`.
     * `-g` Name of full grid.
     * `-p` Flag to do the parallel processing.
+
 For other command arguments, please check the file `prepare_covariates_cmd.R` for more details.
 
 2. The script `idm_call_prepare_covar.sh` can be used to submit the slurm job for covariate ingestion. Set the environmental variable `COVARIATE_DATABASE_PASSWORD`. This is the user password of database cholera_covariates running on idmodeling2.
