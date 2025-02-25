@@ -1,5 +1,4 @@
-ration
-### Additional R packages
+## Additional R packages
 * ncd4
 * doParallel
 * rts
@@ -18,7 +17,9 @@ To do the covariate ingestion， R needs these additional packages installed.
     * `-x` flag to overwrite covariates metadata table in database. Candidate values are TRUE or FALSE.
     * `-m` flag to re-extract metadata information
     * `-c` List of covariates to use, specified as abbreviations separated by comma. The abbreviation for covariate is defined in `covariate_dictionary.yml`.
-
+    * `-g` Name of full grid.
+    * `-p` Flag to do the parallel processing.
+For other command arguments, please check the file `prepare_covariates_cmd.R` for more details.
 
 
 Pengcheng to describe how to 
