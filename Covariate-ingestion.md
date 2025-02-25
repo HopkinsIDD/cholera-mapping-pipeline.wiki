@@ -21,8 +21,4 @@ To do the covariate ingestion， R needs these additional packages installed.
     * `-p` Flag to do the parallel processing.
 For other command arguments, please check the file `prepare_covariates_cmd.R` for more details.
 
-
-Pengcheng to describe how to 
-* setting up the master grid (incl the config parameters)
-* run prepare_covariates_cmd for covariate ingestion (1km)
-* run prepare_covariates_cmd for covariate ingestion ad 20 km
+3. The script `idm_call_prepare_covar.sh` can be used to submit the slurm job for covariate ingestion.
