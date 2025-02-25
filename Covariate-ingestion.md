@@ -5,7 +5,7 @@
 
 To do the covariate ingestion， R needs these additional packages installed.
 ## Preparation 
-1. Copy covariate files to the created subfolder of `Layers` in the pipeline. The folder name for the given covariate is same as the value defined in the `covariate_dictionary.yml`.
+1. Copy covariate files to the the subfolder in the `Layers`, which should be in the pipeline folder. The folder name for the given covariate is same as the value defined in the `covariate_dictionary.yml`.
 ## Ingestion
 1. Set the environmental variable `COVARIATE_DATABASE_PASSWORD`. This is the user password of database cholera_covariates running on idmodeling2.
 2. using `prepare_covariates_cmd.R` to start the covariate injection.
