@@ -6,9 +6,8 @@
 To do the covariate ingestion， R needs these additional packages installed.
 ## Preparation 
 1. Copy covariate files to the the subfolder in the `Layers`, which should be in the pipeline folder. The folder name for the given covariate is same as the value defined in the `covariate_dictionary.yml`.
-## Ingestion
-1. Set the environmental variable `COVARIATE_DATABASE_PASSWORD`. This is the user password of database cholera_covariates running on idmodeling2.
-2. using `prepare_covariates_cmd.R` to start the covariate injection.
+## Ingestion 
+1. using `prepare_covariates_cmd.R` to start the covariate injection.
     * `-u` user name of database `cholera_covariates`
     * `-d` path of the covariate folder Layers
     * `-r` resolution of space, the default value 20. It means 20km * 20km. 
@@ -21,4 +20,4 @@ To do the covariate ingestion， R needs these additional packages installed.
     * `-p` Flag to do the parallel processing.
 For other command arguments, please check the file `prepare_covariates_cmd.R` for more details.
 
-3. The script `idm_call_prepare_covar.sh` can be used to submit the slurm job for covariate ingestion.
+2. The script `idm_call_prepare_covar.sh` can be used to submit the slurm job for covariate ingestion. Set the environmental variable `COVARIATE_DATABASE_PASSWORD`. This is the user password of database cholera_covariates running on idmodeling2.
