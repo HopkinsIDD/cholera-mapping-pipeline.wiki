@@ -3,6 +3,8 @@
 * doParallel
 * rts
 
+<ECL add some details about master grid, 1km, 20 km>
+
 To do the covariate ingestion， R needs these additional packages installed.
 ## Preparation 
 1. Copy covariate files to the the subfolder in the `Layers`, which should be in the pipeline folder. The folder name for the given covariate is same as the value defined in the `covariate_dictionary.yml`.
