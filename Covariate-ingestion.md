@@ -11,7 +11,7 @@ To do the covariate ingestion， R needs these additional packages installed.
     * `-u` user name of database `cholera_covariates`
     * `-d` path of the covariate folder Layers
     * `-r` resolution of space, the default value 20. It means 20km * 20km. 
-    * `-t` resolution of time, the default value is `1 year`
+    * `-t` resolution of time, the default value is `1 years`
     * `-i` flag to do the ingestion. Candidate values are TRUE or FALSE.
     * `-x` flag to overwrite covariates metadata table in database. Candidate values are TRUE or FALSE.
     * `-m` flag to re-extract metadata information
