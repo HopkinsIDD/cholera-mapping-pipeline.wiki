@@ -24,6 +24,6 @@ For other command arguments, please check the file `prepare_covariates_cmd.R` fo
 2. The script `idm_call_prepare_covar.sh` can be used to submit the slurm job for covariate ingestion. Set the environmental variable `COVARIATE_DATABASE_PASSWORD`. This is the user password of database cholera_covariates running on idmodeling2.
 
 ### Ingestion Order
-1. In database，if table master_grid does not exist, it should be created first
+1. In database，if table `master_grid` does not exist, it should be created first.
 2. Then, the next step is to ingest covariates at scale 1km * 1km
 3. After finishing the previous step, the next step is to aggregate the covariate at scale 20km * 20km.
