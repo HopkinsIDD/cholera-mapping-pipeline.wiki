@@ -3,8 +3,6 @@
 * doParallel
 * rts
 
-<ECL add some details about master grid, 1km, 20 km>
-
 To do the covariate ingestion， R needs these additional packages installed.
 ## Preparation 
 1. Copy covariate files in branch **dev_jk** from the repo [cholera-covariates ](https://github.com/HopkinsIDD/cholera-covariates)o the the subfolder in the `Layers`, which should be in the pipeline folder. The folder name for the given covariate is same as the value defined in the `covariate_dictionary.yml`.
@@ -24,3 +22,8 @@ To do the covariate ingestion， R needs these additional packages installed.
 For other command arguments, please check the file `prepare_covariates_cmd.R` for more details.
 
 2. The script `idm_call_prepare_covar.sh` can be used to submit the slurm job for covariate ingestion. Set the environmental variable `COVARIATE_DATABASE_PASSWORD`. This is the user password of database cholera_covariates running on idmodeling2.
+
+### Ingestion Order
+1. In database，if table master_grid does not exist, it should be created first
+2. Then, the next step is to ingest covariates at scale 1km * 1km
+3. After finishing the previous step, the next step is to aggregate the covariate at scale 20km * 20km.
