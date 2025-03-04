@@ -7,7 +7,7 @@
 
 To do the covariate ingestion， R needs these additional packages installed.
 ## Preparation 
-1. Copy covariate files <cholera-covariates and branch name> to the the subfolder in the `Layers`, which should be in the pipeline folder. The folder name for the given covariate is same as the value defined in the `covariate_dictionary.yml`.
+1. Copy covariate files in branch **dev_jk** from the repo [cholera-covariates ](https://github.com/HopkinsIDD/cholera-covariates)<cholera-covariates and branch name> to the the subfolder in the `Layers`, which should be in the pipeline folder. The folder name for the given covariate is same as the value defined in the `covariate_dictionary.yml`.
 ## Ingestion 
 1. using `prepare_covariates_cmd.R` to start the covariate injection.
     * `-u` user name of database `cholera_covariates`
