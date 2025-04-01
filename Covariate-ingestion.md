@@ -25,7 +25,9 @@ For other command arguments, please check the file `prepare_covariates_cmd.R` fo
 
 ### Ingestion Order
 1. In database，if table `master_grid` does not exist, it should be created first.
+
 2. create table public.grid_1_1 with prepare_grid_cmd.R
-3. Then, the next step is to ingest covariates at scale 1km * 1km
+3. Then, the next step is to ingest covariates at scale 1km * 1km  
+`Rscript .../cholera-mapping-pipeline/Analysis/R/prepare_covariates_cmd.R -u database_user_name -d .../cholera-mapping-pipeline/Layers -r 1 -t 1 years -i TRUE -o TRUE -x TRUE -m TRUE -c p -g public.grid_1_1 -p FALSE`
 4. create table public.grid_20_20 with prepare_grid_cmd.R
 3. After finishing the previous step, the next step is to aggregate the covariate at scale 20km * 20km.
