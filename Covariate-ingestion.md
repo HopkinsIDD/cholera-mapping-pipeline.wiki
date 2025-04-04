@@ -8,7 +8,7 @@ Covariate ingestion requires the following additional R packages installed:
 1. Copy covariate files in branch **dev_jk** from the repo [cholera-covariates ](https://github.com/HopkinsIDD/cholera-covariates) to a new folder called `Layers`, which should be placed in the main pipeline folder. The subfolders in the copied `Layers` folder will match covariate names defined in the `covariate_dictionary.yml`. These files will serve as the source of the covariate ingestion.
 
 ## Ingestion 
-1. using `prepare_covariates_cmd.R` to start the covariate ingestion.
+1. Use `prepare_covariates_cmd.R` to start the covariate ingestion.
     * `-u` user name of database `cholera_covariates`
     * `-d` path of the covariate folder Layers
     * `-r` resolution of space, the default value 20. It means 20km * 20km. 
@@ -27,11 +27,11 @@ For other command arguments, please check the file `prepare_covariates_cmd.R` fo
 ### Ingestion Order
 1. Create the `master_grid` table in the cholera_covariates database if it does not already exist. 
 
-2. create table public.grid_1_1 with prepare_grid_cmd.R  
+2. Create table public.grid_1_1 with prepare_grid_cmd.R  
 `Rscript Analysis/R/prepare_grid_cmd.R -d ./ -u database_user_name -r 1 -i TRUE `
 3. Then, the next step is to ingest covariates at scale 1km * 1km  
 `Rscript .../cholera-mapping-pipeline/Analysis/R/prepare_covariates_cmd.R -u database_user_name -d .../cholera-mapping-pipeline/Layers -r 1 -t 1 years -i TRUE -o TRUE -x TRUE -m TRUE -c p -g public.grid_1_1 -p FALSE`
-4. create table public.grid_20_20 with prepare_grid_cmd.R<br>
+4. Create table public.grid_20_20 with prepare_grid_cmd.R<br>
 `Rscript .../Analysis/R/prepare_grid_cmd.R -u pfang -d .../Layers -r 20 -i TRUE`
 3. After finishing the previous step, the next step is to aggregate the covariate at scale 20km * 20km.<br>
 `Rscript .../cholera-mapping-pipeline/Analysis/R/prepare_covariates_cmd.R -u database_user_name -d .../cholera-mapping-pipeline/Layers -r 1 -t 1 years -i TRUE -o TRUE -x TRUE -m TRUE -c p -g public.grid_1_1 -p FALSE`
