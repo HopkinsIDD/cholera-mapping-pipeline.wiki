@@ -1,13 +1,14 @@
-## Additional R packages
+## System setup
+Covariate ingestion requires the following additional R packages installed:
 * ncd4
 * doParallel
 * rts
 
-To do the covariate ingestion， R needs these additional packages installed.
 ## Preparation 
-1. Copy covariate files in branch **dev_jk** from the repo [cholera-covariates ](https://github.com/HopkinsIDD/cholera-covariates)o the the subfolder in the `Layers`, which should be in the pipeline folder. The folder name for the given covariate is same as the value defined in the `covariate_dictionary.yml`.
+1. Copy covariate files in branch **dev_jk** from the repo [cholera-covariates ](https://github.com/HopkinsIDD/cholera-covariates) to a new folder called `Layers`, which should be placed in the main pipeline folder. The subfolders in the copied `Layers` folder will match covariate names defined in the `covariate_dictionary.yml`. These files will serve as the source of the covariate ingestion.
+
 ## Ingestion 
-1. using `prepare_covariates_cmd.R` to start the covariate injection.
+1. using `prepare_covariates_cmd.R` to start the covariate ingestion.
     * `-u` user name of database `cholera_covariates`
     * `-d` path of the covariate folder Layers
     * `-r` resolution of space, the default value 20. It means 20km * 20km. 
@@ -21,10 +22,10 @@ To do the covariate ingestion， R needs these additional packages installed.
 
 For other command arguments, please check the file `prepare_covariates_cmd.R` for more details.
 
-2. Set the environmental variable `COVARIATE_DATABASE_PASSWORD` in slurm script. This is the user password of database cholera_covariates running on idmodeling2.
+2. Set the environmental variable `COVARIATE_DATABASE_PASSWORD` in slurm script. This is the user password of database cholera_covariates running on idmodeling2. Consult the server administrator if you do not yet have a password for the cholera_covariates database.
 
 ### Ingestion Order
-1. In database，if table `master_grid` does not exist, it should be created first.
+1. Create the `master_grid` table in the cholera_covariates database if it does not already exist. 
 
 2. create table public.grid_1_1 with prepare_grid_cmd.R  
 `Rscript Analysis/R/prepare_grid_cmd.R -d ./ -u database_user_name -r 1 -i TRUE `
