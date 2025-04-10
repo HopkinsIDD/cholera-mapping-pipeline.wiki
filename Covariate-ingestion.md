@@ -42,3 +42,10 @@ For other command arguments, please check the file `Analysis/R/prepare_covariate
 ### Validation
 * When ingesting the population covariate, validate that the 20 km x 20 km population estimates equal to the sum of the corresponding 1 km x 1 km population covariates.<br>
 Reference correct population_aggregation.R script
+1. Step 1 Etraction:
+`Rscript $TAXDIR/Analysis/R/population_aggregation.R -b 1 -e TRUE -s FALSE`<br>
+Currently, we have 2010-2024 population covariate saved at the database. The value range of `-b` is from 1 to 15. The command can run parallelly.
+2. Step 2 Set:
+`Rscript $TAXDIR/Analysis/R/population_aggregation.R -b 1 -e FALSE -s TRUE`<br>
+For this step, the command should run sequentially. We don't want several processes write the same table at the same time.
+
