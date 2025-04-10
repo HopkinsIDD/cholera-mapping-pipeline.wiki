@@ -39,5 +39,6 @@ For other command arguments, please check the file `Analysis/R/prepare_covariate
 * Aggregate the 1 km or 5 km gridded covariate to the 20 km x 20 km scale for all years in the `Layers` folder. Note that the spatial aggregation function (mean or sum) is already embedded in the covariates_dictionary.yml file. <br>
 ```Rscript .../cholera-mapping-pipeline/Analysis/R/prepare_covariates_cmd.R -u database_user_name -d .../cholera-mapping-pipeline/Layers -r 1 -t 1 years -i TRUE -o TRUE -x TRUE -m TRUE -c p -g public.grid_1_1 -p FALSE```
 
+### Validation
 * When ingesting the population covariate, validate that the 20 km x 20 km population estimates equal to the sum of the corresponding 1 km x 1 km population covariates.<br>
 Reference correct population_aggregation.R script
