@@ -49,5 +49,6 @@ For other command arguments, please check the file `Analysis/R/prepare_covariate
 
 2. Set the environmental variable `COVARIATE_DATABASE_PASSWORD` in slurm script. This is the user password of database cholera_covariates running on idmodeling2. Consult the server administrator if you do not yet have a password for the cholera_covariates database.
 
+3. Please note that the user launching any covariate ingestion script must be granted write permissions for the cholera covariate database.
 
 
