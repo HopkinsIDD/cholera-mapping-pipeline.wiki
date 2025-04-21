@@ -1,4 +1,7 @@
-This page describes the set up instructions to run the pipeline on idmodeling.
+This page describes the set up instructions to run the pipeline on idmodeling. 
+
+## Last Updated on 2025-04-21
+We are running the pipeline using Conda to ensure R packages are installed correctly under the current version of g++ on the idmodeling server.
 
 # Set up R environment in Conda
 1. Download Miniconda: `wget http://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh`
