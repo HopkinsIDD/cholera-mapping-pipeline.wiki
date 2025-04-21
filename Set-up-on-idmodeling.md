@@ -39,7 +39,7 @@ This page describes the set up instructions to run the pipeline on idmodeling.
 * Save the the shapefile files to `Layers/geodata` subfolder
 
 # Set up your database and website username and password file in the pipeline folder:
-* Prepare an R script called database_api_key.R with the following components: 
+* Prepare an R script called `database_api_key.R` with the following components: 
 > `database_username <-'' #put your api username here`
 
 > `database_api_key <-  '' #put your api key here`
