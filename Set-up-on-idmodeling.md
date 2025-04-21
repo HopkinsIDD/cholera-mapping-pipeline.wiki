@@ -34,4 +34,7 @@ This page describes the set up instructions to run the pipeline on idmodeling.
 * Get access to the `Master grid table`
 * Get access to the `20*20 KM population table`
 
+# Set up the water bodies shapefiles in the pipeline folder: 
+* Download the shapefiles from: https://datacatalog.worldbank.org/dataset/africa-water-bodies-2015
+* Save the the shapefile files to `Layers/geodata` subfolder
 
