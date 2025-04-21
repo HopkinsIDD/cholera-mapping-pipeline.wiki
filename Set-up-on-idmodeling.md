@@ -40,12 +40,10 @@ This page describes the set up instructions to run the pipeline on idmodeling.
 
 # Set up the database and website username and key file in the pipeline folder:
 * Prepare an R script called `database_api_key.R` with the following components: 
-> `database_username <-'' #put your api username here`
 
-> `database_api_key <-  '' #put your api key here`
-
-> `taxonomy_username <- '' #put your sql username here`
-
-> `taxonomy_password <- '' #put your sql password here`
+`database_username <-'' #put your api username here`
+`database_api_key <-  '' #put your api key here`
+`taxonomy_username <- '' #put your sql username here`
+`taxonomy_password <- '' #put your sql password here`
 
 * Save this R file into the `Analysis/R` subfolder
