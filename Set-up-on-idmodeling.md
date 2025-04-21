@@ -38,7 +38,7 @@ This page describes the set up instructions to run the pipeline on idmodeling.
 * Download the shapefiles from: https://datacatalog.worldbank.org/dataset/africa-water-bodies-2015
 * Save the the shapefile files to `Layers/geodata` subfolder
 
-# Set up your database and website username and password file in the pipeline folder:
+# Set up the database and website username and key file in the pipeline folder:
 * Prepare an R script called `database_api_key.R` with the following components: 
 > `database_username <-'' #put your api username here`
 
