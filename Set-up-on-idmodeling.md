@@ -29,7 +29,9 @@ This page describes the set up instructions to run the pipeline on idmodeling.
 * `install.packages('terra', repos='https://rspatial.r-universe.dev')`
 * `remotes::install_github("r-spatial/sf")`
 
-# Get access to covariate database:
-
+# Set up access to the covariate database:
+* Create an account and password for the covariate database (from idmodeling administrator)
+* Get access to the `Master grid table`
+* Get access to the `20*20 KM population table`
 
 
