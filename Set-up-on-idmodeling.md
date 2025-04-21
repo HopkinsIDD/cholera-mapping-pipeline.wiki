@@ -1,1 +1,35 @@
 This page describes the set up instructions to run the pipeline on idmodeling.
+
+# Set up R environment in Conda
+1. Download Miniconda: `wget http://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh`
+2. Install Miniconda: `bash Miniconda3-latest-Linux-x86_64.sh` (this may take a few minutes)
+3. Initialize conda: 
+* `~/miniconda3/bin/conda init`
+* `source ~/.bashrc`
+4. Install R in conda: `conda create -n r4.2.2-env r-base=4.2` (here is the example of installing R version 4.2.2 in conda)
+5. Activate R in conda: `conda activate r4.2.2-env`
+6. Install R packages in conda: `conda install r-<R package name>`
+7. Deactivate R in conda: `conda deactivate`
+
+# Install pipeline-related R packages: 
+## In conda: 
+* `conda install r-devtools r-ISOcodes r-dplyr r-tidyr r-igraph r-remotes conda install r-ggplot2 r-rstan r-optparse r-sf r-lubridate r-spdep r-doparallel r-itertools r-rgeoboundaries r-kableExtra r-foreach r-rmapshaper r-nngeo r-cowplot r-ggalluvial r-ggpattern r-ggh4x r-Paletteer r-janitor r-tidyverse r-patchwork r-ggspatial`
+* `conda install -c conda-forge r-lwgeom`
+* `conda install -c conda-forge r-stringi`
+
+## In R:
+* `install.packages("Rcpp", repos="https://rcppcore.github.io/drat")`
+* `remotes::install_github("rspatial/terra")`
+* `remotes::install_github("rspatial/geodata")`
+* `remotes::install_github("stan-dev/cmdstanr")`
+* `devtools::install_github("r-dbi/DBI")`
+* `remotes::install_github("r-dbi/RPostgres")`
+* `install.packages(‘viridis’)`
+* `install.packages(‘Cairo’)`
+* `install.packages('terra', repos='https://rspatial.r-universe.dev')`
+* `remotes::install_github("r-spatial/sf")`
+
+# Get access to covariate database:
+
+
+
