@@ -1,3 +1,6 @@
+# Ingesting covariates into the database
+<describe what this is>
+
 ## System setup
 Covariate ingestion requires the following additional R packages installed:
 * ncd4
@@ -51,4 +54,8 @@ For other command arguments, please check the file `Analysis/R/prepare_covariate
 
 3. Please note that the user launching any covariate ingestion script must be granted write permissions for the cholera covariate database.
 
+# Ingesting shapefiles into the database
+<generated quantities output shapefiles>
 
+# For database administrators
+<stuff about permissions>
