@@ -5,7 +5,7 @@ Reference pages
 * [Approving Production Runs](https://github.com/HopkinsIDD/cholera-mapping-pipeline/wiki/Approving-Production-Runs)
 * [Best Practices](https://github.com/HopkinsIDD/cholera-mapping-pipeline/wiki/Best-Practices)
 * [Configuration file](https://github.com/HopkinsIDD/cholera-mapping-pipeline/wiki/Configuration-file)
-* [Covariate ingestion](https://github.com/HopkinsIDD/cholera-mapping-pipeline/wiki/Covariate-ingestion)
+* [Covariate database maintenance](https://github.com/HopkinsIDD/cholera-mapping-pipeline/wiki/Covariate-database-maintenance)
 * [dev Documentation](https://github.com/HopkinsIDD/cholera-mapping-pipeline/wiki/dev-Documentation)
 * [Github issue tracking](https://github.com/HopkinsIDD/cholera-mapping-pipeline/wiki/Github-issue-tracking)
 * [Setting up repositories](https://github.com/HopkinsIDD/cholera-mapping-pipeline/wiki/Setting-up-the-repositories)
