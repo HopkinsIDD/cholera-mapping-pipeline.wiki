@@ -8,21 +8,21 @@ Covariate ingestion requires the following additional R packages installed:
 * rts
 
 ## Preparation 
-1. Copy covariate files in branch **dev_jk** from the repo [cholera-covariates ](https://github.com/HopkinsIDD/cholera-covariates) to a new folder called `Layers`, which should be placed in the main pipeline folder. The subfolders in the copied `Layers` folder will match covariate names defined in the `covariate_dictionary.yml`. These files will serve as the source of the covariate ingestion.
+* Copy covariate files in branch **dev_jk** from the repo [cholera-covariates ](https://github.com/HopkinsIDD/cholera-covariates) to a new folder called `Layers`, which should be placed in the main pipeline folder. The subfolders in the copied `Layers` folder will match covariate names defined in the `covariate_dictionary.yml`. These files will serve as the source of the covariate ingestion.
 
 ## Overview of ingestion procedure
-* For covariate data available at the 1 km grid scale, first create the 1 km x 1 km grid table public.grid_1_1.<br> 
+1. For covariate data available raw at the 1 km grid scale, first create the 1 km x 1 km grid table public.grid_1_1.<br> 
 `Rscript Analysis/R/prepare_grid_cmd.R -d ./ -u database_user_name -r 1 -i TRUE `
 
-* Then ingest the covariate at scale 1 km x 1 km for all years available in the `Layers` folder.<br> 
+1. Then ingest the covariate at scale 1 km x 1 km for all years available in the `Layers` folder.<br> 
 ```Rscript .../cholera-mapping-pipeline/Analysis/R/prepare_covariates_cmd.R -u database_user_name -d .../cholera-mapping-pipeline/Layers -r 1 -t 1 years -i TRUE -o TRUE -x TRUE -m TRUE -c p -g public.grid_1_1 -p FALSE```
 
-* For covariate data available at the 5 km grid scale, repeat the above two steps to create public.grid_5_5 and ingest data at the 5 km scale.
+1. For covariate data available raw at the 5 km grid scale, repeat the above two steps to create public.grid_5_5 and ingest data at the 5 km scale.
 
-* As cholera maps were generated at the 20 km grid scale, always create the 20 km x 20 km grid table public.grid_20_20.<br>
+1. As cholera maps were generated at the 20 km grid scale, always create the 20 km x 20 km grid table public.grid_20_20.<br>
 ```Rscript .../Analysis/R/prepare_grid_cmd.R -u pfang -d .../Layers -r 20 -i TRUE```
 
-* Aggregate the 1 km or 5 km gridded covariate to the 20 km x 20 km scale for all years in the `Layers` folder. Note that the spatial aggregation function (mean or sum) is already embedded in the covariates_dictionary.yml file. <br>
+1. Aggregate the 1 km or 5 km gridded covariate to the 20 km x 20 km scale for all years in the `Layers` folder. Note that the spatial aggregation function (mean or sum) is already embedded in the covariates_dictionary.yml file. <br>
 ```Rscript .../cholera-mapping-pipeline/Analysis/R/prepare_covariates_cmd.R -u database_user_name -d .../cholera-mapping-pipeline/Layers -r 1 -t 1 years -i TRUE -o TRUE -x TRUE -m TRUE -c p -g public.grid_1_1 -p FALSE```
 
 ### For population covariate ingestion only
@@ -34,6 +34,9 @@ Currently, we have 2010-2024 population covariate saved at the database. The val
 2. Step 2 Set:
 `Rscript $TAXDIR/Analysis/R/population_aggregation.R -b 1 -e FALSE -s TRUE`<br>
 For this step, the command should run sequentially. We don't want several processes write the same table at the same time.
+
+### Metadata checks?
+<Were there any special instructions about ingesting population past 2020 where the raw data was available?>
 
 ## Launching an ingestion script 
 1. Use `Analysis/R/prepare_covariates_cmd.R` to start the covariate ingestion.
