@@ -58,7 +58,9 @@ For other command arguments, please check the file `Analysis/R/prepare_covariate
 3. Please note that the user launching any covariate ingestion script must be granted write permissions for the cholera covariate database.
 
 # Ingesting shapefiles into the database
-<generated quantities output shapefiles>
+The ingestion code is at file **Analysis/R/ingest_shapefiles_to_db.R**. For the running, use parameter -d or --config_dir to specify the config file folder.  This code will automatically extract country name from the config file. If running successfully, the shapefiles will be saved at public.shapefiles.
+`Rscript ...Analyis/R/ingest_shapefiles_to_db.R  -d config_folder_path`
+ 
 
 # For database administrators
 <stuff about permissions>
