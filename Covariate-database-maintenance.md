@@ -8,7 +8,7 @@ Covariate ingestion requires the following additional R packages installed:
 * rts
 
 ## Preparation 
-* Copy covariate files in branch **dev_jk** from the repo [cholera-covariates ](https://github.com/HopkinsIDD/cholera-covariates) to a new folder called `Layers`, which should be placed in the main pipeline folder. The subfolders in the copied `Layers` folder will match covariate names defined in the `covariate_dictionary.yml`. These files will serve as the source of the covariate ingestion.
+* Copy covariate files in branch **dev_jk** from the repo [cholera-covariates ](https://github.com/HopkinsIDD/cholera-covariates) to a new folder called `Layers`, which should be placed in the main pipeline folder. The subfolders in the copied `Layers` folder will match covariate names defined in the `covariate_dictionary.yml`. These files will serve as the source of the covariate ingestion. Currently, we use the 2020's population raw data for 2021, 2022, 2023 and 2024. 
 
 ## Overview of ingestion procedure
 1. For covariate data available raw at the 1 km grid scale, first create the 1 km x 1 km grid table public.grid_1_1.<br> 
@@ -58,9 +58,12 @@ For other command arguments, please check the file `Analysis/R/prepare_covariate
 3. Please note that the user launching any covariate ingestion script must be granted write permissions for the cholera covariate database.
 
 # Ingesting shapefiles into the database
-The ingestion code is at file **Analysis/R/ingest_shapefiles_to_db.R**. For the running, use parameter -d or --config_dir to specify the config file folder.  This code will automatically extract country name from the config file. If running successfully, the shapefiles will be saved at public.shapefiles.
+The ingestion code is at file **Analysis/R/ingest_shapefiles_to_db.R**. For the running, use parameter -d or --config_dir to specify the config file folder.  This code will automatically extract country name from the config file. If running successfully, the shapefiles will be saved at public.shapefiles.  
 `Rscript ...Analyis/R/ingest_shapefiles_to_db.R  -d config_folder_path`
  
 
 # For database administrators
-<stuff about permissions>
+For the table covariates.pop_1_years_1_1 and covariates.pop_1_years_20_20, pipeline developers should have READ permission.  
+For the table covariates.meta_data, some user may also need UPDATE permission to modify the data.  
+For the table public.output_shapefiles, users need READ permission.  
+
