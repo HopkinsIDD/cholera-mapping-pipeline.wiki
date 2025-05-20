@@ -65,5 +65,6 @@ The ingestion code is at file **Analysis/R/ingest_shapefiles_to_db.R**. For the 
 # For database administrators
 For the table covariates.pop_1_years_1_1 and covariates.pop_1_years_20_20, pipeline developers should have READ permission.  
 For the table covariates.metadata, some user may also need UPDATE permission to modify the data. Users all need to be assigned USAGE permission of schema covariates. 
-For the table public.output_shapefiles, users need READ permission.  
+For the table public.output_shapefiles, users need READ permission.
+For the table grids.master_grid, users need READ permission for the table and USAGE permission of schema.  
 
