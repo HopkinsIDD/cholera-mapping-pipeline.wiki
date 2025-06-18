@@ -63,11 +63,12 @@ The ingestion code is at file **Analysis/R/ingest_shapefiles_to_db.R**. For the 
  
 
 # For database administrators
-For schema *covariates*, users hould have **USAGE** permission.  
-For table covariates.pop_1_years_1_1 and covariates.pop_1_years, users should have **READ** permission.    
-If we add more covariates for the running, then the **READ** permission should be assigned for these tables too.  
-For schema *public*, users should have **USAGE** permission.  
-For schema *grids*, users should have **USAGE** permission.
-For the table *grids.master_grid*, users should have **READ** permission.  
-For tables in schema *public*, users should have **READ** permission.  
+The following permissions should be granted for users that are running the mapping pipeline or ingesting new covariates into the covariate database.
+
+* For schema *covariates*, users should have **USAGE** permission.  
+* For table covariates.pop_1_years_1_1 and covariates.pop_1_years, users should have **READ** permission. If additional covariates are required for running the mapping pipeline, then the **READ** permission should be assigned for these tables too.  
+* For schema *public*, users should have **USAGE** permission.  
+* For schema *grids*, users should have **USAGE** permission.
+* For the table *grids.master_grid*, users should have **READ** permission.  
+* For tables in schema *public*, users should have **READ** permission.  
 
