@@ -20,7 +20,7 @@ Situation: You made a Pull Request to one of the protected branches (eg, master,
 # Resolving failed unit tests
 Review the code in `packages/taxdat/tests` <add more here>
 
-# Adding and R package to the Docker image
+# Adding an R package to the Docker image
 1. If it is deemed absolutely necessary to add an R package to the Docker image, we will need to update the Dockerfile Dockerfile_github_base. we can install it with conda or R commands, which depend on our needs. 
 2. Then we should rebuild the Docker image locally and test it. For testing, we need to confirm that the new container created with the updated docker file should be able to run unit tests and integration tests.
 3. If everything works, then we need to push the new image file to Docker Hub and the Dockerfile changes to Github. 
