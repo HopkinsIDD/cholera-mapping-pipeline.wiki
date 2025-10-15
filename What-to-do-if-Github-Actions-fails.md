@@ -21,21 +21,21 @@ Situation: You made a Pull Request to one of the protected branches (eg, master,
 Review the code in `packages/taxdat/tests` <add more here>
 
 # The Dockerfiles
-Due to the time consuming of image build process, we divide this process into two stages. The first stage is to build a image contains requiring packages of the pipeline. The second stage is to set psql database for the images that is used for integration tests.
+To make the image build process less time-consuming, we have divided it into two stages. The first stage builds an image containing the required packages for the pipeline. The second stage sets up a PostgreSQL database for images used in integration tests.
 ### Dockerfile_github_base
-This docker file contains required R packages for the pipeline. If we need to add new packages, we should update **this** docker file. We prefer to use conda to manage the packages.
+This Dockerfile contains the required R packages for the pipeline. If we need to add new packages, we should update **this** file. We prefer to use Conda to manage the packages.
 ### Dockerfile_github_psql17
-This docker file is used to set psql17 and create folders for the running. If we need to change the version of psql or postgis, this one should be modified. 
-All the database related operations for container is saved at the shell script **init-postures.sh**.
+This Dockerfile is used to set up PostgreSQL 17 and create the necessary folders for runtime. If we need to change the version of PostgreSQL or PostGIS, this is the file to modify. All database-related operations for the container are handled by the shell script **init-postures.sh**.
 ### Dockerfile_github_psql17_local
-This docker file is used for testing the final setting of the images. It is almost same as Dockerfile_github_psql17, besides it will copy pipeline's code from local instead of pulling it from GitHub. We use this one for testing the built image to see whether we miss required packages of pipeline and have any issues for the integration test. 
+This Dockerfile is used for testing the final image configuration. It is almost identical to Dockerfile_github_psql17, except it copies the pipeline's code from the local machine instead of pulling it from GitHub. We use this file to test the built image and check for any missing required packages or issues with the integration tests.
 
 # Adding an R package to the Docker image
 1. If it is deemed absolutely necessary to add an R package to the Docker image, we will need to update the Dockerfile `Dockerfile_github_base`. we can install it with conda or R commands, which depend on our needs. 
 2. Then we should rebuild the Docker image locally and test it. For testing, we need to confirm that the new container created with the updated docker file should be able to run unit tests and integration tests.
 3. If everything works, then we need to push the new image file to Docker Hub and the Dockerfile changes to Github. 
 
-# Adding an R package to the Docker image
+
+# Adding an R package to the Docker image(All material from this section should be removed.)
 If it is deemed absolutely necessary to add an R package to the Docker image, we will need to make changes to the `update_docker` branch. The below descriptions assume that `dev` is the primary production branch. For additional reference, consult the Dropbox training video "cholera_mapping_training_recordings/2022-10-05 Standardizing Runs and Using Docker" starting minute 57.
 
 1. Install Docker on your local machine. Mac users may need to change some of the default memory settings in Docker Desktop (See more [here](https://github.com/HopkinsIDD/cholera-mapping-pipeline/wiki/Writing-tests-for-the-testing-framework#setup-docker).)
