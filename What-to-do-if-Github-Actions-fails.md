@@ -20,6 +20,16 @@ Situation: You made a Pull Request to one of the protected branches (eg, master,
 # Resolving failed unit tests
 Review the code in `packages/taxdat/tests` <add more here>
 
+# The Dockerfiles
+Due to the time consuming of image build process, we divide this process into two stages. The first stage is to build a image contains requiring packages of the pipeline. The second stage is to set psql database for the images that is used for integration tests.
+### Dockerfile_github_base
+This docker file contains required R packages for the pipeline. If we need to add new packages, we should update **this** docker file. We prefer to use conda to manage the packages.
+### Dockerfile_github_psql17
+This docker file is used to set psql17 and create folders for the running. If we need to change the version of psql or postgis, this one should be modified. 
+All the database related operations for container is saved at the shell script **init-postures.sh**.
+### Dockerfile_github_psql17_local
+This docker file is used for testing the final setting of the images. It is almost same as Dockerfile_github_psql17, besides it will copy pipeline's code from local instead of pulling it from GitHub. We use this one for testing the built image to see whether we miss required packages of pipeline and have any issues for the integration test. 
+
 # Adding an R package to the Docker image
 1. If it is deemed absolutely necessary to add an R package to the Docker image, we will need to update the Dockerfile `Dockerfile_github_base`. we can install it with conda or R commands, which depend on our needs. 
 2. Then we should rebuild the Docker image locally and test it. For testing, we need to confirm that the new container created with the updated docker file should be able to run unit tests and integration tests.
