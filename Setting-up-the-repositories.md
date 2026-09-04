@@ -27,7 +27,8 @@ git lfs pull
 **Jan 2023: End Skip**
 
 Currently the pipeline is under active development and branches could present significant differences. At this stage it is recommended to run from branch `dev`. If modifying the pipeline, it is recommended to create a new dev branch `dev_<user initials>` and only do pull requests to `dev`.
-*(Moving to UNIGE HPC "Baobab" cluster)*: A new branch `dev_baobab` refers to the new /dev branch but only for the Baobab cluster. This allow a better tracking of new changes made to the UNIGE HPC. New branch may be called `dev_baobab_<user initials>_new_feature` and only do pull requests to `dev_baobab`.
+
+**(Moving to UNIGE HPC "Baobab" cluster)**: A new branch `dev_baobab` refers to the new /dev branch but only for the Baobab cluster. This allows a better tracking of new changes made for the UNIGE HPC. New branch may be called `dev_baobab_<user initials>_new_feature` and only do pull requests to `dev_baobab`.
 
 Instead of directly cloning the cholera-covariates repo, we recommend to create a new folder called `Layers` under `cholera-mapping-pipeline` folder by using the following code:
 
