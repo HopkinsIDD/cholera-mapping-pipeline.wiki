@@ -3,27 +3,14 @@ The data and grid pull components of the cholera mapping pipeline may only be ru
 # Setting up the repos
 Start by pulling `cholera-mapping-pipeline`:
 
-```git clone https://github.com/HopkinsIDD/cholera-mapping-pipeline.git```
+```
+git clone https://github.com/HopkinsIDD/cholera-mapping-pipeline.git
+cd cholera-mapping-pipeline/
+
+```
 
 Currently the pipeline is under active development and branches could present significant differences. At this stage it is recommended to run from branch `dev`. If modifying the pipeline, it is recommended to create a new dev branch `dev_<user initials>` and only do pull requests to `dev`.
-
-**Jan 2023: Cloning cholera-covariates should no longer be necessary for installing the pipeline. This step may be skipped.**
-
-Once downloaded, clone the repo `cholera-covariates` into a folder called `Layers` and lfs pull its content (this may take a while):
-
-```
-git clone https://github.com/HopkinsIDD/cholera-covariates.git cholera-mapping-pipeline/Layers
-```
-
-The file `Layers/covariate_dictionary.yml` contains the covariate metadata which is used when creating the input to the mapping pipeline. In most cases this repo is only used to read covariates and users should not commit changes to the files in the repo.
-
-If you need to ingest new covariates to the database lfs pull the content of the covariates
-
-```
-cd Layers
-git lfs pull
-```
-**Jan 2023: End Skip**
+*(Moving to UNIGE HPC "Baobab" cluster)*: A new branch `dev_baobab` refers to the new /dev branch but only for the Baobab cluster. This allow a better tracking of new changes made to the UNIGE HPC. New branch may be called `dev_baobab_<user initials>_new_feature` and only do pull requests to `dev_baobab`.
 
 Instead of directly cloning the cholera-covariates repo, we recommend to create a new folder called `Layers` under `cholera-mapping-pipeline` folder by using the following code:
 
