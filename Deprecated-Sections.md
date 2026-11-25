@@ -111,8 +111,8 @@ devtools::document()
 install.packages(".", type = "source", repos = NULL)
 ```
 Replace {your_own_path} according to your own repo path. If everything goes well, the package taxdat should be installed successfully. 
-##### Some known issues
-###### Package terra
+## Some known issues
+### Package terra
 If you have error about terra installation, such as *ubable to collate and parse R files for package terra*, then go to the webpage https://cran.r-project.org/src/contrib/Archive/terra/ (using your own machine). 
 1. Copy the url address of terra.1.7-39.tar.gz.
 2. In your idm folder, using *wget url_for_terra* downloads the terra zip file.
