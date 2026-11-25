@@ -73,7 +73,7 @@ unset GIT_LFS_SKIP_SMUDGE
 git lfs pull
 ```
 
-# Code Style
+### Code Style
 We have an automated code styler for our repository in a pre-commit file. All code contributors should set up the pre-commit file in their repository.
 
 1. Find the pinned note in the Slack channel `cholera-taxonomy` that discusses a "pre-commit" file. 
