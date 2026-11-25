@@ -17,4 +17,4 @@ Reference pages
 * [Writing tests for the testing framework](https://github.com/HopkinsIDD/cholera-mapping-pipeline/wiki/Writing-tests-for-the-testing-framework)
 
 References for deprecated/obsoletes sections
-* [Deprecated sections](https://github.com/HopkinsIDD/cholera-mapping-pipeline/wiki/)
+* [Deprecated sections](https://github.com/HopkinsIDD/cholera-mapping-pipeline/wiki/Deprecated-Sections)
