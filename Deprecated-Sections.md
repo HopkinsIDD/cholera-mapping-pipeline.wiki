@@ -1,12 +1,11 @@
 # This page contains sections from pages that are deprecated. 
 
----
 
 ## [Editing Setting up the repositories](https://github.com/HopkinsIDD/cholera-mapping-pipeline/wiki/Setting-up-the-repositories)
 
 The data and grid pull components of the cholera mapping pipeline may only be run from the idmodeling server. The below repositories should be set up on your idmodeling server account.
 
-# Setting up the repos
+### Setting up the repos
 Start by pulling `cholera-mapping-pipeline`:
 
 ```
@@ -63,7 +62,7 @@ Clone the repo cholera-mapping-reports to a folder called `Analysis/output` that
 git clone git@github.com:HopkinsIDD/cholera-mapping-reports.git Analysis/output
 ```
 
-## Dealing with large repositories
+#### Dealing with large repositories
 
 If you have trouble checking out branches in a repo with large file storage (`cholera-covariates`, `cholera-mapping-output-1`, `cholera-mapping-reports`), follow the next steps to resolve this issue.
 
