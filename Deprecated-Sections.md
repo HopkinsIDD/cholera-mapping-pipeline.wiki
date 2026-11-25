@@ -90,7 +90,7 @@ git config --global hooks.R.Rscript Rscript
 
 Congratulations, now any time you make a commit, your code will be automatically styled according to the settings in the pre-commit file.
 
-# Installing `taxdat`
+### Installing `taxdat`
 The pipeline relies on the package `taxdat`. Before installing it be sure to copy the Rscript containing your Cholera Taxonomy and postgres credentials to the package folder:
 
 
@@ -111,15 +111,15 @@ devtools::document()
 install.packages(".", type = "source", repos = NULL)
 ```
 Replace {your_own_path} according to your own repo path. If everything goes well, the package taxdat should be installed successfully. 
-### Some known issues
-#### Package terra
+##### Some known issues
+###### Package terra
 If you have error about terra installation, such as *ubable to collate and parse R files for package terra*, then go to the webpage https://cran.r-project.org/src/contrib/Archive/terra/ (using your own machine). 
 1. Copy the url address of terra.1.7-39.tar.gz.
 2. In your idm folder, using *wget url_for_terra* downloads the terra zip file.
 3. In the R terminal, type install.packages("absolute_path_to_terra_zip", type="source", repos=NULL)
 If you see the package terra is installed, you can try install package taxdat again.
 
-# .gitconfig settings
+### .gitconfig settings
 Our repository has contributors working on different platforms (Linux, Mac, Windows), which means that we need to add an option to our .gitconfig to facilitate cross-platform code contributions. Documentation on this issue is [here](https://docs.github.com/en/get-started/getting-started-with-git/configuring-git-to-handle-line-endings). You will need to edit your `˜/.gitconfig` or repository-specific `˜/<repository>/.gitattributes` file if you have not already done so for other projects. To edit your global .gitconfig, in the terminal, execute the following lines:
 
 Mac users
