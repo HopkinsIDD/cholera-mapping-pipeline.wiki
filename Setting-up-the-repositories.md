@@ -46,7 +46,7 @@ unset GIT_LFS_SKIP_SMUDGE
 git lfs pull
 ```
 
-# Code Style
+## Code Style
 We have an automated code styler for our repository in a pre-commit file. All code contributors should set up the pre-commit file in their repository.
 
 1. Find the pinned note in the Slack channel `cholera-taxonomy` that discusses a "pre-commit" file. 
@@ -62,7 +62,3 @@ git config --global hooks.R.Rscript Rscript
 1. You may also need to install the R package `formatR`. 
 
 Congratulations, now any time you make a commit, your code will be automatically styled according to the settings in the pre-commit file.
-
-# Installing `taxdat`
-The pipeline relies on the package `taxdat`. Before installing it be sure to copy the Rscript containing your Cholera Taxonomy and postgres credentials to the package folder:
-
