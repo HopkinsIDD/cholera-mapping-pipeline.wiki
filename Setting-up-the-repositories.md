@@ -31,6 +31,7 @@ Must be `source` and not `sbatch`, or the loaded modules will not persist in the
 ---
 
 Currently the pipeline is under active development and branches could present significant differences. At this stage it is recommended to run from branch `dev_baobab`. If modifying the pipeline, it is recommended to create a new dev branch `dev_baobab_<user initials>_<feature>` and only do pull requests to `dev_baobab`.
+
 ---
 
 Instead of directly cloning the cholera-covariates repo, we recommend to create a new folder called `Layers` under `cholera-mapping-pipeline` folder by using the following code:
