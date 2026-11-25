@@ -6,8 +6,9 @@ Currently the pipeline is under active development and branches could present si
 ## 1. Clone repositories (one-time, at project root)
 
 ```bash
-git clone https://github.com/HopkinsIDD/cholera-mapping-pipeline.git
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/HopkinsIDD/cholera-mapping-pipeline.git
 cd cholera-mapping-pipeline
+git lfs pull
 git clone git@github.com:HopkinsIDD/cholera-configs.git Analysis/configs
 git clone git@github.com:HopkinsIDD/cholera-mapping-output-1.git Analysis/data
 git clone git@github.com:HopkinsIDD/cholera-mapping-reports.git Analysis/output
@@ -16,12 +17,7 @@ git clone git@github.com:HopkinsIDD/cholera-mapping-reports.git Analysis/output
 Run these from the root directory `cholera-mapping-pipeline`.
 The repos are private: SSH access to GitHub from Baobab must be configured first (`ssh -T git@github.com` should return `Hi <username>!`).
 
-Instead of directly cloning the cholera-covariates repo, we recommend to create a new folder called `Layers` under `cholera-mapping-pipeline` folder by using the following code:
-
-```bash
-mkdir Layers
-```
-Download the covariate_dictionary.yml in the repo (https://github.com/HopkinsIDD/cholera-covariates.git) and move it to `cholera-mapping-pipeline/Layers`
+`cholera-mapping-pipeline` stores ~1.9 GB in Git LFS, so a plain clone can fail with "clone succeeded, but checkout failed". Cloning with `GIT_LFS_SKIP_SMUDGE=1` avoids this. If `git lfs pull` stops partway, run it again. If you already have a failed clone, run `git lfs pull && git reset && git lfs checkout` inside it.
 
 ## 2. Load the environment
 
