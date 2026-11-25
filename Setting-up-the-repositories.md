@@ -28,6 +28,7 @@ source load_cholera_env.sh
 ```
 
 Must be `source` and not `sbatch`, or the loaded modules will not persist in the shell.
+
 ---
 
 Currently the pipeline is under active development and branches could present significant differences. At this stage it is recommended to run from branch `dev_baobab`. If modifying the pipeline, it is recommended to create a new dev branch `dev_baobab_<user initials>_<feature>` and only do pull requests to `dev_baobab`.
