@@ -1,6 +1,8 @@
 # Baobab (UNIGE) Environment Setup
 The data and grid pull components of the cholera mapping pipeline may only be run from the UNIGE HPC clusters. The below repositories should be set up on your baobab/yggdrasil/bamboo server account.
 
+Currently the pipeline is under active development and branches could present significant differences. At this stage it is recommended to run from branch `dev_baobab`. If modifying the pipeline, it is recommended to create a new dev branch `dev_baobab_<user initials>_<feature>` and only do pull requests to `dev_baobab`.
+
 ## 1. Clone repositories (one-time, at project root)
 
 ```bash
@@ -28,10 +30,6 @@ source load_cholera_env.sh
 ```
 
 Must be `source` and not `sbatch`, or the loaded modules will not persist in the shell.
-
----
-
-Currently the pipeline is under active development and branches could present significant differences. At this stage it is recommended to run from branch `dev_baobab`. If modifying the pipeline, it is recommended to create a new dev branch `dev_baobab_<user initials>_<feature>` and only do pull requests to `dev_baobab`.
 
 ---
 
