@@ -15,3 +15,6 @@ Reference pages
 * [dev Pipeline Documentation](https://github.com/HopkinsIDD/cholera-mapping-pipeline/wiki/dev-Documentation)
 * [What to do if Github Actions fails](https://github.com/HopkinsIDD/cholera-mapping-pipeline/wiki/What-to-do-if-Github-Actions-fails)
 * [Writing tests for the testing framework](https://github.com/HopkinsIDD/cholera-mapping-pipeline/wiki/Writing-tests-for-the-testing-framework)
+
+References for deprecated/obsoletes sections
+* [Deprecated sections](https://github.com/HopkinsIDD/cholera-mapping-pipeline/wiki/)
